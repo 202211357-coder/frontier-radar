@@ -374,9 +374,9 @@ button.pill{border:0;cursor:pointer;font:inherit;font-size:13px;font-weight:600;
 
 /* ---------- items with emblem, key metric, bookmark ---------- */
 .it.has-ic>summary{grid-template-columns:44px minmax(0,1fr) auto}
-.ic{display:block;width:44px;height:44px;border-radius:14px;background:var(--line2);padding:4px}
+.ic{display:block;width:44px;height:44px;border-radius:12px;filter:drop-shadow(0 3px 6px rgba(20,30,60,.16))}
 .ic .emb{width:100%;height:100%}
-.ic.gone{filter:grayscale(1);opacity:.55}
+.ic.gone{filter:grayscale(1);opacity:.5}
 .it .side2{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
 .star{border:0;background:none;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;color:var(--mute);cursor:pointer}
 .star:hover{background:var(--line2)}
@@ -446,3 +446,5 @@ button.pill{border:0;cursor:pointer;font:inherit;font-size:13px;font-weight:600;
  .cb{grid-template-columns:6.5em minmax(0,1fr) 4.4em}
  .cb::before{content:attr(data-n);font-size:13px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 }
+
+.tile-art,.card-art,.ch-art,.cc-art{filter:drop-shadow(0 6px 12px rgba(20,30,60,.18))}

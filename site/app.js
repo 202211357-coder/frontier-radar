@@ -48,51 +48,9 @@ function keyMetric(e) { // the one number that best sums up a release, from the 
   return null;
 }
 
-/* ---------- emblems: every model gets its own glass form, generated from its name ----------
-   Each company has a shape family (Google: sparkle star, OpenAI: interlaced rosette, Anthropic: burst).
-   A hash of the model name picks the variant: number of points or loops, proportions, tilt and hue.
-   A model the tracker has never seen gets a new form automatically, drawn by the same rules. */
-const EMB_HUE = {google:[212, 268], openai:[150, 188], anthropic:[14, 40]};
-let embN = 0;
-function seedOf(s) { let h = 2166136261; for (const c of s.toLowerCase()) { h ^= c.codePointAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
-function rngOf(seed) { let a = seed || 1; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
-const f1 = n => n.toFixed(1);
-function emblemPaths(vendor, rnd) {
-  const P = [];
-  if (vendor === 'google') {
-    const n = [4, 4, 4, 6, 8][Math.floor(rnd() * 5)], R = 76, ri = R * (.14 + rnd() * .16), rot = -Math.PI / 2 + (rnd() < .3 ? Math.PI / n : 0);
-    let d = '';
-    for (let i = 0; i <= n; i++) {
-      const a = rot + i * 2 * Math.PI / n, x = 100 + R * Math.cos(a), y = 100 + R * Math.sin(a);
-      if (i === 0) { d += `M${f1(x)} ${f1(y)}`; continue; }
-      const m = a - Math.PI / n; d += `Q${f1(100 + ri * Math.cos(m))} ${f1(100 + ri * Math.sin(m))} ${f1(x)} ${f1(y)}`;
-    }
-    P.push({d: d + 'Z', w: 12});
-    if (rnd() < .5) { const t = -20 - rnd() * 25; P.push({d:`M14 100a86 ${f1(20 + rnd() * 16)} 0 1 0 172 0a86 ${f1(20 + rnd() * 16)} 0 1 0 -172 0`, w: 6, rot: t}); }
-  } else if (vendor === 'openai') {
-    const k = [5, 6, 6, 7, 8][Math.floor(rnd() * 5)], rx = 22 + rnd() * 10, ry = 52 + rnd() * 14, off = 16 + rnd() * 10;
-    for (let i = 0; i < k; i++) P.push({d:`M${f1(100 - rx)} ${f1(100 - off)}a${f1(rx)} ${f1(ry)} 0 1 0 ${f1(2 * rx)} 0a${f1(rx)} ${f1(ry)} 0 1 0 ${f1(-2 * rx)} 0`, w: 8, rot: i * 360 / k + rnd() * 4});
-  } else {
-    const n = 9 + Math.floor(rnd() * 7), r0 = 12 + rnd() * 8; let d = '';
-    for (let i = 0; i < n; i++) { const a = -Math.PI / 2 + i * 2 * Math.PI / n + (rnd() - .5) * .12, r1 = 56 + rnd() * 28; d += `M${f1(100 + r0 * Math.cos(a))} ${f1(100 + r0 * Math.sin(a))}L${f1(100 + r1 * Math.cos(a))} ${f1(100 + r1 * Math.sin(a))}`; }
-    P.push({d, w: 10 + rnd() * 3, cap: true});
-    P.push({d:`M100 ${f1(100 - r0 * .55)}a${f1(r0 * .55)} ${f1(r0 * .55)} 0 1 0 .1 0`, w: 6});
-  }
-  return P;
-}
-function emblem(model, vendor, cls = '') {
-  const rnd = rngOf(seedOf(short(model))), [h0, h1] = EMB_HUE[vendor] || [220, 260], h = h0 + rnd() * (h1 - h0), id = 'em' + (++embN);
-  const paths = emblemPaths(vendor, rnd), g = d => d.rot ? ` transform="rotate(${f1(d.rot)} 100 100)"` : '';
-  const layer = (stroke, width) => paths.map(p => `<path d="${p.d}"${g(p)} fill="none" stroke="${stroke}" stroke-width="${f1(width(p.w))}" stroke-linecap="round" stroke-linejoin="round"/>`).join('');
-  return `<svg class="emb ${cls}" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><defs>
-    <linearGradient id="${id}" x1="30" y1="20" x2="170" y2="180" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="hsl(${f1(h - 18)} 95% 72%)"/><stop offset=".5" stop-color="hsl(${f1(h)} 82% 56%)"/><stop offset="1" stop-color="hsl(${f1(h + 28)} 78% 46%)"/></linearGradient></defs>
-    <g class="emb-shadow" transform="translate(0 9)">${layer('rgba(20,30,60,.16)', w => w + 6)}</g>
-    ${layer(`hsl(${f1(h + 20)} 70% 34% / .55)`, w => w + 4)}${layer(`url(#${id})`, w => w)}
-    <g transform="translate(-1.6 -2.2)">${layer('rgba(255,255,255,.66)', w => w * .3)}</g></svg>`;
-}
-// what a codename means: a small, true detail (element names for Gemini 4, sky words for GPT-6, literary forms for Claude)
-const CODE = {Neon:'10 Ne · 네온', Carbon:'6 C · 탄소', Hydrogen:'1 H · 수소', Argon:'18 Ar · 아르곤', Astra:'Astra · 라틴어로 별', Sol:'Sol · 태양', Terra:'Terra · 지구', Luna:'Luna · 달', Fable:'Fable · 우화', Mythos:'Mythos · 신화', Opus:'Opus · 작품', Sonnet:'Sonnet · 14행 정형시', Haiku:'Haiku · 17음 단시', Genie:'Genie · 램프의 요정'};
-const codeOf = m => { const w = short(m).split(/\s+/).find(x => CODE[x]); return w ? CODE[w] : ''; };
+/* ---------- emblems (emblem.js): drawn from each company's naming motif, generated for new models too ---------- */
+const emblem = (model, vendor, cls = '', text = '') => window.FMR_EMBLEM ? window.FMR_EMBLEM.emblem(model, vendor, cls, text) : '';
+const codeOf = m => window.FMR_EMBLEM ? window.FMR_EMBLEM.codeOf(m) : '';
 
 /* ---------- preferences ---------- */
 function applyPrefs() {
@@ -132,11 +90,11 @@ const STAR = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"
 function item(e, o = {}) {
   const so = src(e.src), km = keyMetric(e), on = marks.includes(e.id);
   const rows = [['가격', e.price], ['컨텍스트', e.context], ['제공', e.availability]].filter(r => r[1]);
-  return `<details class="it ${VC[e.vendor]}${o.icon ? ' has-ic' : ''}" data-id="${esc(e.id)}"><summary>${o.icon ? `<span class="ic${e.type === 'retire' ? ' gone' : ''}">${emblem(e.model, e.vendor)}</span>` : ''}<span class="tx">
+  return `<details class="it ${VC[e.vendor]}${o.icon ? ' has-ic' : ''}" data-id="${esc(e.id)}"><summary>${o.icon ? `<span class="ic${e.type === 'retire' ? ' gone' : ''}">${emblem(e.model, e.vendor, '', e.summary)}</span>` : ''}<span class="tx">
     <span class="meta">${o.noVendor ? '' : `<span class="vt">${esc(D.vendors[e.vendor].short)}</span>`}${o.noDate ? '' : `<span class="num">${esc(md(e.date))}</span>`}<span class="tg t-${esc(e.type)}">${esc(TYPE[e.type] || e.type)}</span></span>
     <b class="t">${esc(e.title)}<span class="chev" aria-hidden="true">›</span></b><p class="s">${esc(e.summary)}</p>${km ? `<span class="km">${esc(km.label)} <b class="num">${esc(km.value)}</b></span>` : ''}</span>
     <span class="side2">${badge(e)}<button type="button" class="star" data-star="${esc(e.id)}" aria-pressed="${on}" aria-label="${on ? '북마크 해제' : '북마크'}">${STAR}</button></span></summary>
-    <div class="ex">${e.plain ? `<p class="plain">${esc(e.plain)}</p>` : ''}<div>${stTag(e)} <span class="num" style="color:var(--mute);font-size:13px">${esc(e.date)} · ${esc(ago(e.date))}</span>${km && km.note ? ` <span class="note" style="display:inline">${esc(km.label)}: ${esc(km.note)}</span>` : ''}</div>
+    <div class="ex">${e.plain ? `<p class="plain">${esc(e.plain)}${e.plainAuto ? ' <span class="tg auto" title="공식 문서의 내용으로 자동 작성">자동 작성</span>' : ''}</p>` : ''}<div>${stTag(e)} <span class="num" style="color:var(--mute);font-size:13px">${esc(e.date)} · ${esc(ago(e.date))}</span>${km && km.note ? ` <span class="note" style="display:inline">${esc(km.label)}: ${esc(km.note)}</span>` : ''}</div>
     ${rows.length ? `<dl>${rows.map(r => `<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>` : ''}
     <div class="acts">${so ? extLink(so.url, '공식 출처 ↗', 'lnk') : '<span class="note" style="margin:0">이전 점검 기록 (원문 링크 없음)</span>'}${o.coLink ? `<a class="lnk" href="#${e.vendor}">${esc(D.vendors[e.vendor].short)} 페이지 →</a>` : ''}</div></div></details>`;
 }
@@ -192,7 +150,7 @@ function renderSpot() {
       ${f && f.in != null ? `<div class="px"><span>입력<b class="num">$${esc(f.in)}</b></span><span>출력<b class="num">$${esc(f.out)}</b></span><span>컨텍스트<b class="num sm">${esc(f.ctx)}</b></span></div>` : e.price ? `<div class="px"><span>가격<b class="num sm">${esc(e.price)}</b></span></div>` : ''}
       ${km ? `<div class="hl">${esc(km.label)} <b class="num">${esc(km.value)}</b> · ${esc(km.note)}</div>` : ''}
       <a class="btn pri press" href="#${e.vendor}" data-open="${esc(e.id)}">자세히 보기</a></div>
-      <div class="sl-art"><div class="float">${emblem(e.model, e.vendor, 'big')}</div>${cd ? `<span class="code">${esc(cd)}</span>` : ''}</div></article>`;
+      <div class="sl-art"><div class="float">${emblem(e.model, e.vendor, 'big', e.summary)}</div>${cd ? `<span class="code">${esc(cd)}</span>` : ''}</div></article>`;
   }).join('');
   $('#spot-dots').innerHTML = items.map((e, i) => `<button type="button" data-dot="${i}" aria-label="${i + 1}번째: ${esc(short(e.model))}"></button>`).join('');
   requestAnimationFrame(() => goSpot(spot, true));

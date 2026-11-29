@@ -27,6 +27,9 @@ from defusedxml import ElementTree as ET  # rejects entity-expansion (billion la
 
 import requests
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from plain import plain_ko  # noqa: E402  (plain-language Korean summary, no AI service)
+
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 STATE = ROOT / "tracker" / "state.json"
@@ -168,12 +171,17 @@ def collect_links(src):
 COLLECT = {"dated": collect_dated, "rss": collect_rss, "links": collect_links}
 
 
+def _model_in(text: str) -> bool:
+    """A model name with a version number ('Gemini 4 Neon', 'gpt-6.2-sol'); 'gemini-api' or 'Gemini app' is a product, not a model."""
+    return any(re.search(r"\d", m.group(0)) for m in NAME_RE.finditer(text))
+
+
 def relevant(c) -> bool:
     if c["source"] in ("openai-news", "google-ai", "deepmind", "anthropic-news"):
         # news feeds carry customer stories that mention models: the title itself must announce something
-        return bool(NAME_RE.search(c["title"]) and ACTION_RE.search(c["title"]))
+        return bool(_model_in(c["title"]) and ACTION_RE.search(c["title"]))
     head = c["title"] + " " + c["text"][:400]
-    return bool(NAME_RE.search(head) and ACTION_RE.search(head))
+    return bool(_model_in(head) and ACTION_RE.search(head))
 
 
 def norm(model: str) -> str:
@@ -186,15 +194,18 @@ def slug(s: str) -> str:
 
 
 def to_event(c):
-    model = (NAME_RE.search(c["title"] + " " + c["text"]) or [c["title"]])[0]
+    found = [m.group(0) for m in NAME_RE.finditer(c["title"] + " " + c["text"])]
+    model = next((m for m in found if re.search(r"\d", m)), found[0] if found else c["title"])
     typ = "retire" if RETIRE_RE.search(c["title"] + " " + c["text"][:300]) else "launch"
-    return {
+    ev = {
         "id": f"{c['vendor'][0]}-{slug(model)}-{c['date'][5:].replace('-', '')}",
         "date": c["date"], "vendor": c["vendor"], "type": typ, "model": clean(model, 80),
         "title": clean(c["title"], 120),
         "summary": clean(c["text"], 240),
         "status": "auto", "src": None, "url": safe_url(c.get("url")),
     }
+    ev = {**ev, "plain": clean(plain_ko(ev, c["text"], NAME_RE), 300), "plainAuto": True}
+    return ev
 
 
 def merge(data, cands):

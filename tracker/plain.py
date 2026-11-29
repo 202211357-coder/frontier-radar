@@ -1,0 +1,125 @@
+"""Plain-language Korean summaries for new items, written without any AI service.
+
+The sentence is assembled from what the official text states: whether it is a launch, preview or retirement,
+the model's tier (read from its codename), where it can be used, its price, context window, the date a change
+takes effect and the model it recommends instead. Nothing is guessed: a fact the text does not state is left out.
+"""
+from __future__ import annotations
+
+import re
+
+VENDOR = {"google": ("구글", "이"), "openai": ("OpenAI", "가"), "anthropic": ("Anthropic", "이")}
+MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December"
+DATE_RE = re.compile(rf"\b({MONTHS}) (\d{{1,2}}), (20\d\d)\b")
+
+# tier from codename words (whole words only: "Gemini" must not count as "mini")
+TIER = [
+    (re.compile(r"\b(flash|mini|nano|lite|hydrogen|haiku|terra|luna)\b", re.I), "빠르고 저렴한"),
+    (re.compile(r"\b(pro|ultra|opus|astra|fable|carbon|mythos|max)\b", re.I), "최상위"),
+    (re.compile(r"\b(sol|sonnet|neon|argon)\b", re.I), "성능과 비용의 균형을 맞춘"),
+]
+KIND = [
+    (re.compile(r"\b(tts|voice|audio|speech|live|transcribe)\b", re.I), "음성"),
+    (re.compile(r"\b(video|omni|veo)\b", re.I), "영상 생성"),
+    (re.compile(r"\b(image|imagen)\b", re.I), "이미지 생성"),
+    (re.compile(r"\bembedding", re.I), "검색용 임베딩"),
+    (re.compile(r"\b(genie|world model)\b", re.I), "월드"),
+    (re.compile(r"\b(cyber|security)\b", re.I), "보안 특화"),
+    (re.compile(r"\b(robotics?)\b", re.I), "로봇 제어"),
+]
+PLACES = [
+    (re.compile(r"\bChatGPT\b"), "ChatGPT"), (re.compile(r"\bCodex\b"), "Codex"), (re.compile(r"Gemini app|Gemini 앱"), "Gemini 앱"),
+    (re.compile(r"AI Studio"), "AI Studio"), (re.compile(r"Vertex"), "Vertex AI"), (re.compile(r"Antigravity"), "Antigravity"),
+    (re.compile(r"Claude Code"), "Claude Code"), (re.compile(r"claude\.ai|Claude apps?"), "Claude 앱"),
+    (re.compile(r"Bedrock|Amazon Web Services|AWS"), "AWS"), (re.compile(r"\bAPI\b"), "API"),
+]
+PRICE_RES = [
+    re.compile(r"\$(\d+(?:\.\d+)?)\s*(?:per|/)\s*(?:1M|million|MTok|M)\b[^$]{0,60}?input[^$]{0,80}?\$(\d+(?:\.\d+)?)\s*(?:per|/)?[^$.]{0,40}?output", re.I),
+    re.compile(r"\$(\d+(?:\.\d+)?)\s*input[^$]{0,30}\$(\d+(?:\.\d+)?)\s*output", re.I),
+    re.compile(r"\$(\d+(?:\.\d+)?)\s*/\s*\$(\d+(?:\.\d+)?)\s*(?:per|/)\s*(?:1M|million|MTok)", re.I),
+]
+CTX_RE = re.compile(r"\b(1M|1 million|one million|[\d,]{3,9}|\d+[Kk])[- ](?:token)[- ]context", re.I)
+REPLACE_RE = re.compile(r"(?:migrat\w* to|recommend\w* (?:migrating to|moving to|using|switching to)|in favou?r of|replaced (?:by|with)|routes? to|switch(?:ing)? to)\s+(?:the\s+)?([A-Za-z][\w.\-]*(?: [A-Za-z0-9][\w.\-]*){0,3})")
+
+# Korean particle after a word that ends in a digit or Latin letter (read aloud the Korean way)
+_DIGIT_BATCHIM = {"0": True, "1": "l", "2": False, "3": True, "4": False, "5": False, "6": True, "7": "l", "8": "l", "9": False}
+
+
+def _batchim(word: str):
+    w = re.sub(r"[^0-9A-Za-z가-힣]", "", word)
+    if not w:
+        return False
+    c = w[-1]
+    if "가" <= c <= "힣":
+        jong = (ord(c) - 0xAC00) % 28
+        return "l" if jong == 8 else bool(jong)
+    if c.isdigit():
+        return _DIGIT_BATCHIM[c]
+    return "l" if c.lower() == "l" else c.lower() in "mn"
+
+
+def ro(word: str) -> str:  # 로 / 으로
+    b = _batchim(word)
+    return word + ("로" if b in (False, "l") else "으로")
+
+
+def ieyo(word: str) -> str:  # 이에요 / 예요
+    return word + ("이에요" if _batchim(word) else "예요")
+
+
+def _kdate(m: re.Match) -> str:
+    return f"{m.group(3)}년 {MONTHS.split('|').index(m.group(1)) + 1}월 {int(m.group(2))}일"
+
+
+def plain_ko(ev: dict, text: str, name_re: re.Pattern | None = None) -> str:
+    """One to three short Korean sentences about an event, from the official text only."""
+    vendor, ga = VENDOR.get(ev["vendor"], (ev["vendor"], "가"))
+    model, typ = ev["model"], ev["type"]
+    blob = f"{ev.get('title', '')} {text}"
+    out = []
+    if typ == "retire":
+        routing = re.search(r"\brout(e|es|ing)\b", blob, re.I)
+        out.append(f"{vendor}{ga} {model} {'자동 전환(라우팅)' if routing else '지원 중단'} 일정을 알렸어요.")
+        later = sorted((m for m in DATE_RE.finditer(text) if _iso(m) > ev["date"]), key=_iso)
+        if later:
+            out.append(f"적용일은 {_kdate(later[0])}이에요.")
+        rep = REPLACE_RE.search(text)
+        if rep:
+            cand = rep.group(1)
+            if name_re:
+                mm = name_re.search(cand)
+                cand = mm.group(0) if mm else cand
+            cand = cand.strip(" .,")
+            if cand and cand.lower() not in model.lower():
+                out.append(f"쓰고 있다면 {ro(cand)} 옮기라고 안내해요.")
+        return " ".join(out)
+
+    tier = next((t for r, t in TIER if r.search(model)), "")
+    kind = next((k for r, k in KIND if r.search(model) or r.search(ev.get("title", ""))), "")
+    preview = re.search(r"\b(preview|experimental|research preview|beta)\b", blob, re.I)
+    noun = " ".join(x for x in (tier, kind) if x)
+    if typ == "update":
+        out.append(f"{vendor}{ga} {model} 관련 변경을 알렸어요.")
+    else:
+        out.append(f"{vendor}{ga} 새로 낸 {noun + ' ' if noun else ''}모델이에요." + (" 아직 미리보기 단계예요." if preview else ""))
+    places = []
+    for r, p in PLACES:
+        if r.search(text) and p not in places:
+            places.append(p)
+    if places:
+        out.append(f"{', '.join(places[:3])}에서 쓸 수 있어요.")
+    for r in PRICE_RES:
+        m = r.search(text)
+        if m:
+            out.append(f"100만 토큰당 가격은 입력 ${m.group(1)}, 출력 {ieyo('$' + m.group(2))}.")
+            break
+    c = CTX_RE.search(text)
+    if c:
+        n = c.group(1).replace(",", "")
+        n = "100만" if n.lower() in ("1m", "1 million", "one million", "1000000", "1048576") else n
+        out.append(f"한 번에 {n} 토큰까지 읽을 수 있어요.")
+    return " ".join(out)
+
+
+def _iso(m: re.Match) -> str:
+    return f"{m.group(3)}-{MONTHS.split('|').index(m.group(1)) + 1:02d}-{int(m.group(2)):02d}"
