@@ -67,7 +67,8 @@
    "summary": "Interactions API GA. 720p/24fps 인터랙티브 월드 생성.",
    "price": "$1.50 입력 / $9.00 텍스트 출력 / $17.50 비디오 출력 (1M 토큰)",
    "status": "verified",
-   "src": "gemCL"
+   "src": "gemCL",
+   "plain": "글이나 이미지로 시작해 직접 돌아다니며 조작할 수 있는 가상 세계 영상을 실시간으로 만들어 주는 월드 모델이에요."
   },
   {
    "id": "g-neon",
@@ -82,7 +83,8 @@
    "context": "1M 토큰 · 동기 출력 65,536",
    "availability": "Gemini API·AI Studio, Gemini 앱(Pro/Ultra), Antigravity",
    "status": "verified",
-   "src": "neon"
+   "src": "neon",
+   "plain": "Gemini 4 Carbon에 가까운 추론 능력을 작업당 약 32% 낮은 비용으로 쓰는 모델이에요. 100만 토큰 문맥으로 긴 코드와 문서를 한 번에 다루고, Gemini 앱에서는 3.1 Pro를 대신해요."
   },
   {
    "id": "g-31pro-retire",
@@ -105,7 +107,8 @@
    "summary": "빠른 일상용 모델. xhigh thinking 추가, Antigravity 기본 모델.",
    "price": "$1.50 / $7.50",
    "status": "verified",
-   "src": "gemCL"
+   "src": "gemCL",
+   "plain": "Gemini 4 가운데 빠르고 저렴한 일상용 모델이에요. Antigravity 에이전트의 기본 모델로 쓰여요."
   },
   {
    "id": "g-decision1",
@@ -116,7 +119,8 @@
    "title": "Gemini Decision 1 + Decisions API",
    "summary": "의사결정 특화 모델과 전용 API 공개.",
    "status": "verified",
-   "src": "gemCL"
+   "src": "gemCL",
+   "plain": "의사결정 지원에 특화된 Gemini 모델과, 이를 쓰는 전용 Decisions API가 공개됐어요."
   },
   {
    "id": "g-carbon",
@@ -130,7 +134,8 @@
    "price": "$2 / $10 (11-30까지) → $4 / $20 (12-01부터)",
    "context": "1,048,576 토큰 · 롱 디코드",
    "status": "verified",
-   "src": "carbon"
+   "src": "carbon",
+   "plain": "Gemini 4에서 가장 깊게 생각하는 모델이에요. 여러 파일에 걸친 코딩 작업과 문서 근거 확인에 강하고, 11월 30일까지는 할인가로 쓸 수 있어요."
   },
   {
    "id": "g-omni12",
@@ -141,7 +146,8 @@
    "title": "Gemini Omni 1.2 Flash GA",
    "summary": "비디오 출력 $12/1M. omni-1.1-flash는 12-03부터 1.2로 라우팅.",
    "status": "verified",
-   "src": "gemCL"
+   "src": "gemCL",
+   "plain": "영상을 만들어 내는 Gemini Omni의 새 버전이에요. 이전 1.1 Flash는 12월 3일부터 자동으로 1.2로 넘어가요."
   },
   {
    "id": "g-25-route",
@@ -208,7 +214,8 @@
    "title": "ChatGPT Chat 탭에 GPT-6.2",
    "summary": "GPT-6.2 Sol 기반. Plus/Pro/Business/Enterprise.",
    "status": "record",
-   "src": null
+   "src": null,
+   "plain": "ChatGPT 채팅 화면의 기본 모델이 GPT-6.2(Sol 기반)로 바뀌었어요. Plus, Pro, Business, Enterprise 사용자 대상이에요."
   },
   {
    "id": "o-56-retire",
@@ -230,7 +237,8 @@
    "title": "GPT-Live-1.1 풀듀플렉스 음성",
    "summary": "활성 $0.05/분 · 대기 $0.02/분.",
    "status": "record",
-   "src": null
+   "src": null,
+   "plain": "말하는 도중에도 끊김 없이 듣고 대답하는 실시간 음성 대화 모델이에요."
   },
   {
    "id": "o-62",
@@ -245,7 +253,8 @@
    "context": "공식 페이지 미기재",
    "availability": "API gpt-6.2-astra / gpt-6.2-sol, ChatGPT Work·Codex",
    "status": "verified",
-   "src": "gpt62"
+   "src": "gpt62",
+   "plain": "Astra는 어려운 전문 작업용 최상위 모델, Sol은 일상 업무용 실속 모델이에요. OpenAI는 둘 다 이전 세대보다 적은 출력 토큰으로 더 나은 결과를 낸다고 발표했어요."
   },
   {
    "id": "o-img2-retire",
@@ -289,7 +298,8 @@
    "title": "GPT-6 Rosalind Research (제한 공개)",
    "summary": "승인된 연구 고객 한정, Work·Codex·API(gpt-6-rosalind). Chat 탭 미제공.",
    "status": "verified",
-   "src": "oaiRN"
+   "src": "oaiRN",
+   "plain": "생명과학 연구를 돕는 연구용 GPT-6 모델이에요. 승인된 연구 기관만 쓸 수 있어요."
   },
   {
    "id": "o-terra61",
@@ -301,7 +311,8 @@
    "summary": "시각 추론·컴퓨터 사용·글쓰기. API와 ChatGPT Work·Codex.",
    "price": "$1 / $5 (캐시 $0.05)",
    "status": "verified",
-   "src": "oaiRN"
+   "src": "oaiRN",
+   "plain": "GPT-6.1 세대의 저가형 모델이에요. 이미지 이해, 컴퓨터 조작, 글쓰기를 $1/$5의 낮은 가격으로 처리해요."
   },
   {
    "id": "o-55-retire",
@@ -372,7 +383,8 @@
    "context": "1M 토큰 · 최대 출력 128k",
    "availability": "claude-fable-5-2, 전 플랫폼(AWS·Google Cloud·Azure)",
    "status": "verified",
-   "src": "fable52"
+   "src": "fable52",
+   "plain": "Anthropic이 일반에 공개한 가장 강력한 모델이에요. 코딩, 과학 연구, 컴퓨터 조작 점수가 5.1보다 크게 올랐고 출력은 최대 30% 빨라졌어요. 보안 연구용 Mythos 5.2는 인증된 조직만 써요."
   },
   {
    "id": "a-opus48fast",
@@ -431,7 +443,8 @@
    "context": "1M 토큰",
    "availability": "claude-opus-5-5, 전 플랫폼",
    "status": "verified",
-   "src": "opus55"
+   "src": "opus55",
+   "plain": "Opus 5보다 크게 좋아졌는데 가격은 $5/$25에서 $4/$20으로 내렸어요. 기본 설정에서 비용이 40% 줄고 출력은 30% 넘게 빨라졌다고 발표했어요."
   },
   {
    "id": "a-fable51",

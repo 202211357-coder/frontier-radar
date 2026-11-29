@@ -13,7 +13,7 @@
 
 <header class="hdr glass">
   <a class="brand" href="#"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="2.4" opacity=".9"/><circle cx="16" cy="16" r="7.5" fill="none" stroke="currentColor" stroke-width="2.4" opacity=".65"/><circle cx="16" cy="16" r="2.6" fill="currentColor"/><path d="M16 16 L26 8" stroke="#2fc796" stroke-width="3" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" from="0 16 16" to="360 16 16" dur="8s" repeatCount="indefinite"/></path></svg><span>프런티어 모델 레이더</span></a>
-  <span class="pill"><span class="live"></span><span id="chk">자동 점검</span></span>
+  <button type="button" class="pill press" id="refresh" aria-label="데이터 새로고침"><span class="live"></span><span id="chk">자동 점검</span><svg class="rf" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button>
   <a class="icb glass press" id="bell" href="#news" aria-label="읽지 않은 소식"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/></svg><span class="dotn num" id="badge" data-n="0">0</span></a>
 </header>
 
@@ -26,6 +26,7 @@
     <a class="nv sub vo" href="#openai" data-nav="openai">OpenAI</a>
     <a class="nv sub va" href="#anthropic" data-nav="anthropic">Anthropic</a>
     <a class="nv" href="#news" data-nav="news"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/></svg>소식<span class="cnt num" id="navn"></span></a>
+    <a class="nv" href="#compare" data-nav="compare"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 20V9M12 20V4M17 20v-7"/><path d="M4 20h16"/></svg>모델 비교</a>
     <a class="nv" href="#prefs" data-nav="prefs"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>설정</a>
     <div class="sep"></div>
     <small id="sidestat">—</small>
@@ -33,10 +34,12 @@
 
   <main>
     <section class="view" id="v-dash">
-      <div class="vh"><div><h1>모니터링 현황</h1><p id="d-lead">공식 출처를 3시간마다 확인합니다.</p></div></div>
+      <section class="spot glass" id="spot" aria-roledescription="캐러셀" aria-label="새로 나온 모델" tabindex="-1">
+        <div class="spot-track" id="spot-track"></div>
+        <div class="spot-ctl"><div class="dots" id="spot-dots"></div><div class="seg glass spot-nav"><button type="button" data-spot="-1" aria-label="이전 모델">‹</button><span class="num" id="spot-n">01 / 01</span><button type="button" data-spot="1" aria-label="다음 모델">›</button></div></div>
+      </section>
+      <div class="ph out"><h2>모니터링 현황</h2><a href="#watch">회사별 보기 →</a></div>
       <div class="stats" id="stats"></div>
-      <div class="ph out"><h2>새로 나온 플래그십</h2><a href="#watch">회사별 보기 →</a></div>
-      <div class="feat" id="feat"></div>
       <div class="grid2">
         <div class="panel glass"><div class="ph"><h2>최근 소식</h2><a href="#news">전체 소식 →</a></div><div class="list" id="recent"></div></div>
         <div class="panel glass" id="upbox"><div class="ph"><h2>다가오는 변경</h2></div><ul class="up" id="upd"></ul></div>
@@ -52,14 +55,21 @@
     <section class="view" id="v-news" hidden>
       <div class="vh"><div><h1>소식</h1><p>추적기가 찾은 출시·지원 중단·변경입니다. 항목을 열어 보면 읽음으로 바뀌고 알림 숫자가 줄어듭니다.</p></div><button class="btn pri press" id="readall">모두 읽음</button></div>
       <div class="ctl">
-        <div class="seg glass" id="nf-r"><span class="lens" aria-hidden="true"></span><button data-nr="all">전체</button><button data-nr="unread">읽지 않음 <span class="num" id="nf-un"></span></button></div>
+        <div class="seg glass" id="nf-r"><span class="lens" aria-hidden="true"></span><button data-nr="all">전체</button><button data-nr="unread">읽지 않음 <span class="num" id="nf-un"></span></button><button data-nr="mark">북마크 <span class="num" id="nf-mk"></span></button></div>
         <div class="seg glass" id="nf-v"><span class="lens" aria-hidden="true"></span><button data-nv="">모든 회사</button><button data-nv="google">Google</button><button data-nv="openai">OpenAI</button><button data-nv="anthropic">Anthropic</button></div>
       </div>
       <div class="ctl">
         <div class="dsel" id="nf-t"><button class="field glass dbtn press" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="nf-t-list" aria-label="유형 선택"><span class="dlabel">모든 유형</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="menu glass hi" id="nf-t-list" role="listbox" aria-label="유형" tabindex="-1" hidden><span class="lens" aria-hidden="true"></span><button type="button" role="option" data-val="">모든 유형</button><button type="button" role="option" data-val="launch">출시</button><button type="button" role="option" data-val="retire">지원 중단·퇴역</button><button type="button" role="option" data-val="update">기타 변경</button></div></div>
-        <input class="field glass" id="nf-q" type="search" placeholder="모델명 검색 (예: Sol, Neon)" aria-label="모델 검색" maxlength="60">
+        <input class="field glass" id="nf-q" type="search" placeholder="모델명 검색 (예: Sol, Neon) · 단축키 /" aria-label="모델 검색" maxlength="60">
       </div>
       <div class="panel glass"><div class="list" id="newslist"></div></div>
+    </section>
+
+    <section class="view" id="v-compare" hidden>
+      <div class="vh"><div><h1>모델 1:1 비교</h1><p>같은 발표 표에서 함께 측정된 벤치마크만 나란히 놓습니다. 표가 다르면 측정 조건이 달라서 비교하지 않아요.</p></div></div>
+      <div class="ctl"><div class="dsel" id="cmp-a"><button class="field glass dbtn press" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="cmp-a-list" aria-label="첫 번째 모델"><span class="dlabel">—</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="menu glass hi" id="cmp-a-list" role="listbox" aria-label="첫 번째 모델" tabindex="-1" hidden><span class="lens" aria-hidden="true"></span></div></div><span class="vs-t" aria-hidden="true">vs</span><div class="dsel" id="cmp-b"><button class="field glass dbtn press" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="cmp-b-list" aria-label="두 번째 모델"><span class="dlabel">—</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="menu glass hi" id="cmp-b-list" role="listbox" aria-label="두 번째 모델" tabindex="-1" hidden><span class="lens" aria-hidden="true"></span></div></div></div>
+      <div class="cmp-cards" id="cmp-cards"></div>
+      <div id="cmp-body"></div>
     </section>
 
     <section class="view" id="v-prefs" hidden>
@@ -109,6 +119,7 @@
   <a class="tb" href="#" data-nav="dash"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>대시보드</a>
   <a class="tb" href="#watch" data-nav="watch"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><path d="M12 12l6-5"/></svg>감시 항목</a>
   <a class="tb" href="#news" data-nav="news"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/></svg>소식<span class="tbn num" id="tabn"></span></a>
+  <a class="tb" href="#compare" data-nav="compare"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 20V9M12 20V4M17 20v-7"/><path d="M4 20h16"/></svg>비교</a>
   <a class="tb" href="#prefs" data-nav="prefs"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>설정</a>
 </nav>
 <div class="toasts" id="toasts" aria-live="polite"></div>
