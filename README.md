@@ -3,7 +3,7 @@
 Gemini · GPT · Claude의 새 모델 출시와 퇴역 공지를 추적하는 독립 시스템입니다. Claude 예약 작업 없이 GitHub만으로 돌아갑니다.
 
 ```
-GitHub Actions (3시간마다)
+GitHub Actions (cron-job.org가 3시간마다 실행, GitHub 자체 예약은 12시간마다 예비)
   └─ tracker/track.py ── 공식 changelog·릴리스 노트·뉴스 피드 수집
         ├─ 새 항목 판별 (tracker/state.json에 본 항목 기록)
         ├─ site/data.json, site/feed.xml 갱신 → 커밋

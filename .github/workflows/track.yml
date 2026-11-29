@@ -1,8 +1,10 @@
 name: track-frontier-models
 
 on:
+  # Main schedule: cron-job.org calls workflow_dispatch every 3 hours (KST 00:07, 03:07, ...).
+  # GitHub's own schedule is only a backup in case the external caller stops; it is often delayed.
   schedule:
-    - cron: "17 */3 * * *"   # every 3 hours (UTC)
+    - cron: "41 */12 * * *"   # every 12 hours (UTC)
   workflow_dispatch: {}
   push:
     branches: [main]
