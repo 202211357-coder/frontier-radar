@@ -5,6 +5,7 @@
      the Gemini sparkle as the nucleus, electrons in the gas's emission colour.
    - OpenAI GPT-6 models are named after sky bodies (Astra star, Sol sun, Terra earth, Luna moon): a night tile.
    - Anthropic Claude models are named after literary forms (Haiku, Sonnet, Opus, Fable, Mythos): a paper tile.
+     Opus is read as the magnum opus of that ladder (short poem, 14-line poem, the great work): a closed thick volume.
    What a model specialises in (security, research, voice, video, speed...) adds a small badge.
    A model the tracker has never seen gets a tile by the same rules: a new element, sky word or literary form
    is looked up in the tables below; anything else falls back to the company mark with its version number. */
@@ -165,9 +166,24 @@ function anthropic(model, id, rnd, spec, seed) {
     s += `<rect x="44" y="30" width="112" height="146" rx="8" fill="#fffdf8" stroke="#e2c4a6" stroke-width="1.5"/>`;
     let y = 46; [4, 4, 4, 2].forEach((n, g) => { for (let i = 0; i < n; i++) { const w = 64 + rnd() * 22; s += `<line x1="${g === 3 ? 66 : 56}" y1="${f1(y)}" x2="${f1((g === 3 ? 66 : 56) + w)}" y2="${f1(y)}" stroke="${ink}" stroke-opacity=".62" stroke-width="3" stroke-linecap="round"/>`; y += 7.6; } y += 5.5; });
     s += `<g transform="translate(152 40)">${burst(0, 0, 20, orange, 12, seed)}</g>`;
-  } else if (kind === 'opus') { // a score: five staff lines, the burst as the note heads
-    for (let i = 0; i < 5; i++) s += `<line x1="28" y1="${70 + i * 14}" x2="172" y2="${70 + i * 14}" stroke="${ink}" stroke-opacity=".5" stroke-width="2"/>`;
-    [[62, 112], [100, 91], [138, 70]].forEach(([x, y], i) => { s += `<line x1="${x + 12}" y1="${y}" x2="${x + 12}" y2="${y - 50}" stroke="${ink}" stroke-width="3.4" stroke-linecap="round"/><g transform="translate(${x} ${y})">${burst(0, 0, 15, orange, 10, seed + i)}</g>`; });
+  } else if (kind === 'opus') { // the magnum opus: a thick leather-bound volume, closed, the burst stamped in gold on the cover
+    s += `<defs><linearGradient id="${id}c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b4502d"/><stop offset="1" stop-color="#6e2614"/></linearGradient>
+      <linearGradient id="${id}s" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5a1d0f"/><stop offset=".5" stop-color="#8a3519"/><stop offset="1" stop-color="#4c180c"/></linearGradient>
+      <linearGradient id="${id}a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe7a3"/><stop offset=".5" stop-color="#e0aa45"/><stop offset="1" stop-color="#b37a22"/></linearGradient></defs>`;
+    s += '<g transform="translate(12 -8)">';
+    s += `<ellipse cx="104" cy="172" rx="62" ry="7" fill="rgba(90,40,20,.18)"/>`;
+    s += `<path d="M148 42 L160 50 V172 L148 166 Z" fill="#f3e3c8"/>`; // page block seen from the fore-edge
+    for (let i = 0; i < 9; i++) s += `<line x1="${150 + i * 1.1}" y1="${f1(44 + i * .9)}" x2="${150 + i * 1.1}" y2="${f1(166 + i * .6)}" stroke="#d4b896" stroke-width=".8"/>`;
+    s += `<path d="M148 42 L160 50 L58 50 L46 42 Z" fill="#e9d4b2"/>`; // top edge of the pages
+    s += `<rect x="46" y="42" width="102" height="124" rx="5" fill="url(#${id}c)"/>`;
+    s += `<rect x="46" y="42" width="20" height="124" rx="4" fill="url(#${id}s)"/>`; // spine with raised bands
+    [62, 86, 110, 134].forEach(y => { s += `<rect x="46" y="${y}" width="20" height="5" rx="2" fill="#a8461f"/><rect x="46" y="${y}" width="20" height="1.6" fill="#d77a4a" fill-opacity=".7"/>`; });
+    s += `<rect x="74" y="52" width="66" height="104" rx="4" fill="none" stroke="url(#${id}a)" stroke-width="2.2"/><rect x="79" y="57" width="56" height="94" rx="3" fill="none" stroke="url(#${id}a)" stroke-opacity=".6" stroke-width="1"/>`;
+    s += `<g transform="translate(107 98)">${burst(0, 0, 21, `url(#${id}a)`, 12, seed)}</g>`;
+    s += `<rect x="92" y="130" width="30" height="3" rx="1.5" fill="url(#${id}a)" fill-opacity=".8"/>`;
+    s += `<path d="M118 166 V186 L123 181 L128 186 V166 Z" fill="#c9302c"/>`; // ribbon bookmark
+    s += `<path d="M50 46 H144" stroke="#fff" stroke-opacity=".25" stroke-width="2" stroke-linecap="round"/>`;
+    s += '</g>';
   } else if (kind === 'fable') { // an open book, the burst rising from the spine like a spark
     s += `<path d="M100 150 C78 138 52 138 30 146 V82 C52 74 78 74 100 86 Z" fill="#fffdf8" stroke="#c99a74" stroke-width="2"/><path d="M100 150 C122 138 148 138 170 146 V82 C148 74 122 74 100 86 Z" fill="#fffaf1" stroke="#c99a74" stroke-width="2"/>`;
     for (let i = 0; i < 4; i++) { s += `<line x1="44" y1="${98 + i * 11}" x2="88" y2="${94 + i * 11}" stroke="${ink}" stroke-opacity=".35" stroke-width="2.4" stroke-linecap="round"/><line x1="112" y1="${94 + i * 11}" x2="156" y2="${98 + i * 11}" stroke="${ink}" stroke-opacity=".35" stroke-width="2.4" stroke-linecap="round"/>`; }
