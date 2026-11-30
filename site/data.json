@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30",
+ "updated": "2026-12-01",
  "schedule": "3시간마다 자동 점검",
  "vendors": {
   "google": {
@@ -459,27 +459,6 @@
   }
  ],
  "upcoming": [
-  {
-   "date": "2026-11-30",
-   "vendor": "google",
-   "title": "Gemini 4 Carbon·Argon 프로모션가 종료",
-   "detail": "12-01부터 $4 / $20 (2배)",
-   "src": "carbon"
-  },
-  {
-   "date": "2026-11-30",
-   "vendor": "anthropic",
-   "title": "Claude Sonnet 4.5 API 퇴역",
-   "detail": "Sonnet 5.5로 이전",
-   "src": "claudeRN"
-  },
-  {
-   "date": "2026-11-30",
-   "vendor": "anthropic",
-   "title": "Opus 4.8 fast mode 제거",
-   "detail": "Opus 5.5로 이전",
-   "src": "claudeRN"
-  },
   {
    "date": "2026-12-01",
    "vendor": "google",
@@ -1206,7 +1185,7 @@
    7.5
   ]
  ],
- "checked": "2026-11-30 21:07 KST",
+ "checked": "2026-12-01 00:07 KST",
  "errors": [],
  "watch": [
   {
@@ -1225,7 +1204,7 @@
    "kind": "dated",
    "url": "https://platform.claude.com/docs/en/release-notes/overview",
    "ok": true,
-   "items": 399
+   "items": 400
   },
   {
    "id": "openai-rn",
