@@ -28,7 +28,7 @@ const ls = {
 
 let D, seen = null, firstVisit = false;
 const prefs = Object.assign({theme:'light', calm:false, vendors:VS.slice()}, ls.get('fmr-prefs', {}));
-let spotFx = null, coFx = null; // particle fields of the spotlight and the company header, made once the page is set up
+let spotFx = null, coFx = null, dexFx = null; // particle fields of the spotlight, the company header and the collection's detail card, made once the page is set up
 if (!Array.isArray(prefs.vendors)) prefs.vendors = VS.slice();
 prefs.vendors = prefs.vendors.filter(v => VS.includes(v));
 let marks = ls.get('fmr-marks', []); if (!Array.isArray(marks)) marks = [];
@@ -62,6 +62,7 @@ function applyPrefs() {
   document.documentElement.toggleAttribute('data-calm', !!prefs.calm);
   if (spotFx) { spotFx.set(slideEmb($('#spot-track').children[spot])); spotFx.run(); }
   if (coFx) { coFx.set($('#ch .ch-art fmr-emblem')); coFx.run(); }
+  if (dexFx) { dexFx.set($('#dexd .art fmr-emblem')); dexFx.run(); }
 }
 function savePrefs() { ls.set('fmr-prefs', prefs); applyPrefs(); }
 applyPrefs();
@@ -375,16 +376,17 @@ function renderDex() {
     <span class="no num">${x.no}</span>${emblem(x.name, co, '', x.text)}<b>${esc(nm(x.name))}</b><small>${esc((window.FMR_EMBLEM && FMR_EMBLEM.codeOf(x.name)) || (x.launch ? md(x.launch.date) + ' 출시' : '출시 기록 없음'))}</small>
     <span class="tg ${x.state === 'live' ? 'ok' : 't-retire'}">${esc(stateLabel(x))}</span></button>`).join('') || '<div class="empty">이 조건의 모델이 없습니다.</div>';
   const x = shown.find(y => y.name === dexSel);
-  if (!x) { $('#dexd').innerHTML = ''; return; }
-  $('#dexd').className = 'dexd' + (x.state !== 'live' ? ' gone' : '');
+  if (!x) { $('#dexd').hidden = true; $('#dexd-in').innerHTML = ''; return; }
+  $('#dexd').hidden = false; $('#dexd').className = 'dexd' + (x.state !== 'live' ? ' gone' : '');
   const code = window.FMR_EMBLEM ? FMR_EMBLEM.codeOf(x.name) : '', lead = x.launch || x.retire, desc = lead ? lead.plain || lead.summary || '' : '';
   const fact = (k, val) => val ? `<div>${k}<b>${val}</b></div>` : '';
-  $('#dexd').innerHTML = `<div class="art"><span class="float">${emblem(x.name, co, 'big', x.text)}</span></div><div>
+  $('#dexd-in').innerHTML = `<div class="art"><span class="float">${emblem(x.name, co, 'big', x.text)}</span></div><div>
     <span class="no num">${x.no}</span><h3>${esc(x.name)}</h3>
     <div class="chips2">${code ? `<span class="pill">${esc(code)}</span>` : ''}${x.spec && SPEC_KO[x.spec] ? `<span class="pill">특화 · ${esc(SPEC_KO[x.spec])}</span>` : ''}<span class="tg ${x.state === 'live' ? 'ok' : 't-retire'}">${esc(stateLabel(x))}</span></div>
     ${desc ? `<p class="dsc">${esc(desc)}</p>` : ''}
     <div class="facts">${fact('첫 출시', x.launch ? `${esc(md(x.launch.date))} <small>${esc(ago(x.launch.date))}</small>` : '추적 이전')}${fact('가격 · 입력 / 출력', x.price ? `$${esc(x.price[2])} / $${esc(x.price[3])}` : '—')}${fact('컨텍스트', x.flag ? esc(x.flag.ctx) : '')}${fact('이전 모델', x.flag ? esc(x.flag.prev) : '')}${x.up ? fact('예정 변경', `${esc(md(x.up.date))} <small>${esc(x.up.title)}</small>`) : ''}</div>
     <h4>기록</h4><ol>${x.evs.map(e => { const so = src(e.src); return `<li><span class="num d">${esc(e.date.replace(/-/g, '.'))}</span><span class="tg t-${e.type}">${esc(typeLabel(e))}</span><span class="t">${esc(e.title)}</span>${so ? extLink(so.url, '출처 ↗', 'lnk2') : ''}</li>`; }).join('')}</ol></div>`;
+  if (dexFx) dexFx.set($('#dexd .art fmr-emblem'));
 }
 function renderGains(fls) {
   $('#gtabs').innerHTML = fls.length > 1 ? fls.map((f, i) => `<button aria-pressed="${i === gIdx}" data-g="${i}">${esc(nm(f.prev))} → ${esc(nm(f.model))}</button>`).join('') : '';
@@ -594,7 +596,9 @@ function makeOrbitFx(box, cv, {anchor, count = w => w < 640 ? 150 : 300, alpha =
 const slideEmb = s => s && s.querySelector('.sl-art fmr-emblem');
 // the spotlight slides scroll sideways, so its emblem is placed by where it sits within its slide
 spotFx = makeOrbitFx($('#spot'), $('#spot-fx'), {anchor: (e, br) => { const s = e.closest('.slide'), sr = s.getBoundingClientRect(), er = e.getBoundingClientRect(); return [er.left - sr.left + er.width / 2, er.top - br.top + er.height / 2]; }});
-coFx = makeOrbitFx($('#chbox'), $('#ch-fx'), {anchor: (e, br) => { const er = e.getBoundingClientRect(); return [er.left - br.left + er.width / 2, er.top - br.top + er.height / 2]; }, count: w => w < 640 ? 90 : 180});
+const inCard = (e, br) => { const er = e.getBoundingClientRect(); return [er.left - br.left + er.width / 2, er.top - br.top + er.height / 2]; };
+coFx = makeOrbitFx($('#chbox'), $('#ch-fx'), {anchor: inCard, count: w => w < 640 ? 90 : 180});
+dexFx = makeOrbitFx($('#dexd'), $('#dexd-fx'), {anchor: inCard, count: w => w < 640 ? 110 : 220});
 // the spotlight follows swipes too: whichever slide sits in view becomes current
 let spotScroll = 0;
 $('#spot-track').addEventListener('scroll', () => { clearTimeout(spotScroll); spotScroll = setTimeout(() => { const t = $('#spot-track'), i = Math.round(t.scrollLeft / (t.clientWidth || 1)); if (i !== spot && t.children[i]) { spot = i; $('#spot-n').textContent = `${String(i + 1).padStart(2, '0')} / ${String(t.children.length).padStart(2, '0')}`; $$('#spot-dots button').forEach((b, k) => b.setAttribute('aria-current', k === i)); if (spotFx) spotFx.set(slideEmb(t.children[i])); } }, 120); }, {passive:true});
