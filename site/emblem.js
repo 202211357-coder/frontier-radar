@@ -1,20 +1,26 @@
 'use strict';
-/* Model emblems, generated from the model's name.
-   Each company's naming motif drives the picture, and the company mark sits on every tile:
-   - Google Gemini 4 models are named after elements: a periodic-table tile with that element's Bohr shells,
-     the Gemini sparkle as the nucleus, electrons in the gas's emission colour.
-   - OpenAI GPT-6 models are named after sky bodies (Astra star, Sol sun, Terra earth, Luna moon): a night tile.
-   - Anthropic Claude models are named after literary forms (Haiku, Sonnet, Opus, Fable, Mythos): a paper tile.
-     Opus is read as the magnum opus of that ladder (short poem, 14-line poem, the great work): a closed thick volume.
-   What a model specialises in (security, research, voice, video, speed...) adds a small badge.
-   A model the tracker has never seen gets a tile by the same rules: a new element, sky word or literary form
-   is looked up in the tables below; anything else falls back to the company mark with its version number. */
+/* Model emblems, generated from the model's name and painted as glass objects on a canvas.
+   Every emblem is one cut-glass solid in the style of a faceted crystal: a thick back rim, a bevelled band,
+   then either facets that meet at an apex, a flat polished table, or a hollow centre that holds a bead.
+   The company's naming motif picks the solid:
+   - Google Gemini models are named after elements: a four-point crystal (the Gemini sparkle) whose colour, waist,
+     cut and extras follow the element's group and period (noble gas: hollow with a bead; halogen: twinned;
+     alkali and alkaline earth: a metal collar; transition metal: its own tint for copper, silver and gold).
+   - OpenAI GPT models are named after sky bodies (Sol sun, Terra earth, Luna moon, Astra star): a glass sun,
+     globe, crescent, six-point star or planet, with the OpenAI rosette engraved on it.
+   - Anthropic Claude models are named after literary forms: Haiku is a red seal engraved with three strokes (5-7-5),
+     Sonnet a glass tablet of 14 lines (4-4-4-2), Opus a thick closed volume with a gold-stamped cover, Fable an open
+     book with the Claude burst rising from it, Mythos a labyrinth disc. Anything else is the burst itself in glass.
+   What a model specialises in (security, research, voice, video, speed...) adds a small glass badge, and the version
+   sits on a glass chip. A model the tracker has never seen is drawn by the same rules from the tables below.
+   The page asks for <fmr-emblem> elements; each is painted once per name and size, then copied. */
 (() => {
+const TAU = Math.PI * 2;
 const f1 = n => (Math.round(n * 10) / 10).toString();
 const escx = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function seedOf(s) { let h = 2166136261; for (const c of s.toLowerCase()) { h ^= c.codePointAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
 function rngOf(seed) { let a = seed || 1; return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
-let uid = 0;
+const FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,system-ui,sans-serif";
 
 /* ---------- lookup tables ---------- */
 // symbol, English name, Korean name; index + 1 = atomic number
@@ -24,22 +30,22 @@ const EL = ('H Hydrogen 수소|He Helium 헬륨|Li Lithium 리튬|Be Beryllium �
   'Ga Gallium 갈륨|Ge Germanium 저마늄|As Arsenic 비소|Se Selenium 셀레늄|Br Bromine 브로민|Kr Krypton 크립톤|Rb Rubidium 루비듐|Sr Strontium 스트론튬|Y Yttrium 이트륨|Zr Zirconium 지르코늄|' +
   'Nb Niobium 나이오븀|Mo Molybdenum 몰리브데넘|Tc Technetium 테크네튬|Ru Ruthenium 루테늄|Rh Rhodium 로듐|Pd Palladium 팔라듐|Ag Silver 은|Cd Cadmium 카드뮴|In Indium 인듐|Sn Tin 주석|' +
   'Sb Antimony 안티모니|Te Tellurium 텔루륨|I Iodine 아이오딘|Xe Xenon 제논').split('|').map((s, i) => { const [sym, en, ko] = s.split(' '); return {z: i + 1, sym, en, ko}; });
-// glow of the gas or the look of the solid
-const GLOW = {H:'#ff4fa8', He:'#ffb07a', Ne:'#ff5b2e', Ar:'#a98bff', Kr:'#dfe8ff', Xe:'#6aa6ff', N:'#a07bff', O:'#6fd0ff', C:'#3d4450', Si:'#7d8796', Fe:'#b86b45', Cu:'#d9773f', Ag:'#d7dde6', Na:'#ffcb3d', Li:'#ff4060'};
 // OpenAI sky words
 const SKY = {sol:'sun', helios:'sun', terra:'earth', gaia:'earth', luna:'moon', selene:'moon', astra:'star', stella:'star', nova:'star', vega:'star', sirius:'star', polaris:'star', orion:'star',
-  mars:'planet', venus:'planet', jupiter:'planet', saturn:'ringed', mercury:'planet', neptune:'planet', comet:'comet', aurora:'aurora'};
-const SKY_KO = {sun:'태양', earth:'지구', moon:'달', star:'별', planet:'행성', ringed:'고리 행성', comet:'혜성', aurora:'오로라'};
+  mars:'planet', venus:'planet', jupiter:'planet', saturn:'ringed', mercury:'planet', neptune:'planet', comet:'star', aurora:'mark'};
+const SKY_KO = {sun:'태양', earth:'지구', moon:'달', star:'별', planet:'행성', ringed:'고리 행성', mark:'하늘'};
 const SKY_NAME = {sol:'Sol · 태양', terra:'Terra · 지구', luna:'Luna · 달', astra:'Astra · 라틴어로 별', nova:'Nova · 새 별'};
+const PLANET_HUE = {mars: 12, venus: 44, jupiter: 28, saturn: 40, mercury: 30, neptune: 212};
 // Anthropic literary forms: Japanese verse, European verse, the work itself, the tale
 const LIT = {haiku:'haiku', tanka:'haiku', senryu:'haiku', sonnet:'sonnet', ode:'sonnet', elegy:'sonnet', ballad:'sonnet', villanelle:'sonnet',
   opus:'opus', magnum:'opus', fable:'fable', parable:'fable', tale:'fable', saga:'fable', mythos:'mythos', myth:'mythos', legend:'mythos', epic:'mythos'};
-const LIT_NAME = {haiku:'Haiku · 일본 17음 정형시', sonnet:'Sonnet · 유럽 14행 정형시', opus:'Opus · 작품', fable:'Fable · 우화', mythos:'Mythos · 신화'};
+const LIT_NAME = {haiku:'Haiku · 일본 17음 정형시', sonnet:'Sonnet · 유럽 14행 정형시', opus:'Opus · 대작', fable:'Fable · 우화', mythos:'Mythos · 신화'};
 // what a model is for: from its name, or from its summary when one is given
 // [badge, pattern on the model name, stricter pattern on its summary (null: name only)]
 const SPEC = [['shield', /\b(cyber|security|mythos)\b/i, /cyber|보안 특화/i], ['helix', /\b(rosalind|bio)\b/i, /생명과학|life science/i], ['wave', /\b(live|voice|audio|tts|speech|transcribe)\b/i, /음성 (대화|모델)/],
   ['play', /\b(omni|video|veo)\b/i, /영상 생성|video generation/i], ['globe', /\b(genie|world)\b/i, /월드 모델|world model/i], ['branch', /\bdecision\b/i, null], ['frame', /\b(image|imagen)\b/i, null],
   ['bolt', /\b(flash|mini|nano|lite|hydrogen|haiku|terra)\b/i, null], ['bubble', /\bchat\b/i, null]];
+const HUE = {google: 226, openai: 166, anthropic: 18};
 
 const words = m => m.split(/[\s/·()-]+/).filter(Boolean);
 const versionOf = m => (m.match(/\b\d+(?:\.\d+)?\b/) || [''])[0];
@@ -47,163 +53,289 @@ function elementOf(model) { for (const w of words(model)) { const e = EL.find(x 
 function skyOf(model) { for (const w of words(model)) if (SKY[w.toLowerCase()]) return {word: w.toLowerCase(), kind: SKY[w.toLowerCase()]}; return null; }
 function litOf(model) { for (const w of words(model)) if (LIT[w.toLowerCase()]) return {word: w.toLowerCase(), kind: LIT[w.toLowerCase()]}; return null; }
 function specOf(model, text) { const s = SPEC.find(([, re]) => re.test(model)) || (text ? SPEC.find(([, , re]) => re && re.test(text)) : null); return s ? s[0] : ''; }
-
-// shells by the Madelung order: right for the light elements these names use
-function shells(z) {
-  const order = [[1, 2], [2, 2], [2, 6], [3, 2], [3, 6], [4, 2], [3, 10], [4, 6], [5, 2], [4, 10], [5, 6]];
-  const n = {}; let left = z;
-  for (const [sh, cap] of order) { if (left <= 0) break; const k = Math.min(cap, left); n[sh] = (n[sh] || 0) + k; left -= k; }
-  return Object.keys(n).sort().map(k => n[k]);
+// group and period of the light elements these names use (periods 1 to 5)
+function placeOf(z) {
+  const starts = [0, 2, 10, 18, 36, 54], period = starts.findIndex((s, i) => z > s && z <= (starts[i + 1] || 999)) + 1, k = z - starts[period - 1];
+  if (period === 1) return {period, group: z === 1 ? 1 : 18};
+  if (period <= 3) return {period, group: k <= 2 ? k : k + 10};
+  return {period, group: k};
 }
 
-/* ---------- shared pieces ---------- */
-const sparkle = (cx, cy, r, fill, inner = .26) => { let d = ''; for (let i = 0; i <= 4; i++) { const a = -Math.PI / 2 + i * Math.PI / 2, x = cx + r * Math.cos(a), y = cy + r * Math.sin(a); if (!i) { d += `M${f1(x)} ${f1(y)}`; continue; } const m = a - Math.PI / 4; d += `Q${f1(cx + r * inner * Math.cos(m))} ${f1(cy + r * inner * Math.sin(m))} ${f1(x)} ${f1(y)}`; } return `<path d="${d}Z" fill="${fill}"/>`; };
-// the OpenAI mark, simplified: six rounded links laid around a hexagon, each overlapping the next
-const rosette = (cx, cy, r, stroke, w) => { let s = ''; const bw = r * .46, bh = r * 1.02; for (let i = 0; i < 6; i++) s += `<rect x="${f1(cx + r * .06)}" y="${f1(cy - bh * .82)}" width="${f1(bw)}" height="${f1(bh)}" rx="${f1(bw / 2)}" fill="none" stroke="${stroke}" stroke-width="${f1(w)}" transform="rotate(${i * 60} ${f1(cx)} ${f1(cy)})"/>`; return s; };
-const burst = (cx, cy, r, fill, n = 12, seed = 1) => { const rnd = rngOf(seed); let s = ''; for (let i = 0; i < n; i++) { const a = i * 2 * Math.PI / n - Math.PI / 2, l = r * (.72 + rnd() * .28), w = r * .16; const x1 = cx + l * Math.cos(a), y1 = cy + l * Math.sin(a); s += `<line x1="${f1(cx)}" y1="${f1(cy)}" x2="${f1(x1)}" y2="${f1(y1)}" stroke="${fill}" stroke-width="${f1(w)}" stroke-linecap="round"/>`; } return s; };
-function badge(kind, x, y, col) {
-  const g = (inner) => `<g transform="translate(${x} ${y})"><circle r="17" fill="#fff" fill-opacity=".92"/><circle r="17" fill="none" stroke="${col}" stroke-opacity=".35" stroke-width="1.5"/><g fill="none" stroke="${col}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${inner}</g></g>`;
-  switch (kind) {
-    case 'shield': return g('<path d="M0 -9 L8 -6 V0 C8 6 4 9 0 11 C-4 9 -8 6 -8 0 V-6 Z"/>');
-    case 'helix': return g('<path d="M-6 -10 C6 -4 6 4 -6 10 M6 -10 C-6 -4 -6 4 6 10 M-4 -5 H4 M-4 5 H4"/>');
-    case 'wave': return g('<path d="M-10 0 V0 M-5 -6 V6 M0 -10 V10 M5 -6 V6 M10 -2 V2"/>');
-    case 'play': return g('<path d="M-4 -7 L7 0 L-4 7 Z" fill="' + col + '"/>');
-    case 'globe': return g('<circle r="9"/><path d="M-9 0 H9 M0 -9 C5 -4 5 4 0 9 C-5 4 -5 -4 0 -9"/>');
-    case 'branch': return g('<path d="M-8 8 V-2 C-8 -6 -4 -8 0 -8 H8 M-8 2 C-8 -2 -4 -2 0 -2 H8 M5 -11 L8 -8 L5 -5"/>');
-    case 'frame': return g('<rect x="-9" y="-7" width="18" height="14" rx="2"/><path d="M-9 4 L-3 -1 L2 3 L5 0 L9 4"/>');
-    case 'bolt': return g('<path d="M2 -11 L-6 2 H0 L-2 11 L6 -2 H0 Z" fill="' + col + '"/>');
-    case 'bubble': return g('<path d="M-9 -6 H9 V5 H-1 L-6 9 V5 H-9 Z"/>');
-    default: return '';
+/* ---------- glass ---------- */
+const hsl = (h, s, l, a = 1) => `hsla(${f1(h)},${f1(Math.max(0, Math.min(100, s)))}%,${f1(Math.max(0, Math.min(100, l)))}%,${a})`;
+function poly(ctx, pts, fill, edge, w = .35) {
+  ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]); ctx.closePath();
+  ctx.fillStyle = fill; ctx.fill(); if (edge) { ctx.strokeStyle = edge; ctx.lineWidth = w; ctx.stroke(); }
+}
+function shadow(ctx, x, y, w, h, color) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(w, h);
+  const g = ctx.createRadialGradient(0, 0, 0, 0, 0, 1); g.addColorStop(0, color); g.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = g; ctx.fillRect(-1, -1, 2, 2); ctx.restore();
+}
+function rr(ctx, x, y, w, h, r) { ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+// a line cut into the glass: the main stroke plus an offset one, light under dark for an incision, dark under light for a raised line
+function engrave(ctx, trace, w, main, shade) {
+  ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.lineWidth = w;
+  ctx.save(); ctx.translate(.9, 1.1); ctx.beginPath(); trace(); ctx.strokeStyle = shade; ctx.stroke(); ctx.restore();
+  ctx.beginPath(); trace(); ctx.strokeStyle = main; ctx.stroke(); ctx.restore();
+}
+
+// outlines, all around (0, 0); in superellipse() power 1 is an ellipse, above 1 the sides pinch in (a four-point star), below 1 they square off
+function superellipse(n, rx, ry, power) {
+  return Array.from({length: n}, (_, i) => {
+    const a = TAU * i / n, x = Math.cos(a), y = Math.sin(a), r = (Math.abs(x) ** (2 / power) + Math.abs(y) ** (2 / power)) ** (-power / 2);
+    return [rx * r * x, ry * r * y];
+  });
+}
+function star(n, R, r, jitter = 0, seed = 1) {
+  const rnd = rngOf(seed), pts = [];
+  for (let i = 0; i < n; i++) { const a = i * TAU / n - Math.PI / 2, t = R * (1 - jitter * rnd()); pts.push([t * Math.cos(a), t * Math.sin(a)], [r * Math.cos(a + Math.PI / n), r * Math.sin(a + Math.PI / n)]); }
+  return pts;
+}
+const flower = (n, lobes, R, dip) => Array.from({length: n}, (_, i) => { const a = TAU * i / n, r = R * (1 - dip * (.5 - .5 * Math.cos(lobes * a))); return [r * Math.cos(a), r * Math.sin(a)]; });
+
+/* One cut-glass solid, after a faceted crystal: the back rim gives thickness, the bevel band catches the light by
+   the direction it faces, and the centre is faceted to an apex, polished flat, or hollow around a bead.
+   o: hue, sat (x), lit (+), cut (every cut-th edge is bright), bevel, depth [dx, dy], seed, apex,
+      hueAt(i) for per-facet colour, rim {hue, sat, lit} to colour the thickness (a book's pages), flat, hollow, core(ctx, inner). */
+function solid(ctx, front, o) {
+  const n = front.length, hue = o.hue, sat = o.sat ?? 1, lit = o.lit ?? 0, seed = o.seed ?? 0, bevel = o.bevel ?? .45, cut = o.cut || 4;
+  const [dx, dy] = o.depth || [7, 7], bright = o.bright || (i => i % cut === 0);
+  const at = (k, ox, oy) => front.map(([x, y]) => [ox + k * x, oy + k * y]);
+  const back = at(.96, dx, dy), inner = at(bevel, -2, -3), innerBack = at(bevel - .06, 1, 1);
+  const col = (h, s, l, t) => hsl(h, s * (t ? t.sat : sat), l + (t ? t.lit : lit));
+  function band(out, ins, surface, tone) {
+    for (let i = 0; i < n; i++) {
+      const j = (i + 1) % n, mx = (out[i][0] + out[j][0]) / 2, my = (out[i][1] + out[j][1]) / 2;
+      const light = (Math.cos(Math.atan2(my, mx) + 1.9) + 1) / 2, shift = Math.sin(i * 1.3 + seed) * (o.flat ? 6 : 17), h = tone ? tone.hue : o.hueAt ? o.hueAt(i) : hue;
+      const g = ctx.createLinearGradient(mx, my, (ins[i][0] + ins[j][0]) / 2, (ins[i][1] + ins[j][1]) / 2);
+      g.addColorStop(0, col(h + shift, 67, 31 + light * 47, tone));
+      g.addColorStop(surface === 'rim' ? .18 : .38, col(h - 17, 78, 81 + 13 * light, tone));
+      g.addColorStop(.63, col(h + shift, 76, 49 + light * 26, tone));
+      g.addColorStop(1, col(h + 13, 85, 92, tone));
+      poly(ctx, [out[i], out[j], ins[j], ins[i]], g, bright(i) ? 'rgba(255,255,255,.8)' : 'rgba(255,255,255,.16)');
+    }
   }
-}
-function tile(id, top, bottom, rim) {
-  return `<defs><linearGradient id="${id}t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${top}"/><stop offset="1" stop-color="${bottom}"/></linearGradient>
-    <linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
-    <rect x="4" y="4" width="192" height="192" rx="46" fill="url(#${id}t)"/>
-    <path d="M8 50 Q8 8 50 8 H150 Q192 8 192 50 V70 Q100 100 8 70 Z" fill="url(#${id}g)"/>
-    <rect x="4.75" y="4.75" width="190.5" height="190.5" rx="45.3" fill="none" stroke="${rim}" stroke-width="1.5"/>`;
-}
-const label = (x, y, txt, size, fill, anchor = 'start', weight = 800) => `<text x="${x}" y="${y}" font-size="${size}" font-weight="${weight}" fill="${fill}" text-anchor="${anchor}" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,system-ui,sans-serif" letter-spacing="-.5">${escx(txt)}</text>`;
-
-/* ---------- Gemini: periodic-table tile + Bohr atom with the sparkle as nucleus ---------- */
-function gemini(model, id, rnd, spec) {
-  const el = elementOf(model), v = versionOf(model);
-  let s = tile(id, '#f4f8ff', '#dbe7ff', 'rgba(80,120,220,.35)');
-  s += `<defs><linearGradient id="${id}n" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f8bff"/><stop offset=".55" stop-color="#7a5cff"/><stop offset="1" stop-color="#c25cff"/></linearGradient></defs>`;
-  if (el) {
-    const sh = shells(el.z), glow = GLOW[el.sym] || '#5b8cff', n = sh.length, rMax = 58, rMin = 24, cx = 100, cy = 96;
-    sh.forEach((cnt, i) => {
-      const r = n === 1 ? 40 : rMin + (rMax - rMin) * i / (n - 1);
-      s += `<circle cx="${cx}" cy="${cy}" r="${f1(r)}" fill="none" stroke="#5170c8" stroke-opacity=".34" stroke-width="1.6"/>`;
-      const shown = Math.min(cnt, 18), off = rnd() * Math.PI * 2;
-      for (let k = 0; k < shown; k++) { const a = off + k * 2 * Math.PI / shown, x = cx + r * Math.cos(a), y = cy + r * Math.sin(a); s += `<circle cx="${f1(x)}" cy="${f1(y)}" r="6.4" fill="${glow}" fill-opacity=".28"/><circle cx="${f1(x)}" cy="${f1(y)}" r="3.6" fill="${glow}"/>`; }
-    });
-    s += sparkle(cx, cy, 19, `url(#${id}n)`);
-    s += label(22, 40, String(el.z), 24, '#2a3a6a', 'start', 700);
-    s += label(100, 182, el.sym, 30, '#1b2850', 'middle');
-    if (v) s += label(178, 40, v, 18, '#5170c8', 'end', 700);
-  } else { // not an element: the sparkle carries the tile, with the model's kind as a badge
-    s += sparkle(100, 96, 62, `url(#${id}n)`, .22);
-    s += sparkle(100, 96, 30, '#fff', .2).replace('fill="#fff"', 'fill="#fff" fill-opacity=".35"');
-    if (v) s += label(100, 182, v, 26, '#1b2850', 'middle');
+  band(back, front, 'rim', o.rim);
+  band(front, inner, 'face');
+  if (o.hollow) {
+    band(inner, innerBack, 'rim');
+    if (o.core) o.core(ctx, inner);
+  } else if (o.flat) { // a polished table, with a soft reflection across its upper left
+    const g = ctx.createLinearGradient(-70, -80, 70, 80);
+    g.addColorStop(0, col(hue + 9, 75, 93)); g.addColorStop(.45, col(hue - 6, 72, 70)); g.addColorStop(1, col(hue - 12, 74, 50));
+    poly(ctx, inner, g, 'rgba(255,255,255,.55)', .6);
+    ctx.save(); poly(ctx, inner, 'rgba(0,0,0,0)'); ctx.clip();
+    const s = ctx.createLinearGradient(-60, -70, 10, 10); s.addColorStop(0, 'rgba(255,255,255,.42)'); s.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = s; ctx.beginPath(); ctx.ellipse(-30, -40, 70, 34, -.7, 0, TAU); ctx.fill(); ctx.restore();
+  } else {
+    const c = o.apex || [-4, -6];
+    for (let i = 0; i < n; i++) {
+      const j = (i + 1) % n, h = o.hueAt ? o.hueAt(i) : hue, g = ctx.createLinearGradient(inner[i][0], inner[i][1], c[0], c[1]);
+      g.addColorStop(0, col(h + 9, 75, 95)); g.addColorStop(1, col(h - 12, 72, 46 + 30 * (.5 + .5 * Math.sin(i + seed))));
+      poly(ctx, [inner[i], inner[j], c], g, 'rgba(255,255,255,.45)');
+    }
   }
-  if (spec) s += badge(spec, 166, 164, '#4a63d8');
-  return s;
+  return inner;
+}
+function bead(r, hue) {
+  return ctx => {
+    const g = ctx.createRadialGradient(-2, -3, 0, 0, 0, r);
+    g.addColorStop(0, '#fff'); g.addColorStop(.27, hsl(hue - 14, 86, 91)); g.addColorStop(.69, hsl(hue, 69, 57)); g.addColorStop(.91, hsl(hue + 12, 81, 84)); g.addColorStop(1, hsl(hue, 48, 43));
+    ctx.beginPath(); ctx.arc(0, 0, r, 0, TAU); ctx.fillStyle = g; ctx.fill();
+  };
 }
 
-/* ---------- OpenAI: night tile + sky body, the rosette as the company mark ---------- */
-function openai(model, id, rnd, spec) {
-  const sky = skyOf(model), v = versionOf(model);
-  let s = tile(id, '#0d2a33', '#07151d', 'rgba(140,255,220,.35)');
-  for (let i = 0; i < 26; i++) s += `<circle cx="${f1(14 + rnd() * 172)}" cy="${f1(14 + rnd() * 172)}" r="${f1(.6 + rnd() * 1.3)}" fill="#e8fff8" fill-opacity="${f1(.35 + rnd() * .55)}"/>`;
-  const kind = sky ? sky.kind : 'mark', cx = 100, cy = 94;
-  s += `<defs><radialGradient id="${id}b" cx=".38" cy=".34" r=".75">`;
-  if (kind === 'sun') s += `<stop offset="0" stop-color="#fff6c8"/><stop offset=".45" stop-color="#ffc23d"/><stop offset="1" stop-color="#ff7a1a"/>`;
-  else if (kind === 'earth') s += `<stop offset="0" stop-color="#8fe6ff"/><stop offset=".55" stop-color="#2b8fd8"/><stop offset="1" stop-color="#0d3f7a"/>`;
-  else if (kind === 'moon') s += `<stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#d9e2ea"/><stop offset="1" stop-color="#8e9aa8"/>`;
-  else if (kind === 'planet' || kind === 'ringed') s += `<stop offset="0" stop-color="#ffe7b8"/><stop offset=".55" stop-color="#e0a35e"/><stop offset="1" stop-color="#8a5330"/>`;
-  else s += `<stop offset="0" stop-color="#ffffff"/><stop offset=".4" stop-color="#b8fff0"/><stop offset="1" stop-color="#19c7a0"/>`;
-  s += '</radialGradient></defs>';
-  if (kind === 'sun') {
-    for (let i = 0; i < 16; i++) { const a = i * Math.PI / 8, r1 = 46, r2 = i % 2 ? 62 : 72; s += `<line x1="${f1(cx + r1 * Math.cos(a))}" y1="${f1(cy + r1 * Math.sin(a))}" x2="${f1(cx + r2 * Math.cos(a))}" y2="${f1(cy + r2 * Math.sin(a))}" stroke="#ffb02e" stroke-width="5" stroke-linecap="round" stroke-opacity=".85"/>`; }
-    s += `<circle cx="${cx}" cy="${cy}" r="42" fill="url(#${id}b)"/>` + rosette(cx, cy, 30, 'rgba(255,255,255,.75)', 3);
-  } else if (kind === 'earth') {
-    s += `<circle cx="${cx}" cy="${cy}" r="56" fill="#52d6ff" fill-opacity=".18"/><circle cx="${cx}" cy="${cy}" r="48" fill="url(#${id}b)"/>`;
-    for (let i = 0; i < 4; i++) { const x = 70 + rnd() * 50, y = 66 + rnd() * 50; s += `<path d="M${f1(x)} ${f1(y)} q${f1(8 + rnd() * 10)} ${f1(-6 - rnd() * 6)} ${f1(18 + rnd() * 10)} ${f1(2 + rnd() * 6)} q${f1(-4)} ${f1(10 + rnd() * 6)} ${f1(-16 - rnd() * 6)} ${f1(8)} z" fill="#3fc27a" fill-opacity=".85"/>`; }
-    s += `<ellipse cx="${cx}" cy="${cy}" rx="72" ry="18" fill="none" stroke="#9ffff0" stroke-opacity=".55" stroke-width="2.2" transform="rotate(-18 ${cx} ${cy})"/>` + `<g transform="translate(150 54)">${rosette(0, 0, 11, '#bfffee', 2)}</g>`;
-  } else if (kind === 'moon') {
-    s += `<mask id="${id}m"><rect width="200" height="200" fill="#fff"/><circle cx="${cx + 24}" cy="${cy - 14}" r="44" fill="#000"/></mask>`;
-    s += `<circle cx="${cx}" cy="${cy}" r="50" fill="url(#${id}b)" mask="url(#${id}m)"/>`;
-    for (let i = 0; i < 3; i++) s += `<circle cx="${f1(70 + rnd() * 12)}" cy="${f1(80 + i * 18)}" r="${f1(3 + rnd() * 4)}" fill="#9aa6b4" fill-opacity=".6" mask="url(#${id}m)"/>`;
-    s += `<g transform="translate(132 86)">${rosette(0, 0, 18, '#e6fff9', 2.4)}</g>`;
+/* ---------- company marks, as engraving ---------- */
+// OpenAI: six rounded links laid around a hexagon
+const rosette = (ctx, r) => () => { const bw = r * .46, bh = r * 1.02; for (let i = 0; i < 6; i++) { ctx.save(); ctx.rotate(i * TAU / 6); rr(ctx, r * .06, -bh * .82, bw, bh, bw / 2); ctx.restore(); } };
+// Claude: rays of uneven length from one point
+const rays = (ctx, r, seed, n = 12) => () => { const rnd = rngOf(seed); for (let i = 0; i < n; i++) { const a = i * TAU / n - Math.PI / 2, l = r * (.72 + rnd() * .28); ctx.moveTo(0, 0); ctx.lineTo(l * Math.cos(a), l * Math.sin(a)); } };
+
+/* ---------- Gemini: the element's crystal ---------- */
+function profileOf(z, group, period) { // after the element's place in the table
+  const shift = (z * 13) % 23 - 11, coinage = {29: 22, 47: 207, 79: 43}, noble = [0, 310, 22, 257, 216, 192, 236, 280];
+  if (group === 18) return {hue: noble[period], hollow: true, waist: 2.9 + period * .16, cut: 4 + period};
+  if (group === 17) return {hue: 163 + shift, twin: true, waist: 4.2, cut: 5};
+  if (group <= 2) return {hue: 202 + shift, collar: true, waist: 3.6, cut: 6};
+  if (group >= 3 && group <= 12) return {hue: coinage[z] ?? 195 + shift, waist: 2.9, cut: 4 + period % 3};
+  return {hue: 248 + shift, waist: 3.1 + (group - 13) * .15, cut: 5};
+}
+function crystal(ctx, z, period, p) {
+  const n = 4 * p.cut, rx = 78 + (z * 7 % 14), ry = 84 + period, bevel = .39 + (z * 7 % 17) / 100;
+  solid(ctx, superellipse(n, rx, ry, p.waist + period * .055), {hue: p.hue, cut: p.cut, bevel, depth: [6 + period * .5, 7], seed: z, apex: [-5 + z % 9, -6 - period],
+    hollow: p.hollow, core: bead(3.8 + period * 1.05, p.hue)});
+}
+function gemini(ctx, name, seed) {
+  const el = elementOf(name);
+  let z, period, p;
+  if (el) { const at = placeOf(el.z); z = el.z; period = at.period; p = profileOf(z, at.group, period); }
+  else { z = 1 + seed % 40; period = 3; p = {hue: HUE.google, waist: 3.3, cut: 5}; } // not an element: the plain sparkle in Gemini blue
+  shadow(ctx, 110, 198, 71, 7, 'rgba(60,73,117,.24)'); shadow(ctx, 127, 195, 36, 4, hsl(p.hue, 80, 65, .32));
+  ctx.save(); ctx.translate(106, 100); ctx.rotate(((z * 5 % 15) - 7) * Math.PI / 180);
+  if (p.twin) { ctx.save(); ctx.rotate(.18 + period * .02); ctx.scale(.81, .84); ctx.globalAlpha = .55; crystal(ctx, z, period, p); ctx.restore(); }
+  crystal(ctx, z, period, p);
+  if (p.collar) {
+    const g = ctx.createLinearGradient(-55, 0, 55, 0); g.addColorStop(0, '#586d9a'); g.addColorStop(.28, '#d0efff'); g.addColorStop(.57, '#739de1'); g.addColorStop(1, '#e2eafb');
+    ctx.beginPath(); ctx.ellipse(2, 3, 65, 15, -.37, 0, Math.PI); ctx.strokeStyle = g; ctx.lineWidth = 3; ctx.stroke();
+  }
+  ctx.restore();
+  return p.hue;
+}
+
+/* ---------- OpenAI: the sky body in glass, the rosette engraved ---------- */
+function ring(ctx, hue, front) {
+  ctx.save(); ctx.rotate(-.32); ctx.beginPath(); ctx.rect(-140, front ? 0 : -70, 280, 70); ctx.clip();
+  ctx.beginPath(); ctx.ellipse(0, 0, 104, 26, 0, 0, TAU); ctx.moveTo(80, 0); ctx.ellipse(0, 0, 80, 16, 0, 0, TAU);
+  const g = ctx.createLinearGradient(-104, -20, 104, 20); g.addColorStop(0, hsl(hue, 70, 90, .92)); g.addColorStop(.5, hsl(hue - 10, 72, 62, .86)); g.addColorStop(1, hsl(hue + 10, 80, 93, .92));
+  ctx.fillStyle = g; ctx.fill('evenodd'); ctx.strokeStyle = 'rgba(255,255,255,.8)'; ctx.lineWidth = 1; ctx.stroke(); ctx.restore();
+}
+function openai(ctx, name, seed, rnd) {
+  const sky = skyOf(name), kind = sky ? sky.kind : 'mark';
+  const hue = {sun: 40, earth: 205, moon: 222, star: 170, planet: PLANET_HUE[sky && sky.word] ?? 30, ringed: 40, mark: HUE.openai}[kind];
+  const mark = (r, x = 0, y = 0, main = 'rgba(255,255,255,.85)', shade = 'rgba(10,50,60,.28)') => { ctx.save(); ctx.translate(x, y); engrave(ctx, rosette(ctx, r), Math.max(1.6, r * .11), main, shade); ctx.restore(); };
+  shadow(ctx, 110, 198, 71, 7, 'rgba(60,73,117,.24)'); shadow(ctx, 127, 195, 36, 4, hsl(hue, 80, 65, .32));
+  ctx.save(); ctx.translate(106, 100); ctx.rotate(((seed % 11) - 5) * Math.PI / 180);
+  if (kind === 'sun') { // twelve rays around a hollow that holds the burning core
+    solid(ctx, star(12, 90, 62), {hue, cut: 2, bevel: .62, seed, hollow: true, core: c => {
+      const g = c.createRadialGradient(-6, -8, 2, 0, 0, 32); g.addColorStop(0, '#fffbe6'); g.addColorStop(.4, '#ffd65a'); g.addColorStop(.85, '#ff9a1f'); g.addColorStop(1, '#e86a10');
+      c.beginPath(); c.arc(0, 0, 32, 0, TAU); c.fillStyle = g; c.fill(); }});
+    mark(18, 0, 0, 'rgba(255,255,255,.9)', 'rgba(170,70,0,.35)');
+  } else if (kind === 'earth') { // a cut globe, some facets land
+    const ph = rnd() * TAU, land = Array.from({length: 32}, (_, i) => Math.sin(i * .55 + ph) + .6 * Math.sin(i * 1.7 + 2 * ph) > .55); // land in a few continents, not scattered
+    solid(ctx, superellipse(32, 80, 80, 1), {hue, cut: 4, bevel: .44, seed, hueAt: i => land[i] ? 142 : hue, apex: [-6, -8]});
+    mark(13, -6, -8);
+  } else if (kind === 'moon') { // a glass disc cut to a crescent
+    solid(ctx, superellipse(30, 80, 80, 1), {hue, sat: .28, lit: 4, cut: 3, bevel: .46, seed, apex: [-30, 4]});
+    ctx.save(); ctx.globalCompositeOperation = 'destination-out'; ctx.beginPath(); ctx.arc(34, -26, 70, 0, TAU); ctx.fill(); ctx.restore();
+    ctx.save(); ctx.beginPath(); ctx.arc(0, 0, 80, 0, TAU); ctx.clip(); ctx.beginPath(); ctx.arc(34, -26, 70, 0, TAU);
+    ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.lineWidth = 2.2; ctx.stroke(); ctx.restore();
+    mark(12, -46, 18);
   } else if (kind === 'star') {
-    s += `<circle cx="${cx}" cy="${cy}" r="58" fill="#5dffd8" fill-opacity=".1"/>`;
-    s += `<line x1="${cx}" y1="18" x2="${cx}" y2="170" stroke="#d9fff6" stroke-width="2.2" stroke-opacity=".8"/><line x1="24" y1="${cy}" x2="176" y2="${cy}" stroke="#d9fff6" stroke-width="2.2" stroke-opacity=".8"/>`;
-    s += sparkle(cx, cy, 50, `url(#${id}b)`, .18) + rosette(cx, cy, 18, 'rgba(10,60,50,.55)', 2);
+    solid(ctx, star(6, 92, 40), {hue, cut: 2, bevel: .5, seed, apex: [-3, -5]});
+    mark(14, -3, -5);
   } else if (kind === 'planet' || kind === 'ringed') {
-    if (kind === 'ringed') s += `<ellipse cx="${cx}" cy="${cy}" rx="74" ry="20" fill="none" stroke="#f3d6a4" stroke-opacity=".5" stroke-width="7" transform="rotate(-16 ${cx} ${cy})"/>`;
-    s += `<circle cx="${cx}" cy="${cy}" r="42" fill="url(#${id}b)"/>`;
-    for (let i = 0; i < 3; i++) s += `<path d="M${cx - 40} ${cy - 16 + i * 15} q40 ${f1(6 + rnd() * 4)} 80 0" fill="none" stroke="#7a4426" stroke-opacity=".35" stroke-width="5" stroke-linecap="round"/>`;
-    if (kind === 'ringed') s += `<path d="M${f1(cx - 71)} ${f1(cy + 20)} A74 20 0 0 0 ${f1(cx + 71)} ${f1(cy - 20)}" fill="none" stroke="#fbe6c2" stroke-opacity=".85" stroke-width="7" transform="rotate(-16 ${cx} ${cy})"/>`;
-    s += `<g transform="translate(150 50)">${rosette(0, 0, 13, '#bfffee', 2)}</g>`;
-  } else {
-    s += rosette(cx, cy, 52, `url(#${id}b)`, 8);
+    if (kind === 'ringed') ring(ctx, hue, false);
+    solid(ctx, superellipse(28, 64, 64, 1), {hue, sat: .85, cut: 4, bevel: .48, seed, apex: [-5, -7]});
+    if (kind === 'ringed') ring(ctx, hue, true);
+    mark(11, -5, -7);
+  } else { // no sky word: the rosette itself, as a six-lobed glass
+    solid(ctx, flower(36, 6, 86, .4), {hue, cut: 6, bevel: .5, seed, apex: [-3, -4]});
+    mark(24, -3, -4, 'rgba(255,255,255,.9)', 'rgba(10,60,50,.35)');
   }
-  if (v) s += label(22, 182, v, 22, '#c9fff1', 'start', 800);
-  if (spec) s += badge(spec, 166, 164, '#0f9d74');
-  return s;
+  ctx.restore();
+  return hue;
 }
 
-/* ---------- Anthropic: paper tile + literary form, the burst as a seal ---------- */
-function anthropic(model, id, rnd, spec, seed) {
-  const lit = litOf(model), v = versionOf(model), ink = '#3a2418', orange = '#d9622b';
-  let s = tile(id, '#fff7ec', '#f6dcc4', 'rgba(200,110,60,.35)');
-  const kind = lit ? lit.kind : 'mark';
-  if (kind === 'haiku') { // three brush strokes, 5-7-5, read right to left, with a red seal
-    [[134, 5], [100, 7], [66, 5]].forEach(([x, n], i) => { const len = n * 14; s += `<path d="M${x} ${38} C${x + 4} ${38 + len * .4} ${x - 4} ${38 + len * .7} ${x} ${38 + len}" fill="none" stroke="${ink}" stroke-width="${9 - i}" stroke-linecap="round"/>`; });
-    s += `<g transform="translate(56 152)"><rect x="-17" y="-17" width="34" height="34" rx="6" fill="${orange}"/>${burst(0, 0, 13, '#fff', 10, seed)}</g>`;
-  } else if (kind === 'sonnet') { // a page of 14 lines grouped 4-4-4-2, the last couplet indented
-    s += `<rect x="44" y="30" width="112" height="146" rx="8" fill="#fffdf8" stroke="#e2c4a6" stroke-width="1.5"/>`;
-    let y = 46; [4, 4, 4, 2].forEach((n, g) => { for (let i = 0; i < n; i++) { const w = 64 + rnd() * 22; s += `<line x1="${g === 3 ? 66 : 56}" y1="${f1(y)}" x2="${f1((g === 3 ? 66 : 56) + w)}" y2="${f1(y)}" stroke="${ink}" stroke-opacity=".62" stroke-width="3" stroke-linecap="round"/>`; y += 7.6; } y += 5.5; });
-    s += `<g transform="translate(152 40)">${burst(0, 0, 20, orange, 12, seed)}</g>`;
-  } else if (kind === 'opus') { // the magnum opus: a thick leather-bound volume, closed, the burst stamped in gold on the cover
-    s += `<defs><linearGradient id="${id}c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b4502d"/><stop offset="1" stop-color="#6e2614"/></linearGradient>
-      <linearGradient id="${id}s" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5a1d0f"/><stop offset=".5" stop-color="#8a3519"/><stop offset="1" stop-color="#4c180c"/></linearGradient>
-      <linearGradient id="${id}a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe7a3"/><stop offset=".5" stop-color="#e0aa45"/><stop offset="1" stop-color="#b37a22"/></linearGradient></defs>`;
-    s += '<g transform="translate(12 -8)">';
-    s += `<ellipse cx="104" cy="172" rx="62" ry="7" fill="rgba(90,40,20,.18)"/>`;
-    s += `<path d="M148 42 L160 50 V172 L148 166 Z" fill="#f3e3c8"/>`; // page block seen from the fore-edge
-    for (let i = 0; i < 9; i++) s += `<line x1="${150 + i * 1.1}" y1="${f1(44 + i * .9)}" x2="${150 + i * 1.1}" y2="${f1(166 + i * .6)}" stroke="#d4b896" stroke-width=".8"/>`;
-    s += `<path d="M148 42 L160 50 L58 50 L46 42 Z" fill="#e9d4b2"/>`; // top edge of the pages
-    s += `<rect x="46" y="42" width="102" height="124" rx="5" fill="url(#${id}c)"/>`;
-    s += `<rect x="46" y="42" width="20" height="124" rx="4" fill="url(#${id}s)"/>`; // spine with raised bands
-    [62, 86, 110, 134].forEach(y => { s += `<rect x="46" y="${y}" width="20" height="5" rx="2" fill="#a8461f"/><rect x="46" y="${y}" width="20" height="1.6" fill="#d77a4a" fill-opacity=".7"/>`; });
-    s += `<rect x="74" y="52" width="66" height="104" rx="4" fill="none" stroke="url(#${id}a)" stroke-width="2.2"/><rect x="79" y="57" width="56" height="94" rx="3" fill="none" stroke="url(#${id}a)" stroke-opacity=".6" stroke-width="1"/>`;
-    s += `<g transform="translate(107 98)">${burst(0, 0, 21, `url(#${id}a)`, 12, seed)}</g>`;
-    s += `<rect x="92" y="130" width="30" height="3" rx="1.5" fill="url(#${id}a)" fill-opacity=".8"/>`;
-    s += `<path d="M118 166 V186 L123 181 L128 186 V166 Z" fill="#c9302c"/>`; // ribbon bookmark
-    s += `<path d="M50 46 H144" stroke="#fff" stroke-opacity=".25" stroke-width="2" stroke-linecap="round"/>`;
-    s += '</g>';
-  } else if (kind === 'fable') { // an open book, the burst rising from the spine like a spark
-    s += `<path d="M100 150 C78 138 52 138 30 146 V82 C52 74 78 74 100 86 Z" fill="#fffdf8" stroke="#c99a74" stroke-width="2"/><path d="M100 150 C122 138 148 138 170 146 V82 C148 74 122 74 100 86 Z" fill="#fffaf1" stroke="#c99a74" stroke-width="2"/>`;
-    for (let i = 0; i < 4; i++) { s += `<line x1="44" y1="${98 + i * 11}" x2="88" y2="${94 + i * 11}" stroke="${ink}" stroke-opacity=".35" stroke-width="2.4" stroke-linecap="round"/><line x1="112" y1="${94 + i * 11}" x2="156" y2="${98 + i * 11}" stroke="${ink}" stroke-opacity=".35" stroke-width="2.4" stroke-linecap="round"/>`; }
-    s += `<g transform="translate(100 56)">${burst(0, 0, 30, orange, 14, seed)}</g>`;
-  } else if (kind === 'mythos') { // a labyrinth with the burst at its heart
-    for (let i = 0; i < 4; i++) { const r = 20 + i * 15, gap = .5 + (i % 2) * Math.PI, a0 = gap + .35, a1 = gap + 2 * Math.PI - .35; s += `<path d="M${f1(100 + r * Math.cos(a0))} ${f1(98 + r * Math.sin(a0))} A${r} ${r} 0 1 1 ${f1(100 + r * Math.cos(a1))} ${f1(98 + r * Math.sin(a1))}" fill="none" stroke="${ink}" stroke-opacity=".7" stroke-width="5" stroke-linecap="round"/>`; }
-    s += `<g transform="translate(100 98)">${burst(0, 0, 13, orange, 12, seed)}</g>`;
-  } else {
-    s += `<g transform="translate(100 92)">${burst(0, 0, 58, orange, 14, seed)}</g>`;
+/* ---------- Anthropic: the literary form in glass, the burst engraved or set in ---------- */
+function anthropic(ctx, name, seed, rnd) {
+  const lit = litOf(name), kind = lit ? lit.kind : 'mark', hue = {haiku: 8, sonnet: 34, opus: 10, fable: 36, mythos: 350, mark: HUE.anthropic}[kind];
+  const burstGem = (x, y, R, d = 3) => { ctx.save(); ctx.translate(x, y); solid(ctx, star(12, R, R * .3, .26, seed), {hue: HUE.anthropic, cut: 2, bevel: .5, seed, depth: [d, d], apex: [-1, -2]}); ctx.restore(); };
+  const ink = (trace, w = 2.6) => engrave(ctx, trace, w, 'rgba(92,44,20,.66)', 'rgba(255,255,255,.7)');
+  const gold = () => { const g = ctx.createLinearGradient(-40, -64, 46, 64); g.addColorStop(0, '#ffe9a8'); g.addColorStop(.5, '#e0aa45'); g.addColorStop(1, '#b37a22'); return g; };
+  shadow(ctx, 110, 198, 71, 7, 'rgba(90,50,30,.22)'); shadow(ctx, 127, 195, 36, 4, hsl(hue, 80, 65, .3));
+  ctx.save(); ctx.translate(106, 100);
+  if (kind === 'haiku') { // a red seal: three strokes of 5, 7 and 5, read right to left, the burst as the signature
+    ctx.rotate(-.05);
+    solid(ctx, superellipse(32, 72, 72, .45), {hue, lit: -4, cut: 8, bevel: .8, flat: true, seed, depth: [7, 8]});
+    [[26, 5], [0, 7], [-26, 5]].forEach(([x, k]) => engrave(ctx, () => { const y0 = -40, y1 = y0 + k * 10; ctx.moveTo(x, y0); ctx.quadraticCurveTo(x + 5, (y0 + y1) / 2, x - 1, y1); }, 7, 'rgba(255,255,255,.9)', 'rgba(110,0,0,.4)'));
+    ctx.save(); ctx.translate(-34, 40); engrave(ctx, rays(ctx, 11, seed), 2.6, 'rgba(255,255,255,.9)', 'rgba(110,0,0,.4)'); ctx.restore();
+  } else if (kind === 'sonnet') { // a tablet of 14 lines in 4-4-4-2, the last couplet indented
+    ctx.rotate(.04);
+    solid(ctx, superellipse(40, 62, 86, .3), {hue, sat: .75, lit: 4, cut: 10, bevel: .86, flat: true, seed, depth: [7, 8]});
+    let y = -52; [4, 4, 4, 2].forEach((k, g) => { for (let i = 0; i < k; i++) { const x0 = g === 3 ? -30 : -42, w = 48 + rnd() * 26, yy = y; ink(() => { ctx.moveTo(x0, yy); ctx.lineTo(x0 + w, yy); }); y += 6.6; } y += 4.6; });
+    ctx.save(); ctx.translate(38, -62); engrave(ctx, rays(ctx, 13, seed), 2.8, hsl(HUE.anthropic, 80, 52), 'rgba(255,255,255,.75)'); ctx.restore();
+  } else if (kind === 'opus') { // the magnum opus: a thick closed volume, cream page block, banded spine, gold-stamped cover
+    ctx.rotate(-.05);
+    solid(ctx, superellipse(40, 58, 82, .25), {hue, sat: .95, lit: -10, cut: 10, bevel: .88, flat: true, seed, depth: [16, 9], rim: {hue: 40, sat: .4, lit: 12}});
+    [-46, -16, 14, 44].forEach(y => engrave(ctx, () => { ctx.moveTo(-50, y); ctx.lineTo(-38, y); }, 4.4, '#e9b955', 'rgba(60,10,0,.45)'));
+    engrave(ctx, () => { rr(ctx, -30, -62, 74, 124, 5); }, 2.2, gold(), 'rgba(60,10,0,.4)');
+    engrave(ctx, () => { rr(ctx, -25, -57, 64, 114, 3); }, 1, gold(), 'rgba(60,10,0,.3)');
+    ctx.save(); ctx.translate(7, -8); engrave(ctx, rays(ctx, 24, seed), 4, gold(), 'rgba(60,10,0,.45)'); ctx.restore();
+    engrave(ctx, () => { ctx.moveTo(-6, 36); ctx.lineTo(20, 36); }, 3, gold(), 'rgba(60,10,0,.4)');
+    ctx.beginPath(); ctx.moveTo(18, 70); ctx.lineTo(18, 96); ctx.lineTo(23, 91); ctx.lineTo(28, 96); ctx.lineTo(28, 70); ctx.closePath(); ctx.fillStyle = '#c9302c'; ctx.fill();
+  } else if (kind === 'fable') { // an open glass book, the burst rising from its spine like a spark
+    ctx.translate(0, 16);
+    for (const s of [-1, 1]) {
+      const pts = [], q = (a, c, b, k) => { for (let t = 0; t < k; t++) { const u = t / k; pts.push([(1 - u) ** 2 * a[0] + 2 * (1 - u) * u * c[0] + u * u * b[0], (1 - u) ** 2 * a[1] + 2 * (1 - u) * u * c[1] + u * u * b[1]]); } };
+      q([0, -22], [s * 40, -42], [s * 88, -32], 6); q([s * 88, -32], [s * 88, 6], [s * 88, 42], 4); q([s * 88, 42], [s * 40, 30], [0, 52], 6); q([0, 52], [0, 15], [0, -22], 4);
+      const cx = s * 44, cy = 8, own = pts.map(([x, y]) => [x - cx, y - cy]);
+      ctx.save(); ctx.translate(cx, cy);
+      solid(ctx, own, {hue, sat: .45, lit: 10, bevel: .84, flat: true, seed: seed + s, depth: [4, 6], bright: i => i % 5 === 0});
+      ctx.restore();
+      for (let i = 0; i < 4; i++) { const y = -6 + i * 11; ink(() => { ctx.moveTo(s * 16, y - 2); ctx.lineTo(s * 70, y + (s * 3 - 1)); }, 2.2); }
+    }
+    burstGem(0, -60, 30, 3);
+  } else if (kind === 'mythos') { // a labyrinth disc with the burst at its heart
+    ctx.rotate(((seed % 9) - 4) * Math.PI / 180);
+    solid(ctx, superellipse(40, 82, 82, 1), {hue, sat: .85, lit: -6, cut: 5, bevel: .86, flat: true, seed});
+    for (let i = 0; i < 4; i++) { const r = 24 + i * 13, gap = .5 + (i % 2) * Math.PI; engrave(ctx, () => { ctx.arc(0, 0, r, gap + .35, gap + TAU - .35); }, 4, 'rgba(255,255,255,.88)', 'rgba(70,0,20,.4)'); }
+    burstGem(0, 0, 18, 2);
+  } else { // no literary word: the burst itself, cut in glass
+    ctx.rotate(((seed % 11) - 5) * Math.PI / 180);
+    solid(ctx, star(12, 90, 26, .26, seed), {hue, cut: 2, bevel: .5, seed, apex: [-3, -5]});
   }
-  if (v) s += label(22, 182, v, 22, '#8a4a24', 'start', 800);
-  if (spec) s += badge(spec, 166, 164, orange);
-  return s;
+  ctx.restore();
+  return hue;
 }
 
+/* ---------- badge and version chip ---------- */
+const ICON = {shield: ['M0 -9 L8 -6 V0 C8 6 4 9 0 11 C-4 9 -8 6 -8 0 V-6 Z'], helix: ['M-6 -10 C6 -4 6 4 -6 10 M6 -10 C-6 -4 -6 4 6 10 M-4 -5 H4 M-4 5 H4'],
+  wave: ['M-10 -1 V1 M-5 -6 V6 M0 -10 V10 M5 -6 V6 M10 -2 V2'], play: ['M-4 -7 L7 0 L-4 7 Z', 1], globe: ['M9 0 A9 9 0 1 1 -9 0 A9 9 0 1 1 9 0 M-9 0 H9 M0 -9 C5 -4 5 4 0 9 C-5 4 -5 -4 0 -9'],
+  branch: ['M-8 8 V-2 C-8 -6 -4 -8 0 -8 H8 M-8 2 C-8 -2 -4 -2 0 -2 H8 M5 -11 L8 -8 L5 -5'], frame: ['M-7 -7 H7 Q9 -7 9 -5 V5 Q9 7 7 7 H-7 Q-9 7 -9 5 V-5 Q-9 -7 -7 -7 Z M-9 4 L-3 -1 L2 3 L5 0 L9 4'],
+  bolt: ['M2 -11 L-6 2 H0 L-2 11 L6 -2 H0 Z', 1], bubble: ['M-9 -6 H9 V5 H-1 L-6 9 V5 H-9 Z']};
+function badge(ctx, kind, hue) {
+  const d = ICON[kind]; if (!d || typeof Path2D === 'undefined') return;
+  ctx.save(); ctx.translate(182, 178);
+  const g = ctx.createRadialGradient(-6, -7, 2, 0, 0, 21); g.addColorStop(0, '#fff'); g.addColorStop(.7, hsl(hue, 70, 94)); g.addColorStop(1, hsl(hue, 55, 80));
+  ctx.beginPath(); ctx.arc(0, 0, 20, 0, TAU); ctx.fillStyle = g; ctx.shadowColor = 'rgba(20,30,60,.25)'; ctx.shadowBlur = 6; ctx.shadowOffsetY = 2; ctx.fill();
+  ctx.shadowColor = 'rgba(0,0,0,0)'; ctx.strokeStyle = 'rgba(255,255,255,.95)'; ctx.lineWidth = 1.5; ctx.stroke();
+  const p = new Path2D(d[0]); ctx.strokeStyle = ctx.fillStyle = hsl(hue, 62, 40); ctx.lineWidth = 2.6; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  if (d[1]) ctx.fill(p); ctx.stroke(p); ctx.restore();
+}
+function chip(ctx, txt, hue) {
+  if (!txt) return;
+  ctx.save(); ctx.font = `800 22px ${FONT}`; const w = ctx.measureText(txt).width + 20;
+  ctx.beginPath(); rr(ctx, 6, 168, w, 32, 16); ctx.fillStyle = 'rgba(255,255,255,.82)'; ctx.shadowColor = 'rgba(20,30,60,.2)'; ctx.shadowBlur = 6; ctx.shadowOffsetY = 2; ctx.fill();
+  ctx.shadowColor = 'rgba(0,0,0,0)'; ctx.strokeStyle = 'rgba(255,255,255,.95)'; ctx.lineWidth = 1.2; ctx.stroke();
+  ctx.fillStyle = hsl(hue, 45, 26); ctx.textBaseline = 'middle'; ctx.fillText(txt, 16, 185); ctx.restore();
+}
+
+/* ---------- painting and the element ---------- */
 const short = m => String(m).split(' / ')[0];
+function paint(ctx, name, vendor, spec, compact) { // in a 216-unit square; compact: icon size, the object alone and larger
+  const seed = seedOf(name), rnd = rngOf(seed);
+  if (compact) { ctx.translate(108, 104); ctx.scale(1.2, 1.2); ctx.translate(-108, -112); }
+  const tone = vendor === 'google' ? gemini(ctx, name, seed) : vendor === 'openai' ? openai(ctx, name, seed, rnd) : anthropic(ctx, name, seed, rnd);
+  if (compact) return;
+  chip(ctx, versionOf(name), tone);
+  if (spec) badge(ctx, spec, HUE[vendor] ?? HUE.anthropic);
+}
+const masters = new Map();
+function master(name, vendor, spec, px, compact) {
+  const key = `${vendor}|${name}|${spec}|${px}|${compact ? 1 : 0}`;
+  if (masters.has(key)) return masters.get(key);
+  const c = document.createElement('canvas'); c.width = c.height = px;
+  const ctx = c.getContext('2d'); if (!ctx) return null;
+  ctx.scale(px / 216, px / 216); paint(ctx, name, vendor, spec, compact);
+  masters.set(key, c); return c;
+}
+class FmrEmblem extends HTMLElement {
+  connectedCallback() {
+    if (this.firstChild) return;
+    // list icons and small cards (64px or less) are too small for the chip and badge to read
+    const {m = '', v = '', t = ''} = this.dataset, compact = !!this.closest('.ic, .card-art, .cc-art'), px = this.classList.contains('big') ? 560 : compact ? 160 : 256;
+    const src = master(m, v, t, px, compact);
+    if (!src) { this.textContent = versionOf(m); return; }
+    const c = document.createElement('canvas'); c.width = c.height = px; c.setAttribute('aria-hidden', 'true');
+    c.getContext('2d').drawImage(src, 0, 0); this.appendChild(c);
+  }
+}
+if (window.customElements && !customElements.get('fmr-emblem')) customElements.define('fmr-emblem', FmrEmblem);
+
 function emblem(model, vendor, cls = '', text = '') {
-  const name = short(model), seed = seedOf(name), rnd = rngOf(seed), id = 'emb' + (++uid), spec = specOf(name, text);
-  const body = vendor === 'google' ? gemini(name, id, rnd, spec) : vendor === 'openai' ? openai(name, id, rnd, spec) : anthropic(name, id, rnd, spec, seed);
-  return `<svg class="emb ${cls}" viewBox="0 0 200 200" role="img" aria-label="${escx(name)} 상징" focusable="false">${body}</svg>`;
+  const name = short(model), spec = specOf(name, text);
+  return `<fmr-emblem class="emb ${escx(cls)}" role="img" aria-label="${escx(name)} 상징" data-m="${escx(name)}" data-v="${escx(vendor)}" data-t="${spec}"></fmr-emblem>`;
 }
 // what the codename means, for the small chip under the spotlight emblem
 function codeOf(model) {
@@ -213,5 +345,5 @@ function codeOf(model) {
   if (/genie/i.test(name)) return 'Genie · 램프의 요정';
   return '';
 }
-window.FMR_EMBLEM = {emblem, codeOf, shells, elementOf};
+window.FMR_EMBLEM = {emblem, codeOf, elementOf, placeOf};
 })();

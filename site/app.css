@@ -342,7 +342,8 @@ button.pill{border:0;cursor:pointer;font:inherit;font-size:13px;font-weight:600;
 .pill.spin .rf{transform:rotate(360deg)}
 
 /* ---------- emblems: generated glass forms, one per model ---------- */
-.emb{display:block;overflow:visible}
+.emb{display:block;overflow:visible;aspect-ratio:1}
+.emb canvas{display:block;width:100%;height:100%}
 .float{animation:float 8s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-7px) rotate(1.5deg)}}
 
