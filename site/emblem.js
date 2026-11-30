@@ -6,8 +6,8 @@
    - Google Gemini models are named after elements: a four-point crystal (the Gemini sparkle) whose colour, waist,
      cut and extras follow the element's group and period (noble gas: hollow with a bead; halogen: twinned;
      alkali and alkaline earth: a metal collar), always in Gemini's blues so it never reads as Claude's warm tones.
-   - OpenAI GPT models are named after sky bodies (Sol sun, Terra earth, Luna moon, Astra star): a glass sun,
-     globe, crescent, six-point star or planet, with the OpenAI rosette engraved on it.
+   - OpenAI GPT models are named after sky bodies (Sol sun, Terra earth, Luna moon, Astra star): a yellow glass sun,
+     teal-green globe, silver crescent, violet six-point star or planet, else the emerald rosette; the rosette is engraved on each.
    - Anthropic Claude models are named after literary forms: Haiku is a red seal engraved with three strokes (5-7-5),
      Sonnet a glass tablet of 14 lines (4-4-4-2), Opus a thick closed volume with a gold-stamped cover, Fable an open
      book with the Claude burst rising from it, Mythos a labyrinth disc. Anything else is the burst itself in glass.
@@ -42,10 +42,11 @@ const LIT = {haiku:'haiku', tanka:'haiku', senryu:'haiku', sonnet:'sonnet', ode:
 const LIT_NAME = {haiku:'Haiku · 일본 17음 정형시', sonnet:'Sonnet · 유럽 14행 정형시', opus:'Opus · 대작', fable:'Fable · 우화', mythos:'Mythos · 신화'};
 // what a model is for: from its name, or from its summary when one is given
 // [badge, pattern on the model name, stricter pattern on its summary (null: name only)]
+const SPEC_KO = {shield: '보안', helix: '생명과학', wave: '음성', play: '영상', globe: '월드', branch: '의사결정', frame: '이미지', bolt: '빠른·경량', bubble: '대화'};
 const SPEC = [['shield', /\b(cyber|security|mythos)\b/i, /cyber|보안 특화/i], ['helix', /\b(rosalind|bio)\b/i, /생명과학|life science/i], ['wave', /\b(live|voice|audio|tts|speech|transcribe)\b/i, /음성 (대화|모델)/],
   ['play', /\b(omni|video|veo)\b/i, /영상 생성|video generation/i], ['globe', /\b(genie|world)\b/i, /월드 모델|world model/i], ['branch', /\bdecision\b/i, null], ['frame', /\b(image|imagen)\b/i, null],
   ['bolt', /\b(flash|mini|nano|lite|hydrogen|haiku|terra)\b/i, null], ['bubble', /\bchat\b/i, null]];
-const HUE = {google: 226, openai: 166, anthropic: 18};
+const HUE = {google: 226, openai: 150, anthropic: 18};
 
 const words = m => m.split(/[\s/·()-]+/).filter(Boolean);
 const versionOf = m => (m.match(/\b\d+(?:\.\d+)?\b/) || [''])[0];
@@ -153,8 +154,8 @@ const rosette = (ctx, r) => () => { const bw = r * .46, bh = r * 1.02; for (let 
 const rays = (ctx, r, seed, n = 12) => () => { const rnd = rngOf(seed); for (let i = 0; i < n; i++) { const a = i * TAU / n - Math.PI / 2, l = r * (.72 + rnd() * .28); ctx.moveTo(0, 0); ctx.lineTo(l * Math.cos(a), l * Math.sin(a)); } };
 
 /* ---------- Gemini: the element's crystal ---------- */
-function profileOf(z, group, period) { // after the element's place in the table; every hue stays in Gemini's blues (cyan to indigo)
-  const shift = ((z * 13) % 23 - 11) * .6, noble = [0, 262, 220, 252, 198, 228, 244];
+function profileOf(z, group, period) { // after the element's place in the table; every hue stays in Gemini's blues (cyan to indigo, below OpenAI's violet star)
+  const shift = ((z * 13) % 23 - 11) * .6, noble = [0, 240, 220, 236, 198, 228, 244];
   if (group === 18) return {hue: noble[period], hollow: true, waist: 2.9 + period * .16, cut: 4 + period};
   if (group === 17) return {hue: 190 + shift, twin: true, waist: 4.2, cut: 5};
   if (group <= 2) return {hue: 206 + shift, collar: true, waist: 3.6, cut: 6};
@@ -192,7 +193,8 @@ function ring(ctx, hue, front) {
 }
 function openai(ctx, name, seed, rnd) {
   const sky = skyOf(name), kind = sky ? sky.kind : 'mark';
-  const hue = {sun: 40, earth: 205, moon: 222, star: 170, planet: PLANET_HUE[sky && sky.word] ?? 30, ringed: 40, mark: HUE.openai}[kind];
+  // each body its own colour, apart from Gemini's blues and Claude's oranges: emerald mark, yellow sun, teal-green earth, silver moon, violet star
+  const hue = {sun: 50, earth: 172, moon: 250, star: 288, planet: PLANET_HUE[sky && sky.word] ?? 30, ringed: 40, mark: HUE.openai}[kind];
   const mark = (r, x = 0, y = 0, main = 'rgba(255,255,255,.85)', shade = 'rgba(10,50,60,.28)') => { ctx.save(); ctx.translate(x, y); engrave(ctx, rosette(ctx, r), Math.max(1.6, r * .11), main, shade); ctx.restore(); };
   shadow(ctx, 110, 198, 71, 7, 'rgba(60,73,117,.24)'); shadow(ctx, 127, 195, 36, 4, hsl(hue, 80, 65, .32));
   ctx.save(); ctx.translate(106, 100); ctx.rotate(((seed % 11) - 5) * Math.PI / 180);
@@ -203,17 +205,17 @@ function openai(ctx, name, seed, rnd) {
     mark(18, 0, 0, 'rgba(255,255,255,.9)', 'rgba(170,70,0,.35)');
   } else if (kind === 'earth') { // a cut globe, some facets land
     const ph = rnd() * TAU, land = Array.from({length: 32}, (_, i) => Math.sin(i * .55 + ph) + .6 * Math.sin(i * 1.7 + 2 * ph) > .55); // land in a few continents, not scattered
-    solid(ctx, superellipse(32, 80, 80, 1), {hue, cut: 4, bevel: .44, seed, hueAt: i => land[i] ? 142 : hue, apex: [-6, -8]});
+    solid(ctx, superellipse(32, 80, 80, 1), {hue, cut: 4, bevel: .44, seed, hueAt: i => land[i] ? 108 : hue, apex: [-6, -8]});
     mark(13, -6, -8);
   } else if (kind === 'moon') { // a glass disc cut to a crescent
-    solid(ctx, superellipse(30, 80, 80, 1), {hue, sat: .28, lit: 4, cut: 3, bevel: .46, seed, apex: [-30, 4]});
+    solid(ctx, superellipse(30, 80, 80, 1), {hue, sat: .22, lit: 4, cut: 3, bevel: .46, seed, apex: [-30, 4]});
     ctx.save(); ctx.globalCompositeOperation = 'destination-out'; ctx.beginPath(); ctx.arc(34, -26, 70, 0, TAU); ctx.fill(); ctx.restore();
     ctx.save(); ctx.beginPath(); ctx.arc(0, 0, 80, 0, TAU); ctx.clip(); ctx.beginPath(); ctx.arc(34, -26, 70, 0, TAU);
     ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.lineWidth = 2.2; ctx.stroke(); ctx.restore();
     mark(12, -46, 18);
   } else if (kind === 'star') {
     solid(ctx, star(6, 92, 40), {hue, cut: 2, bevel: .5, seed, apex: [-3, -5]});
-    mark(14, -3, -5);
+    mark(14, -3, -5, 'rgba(255,255,255,.9)', 'rgba(60,0,80,.3)');
   } else if (kind === 'planet' || kind === 'ringed') {
     if (kind === 'ringed') ring(ctx, hue, false);
     solid(ctx, superellipse(28, 64, 64, 1), {hue, sat: .85, cut: 4, bevel: .48, seed, apex: [-5, -7]});
@@ -345,5 +347,5 @@ function codeOf(model) {
   if (/genie/i.test(name)) return 'Genie · 램프의 요정';
   return '';
 }
-window.FMR_EMBLEM = {emblem, codeOf, elementOf, placeOf};
+window.FMR_EMBLEM = {emblem, codeOf, elementOf, placeOf, specOf, SPEC_KO};
 })();

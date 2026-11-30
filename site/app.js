@@ -189,11 +189,13 @@ function renderWatch() {
     const evs = D.events.filter(e => e.vendor === v), fl = evs.filter(e => e.flagship).sort(byDate)[0];
     const nx = D.upcoming.filter(u => u.vendor === v && diff(u.date) >= 0).sort((a, b) => a.date < b.date ? -1 : 1)[0];
     const n30 = evs.filter(e => e.type === 'launch' && diff(e.date) >= -30).length;
+    const dex = dexOf(v);
     return `<a class="tile glass press ${VC[v]}" href="#${v}">${fl ? `<span class="tile-art">${emblem(fl.model, v)}</span>` : ''}<h3>${esc(D.vendors[v].name)}</h3><p>${esc(D.vendors[v].intro || '')}</p>
       <dl><dt>최신 플래그십</dt><dd>${esc(fl ? short(fl.model) : '—')}<small>${fl ? `<span class="nw">${esc(md(fl.date))} 출시</span> · <span class="nw">${esc(ago(fl.date))}</span>` : ''}</small></dd>
       <dt>최근 30일</dt><dd>출시 ${n30}건</dd>
+      <dt>모델 도감</dt><dd>${dex.length}종<small>현역 ${dex.filter(x => x.state === 'live').length} · 퇴역·예정 ${dex.filter(x => x.state !== 'live').length}</small></dd>
       <dt>다음 예정 변경</dt><dd>${nx ? `${esc(nx.title)}<small><span class="nw">${esc(md(nx.date))}</span> · <span class="nw">${dday(nx.date)} 남음</span></small>` : '없음'}</dd></dl>
-      <span class="go">타임라인·벤치마크 보기 →</span></a>`;
+      <span class="go">도감·타임라인·벤치마크 보기 →</span></a>`;
   }).join('');
   const w = D.watch || [];
   $('#w-ok').textContent = `정상 ${w.filter(s => s.ok).length} / ${w.length}`;
@@ -300,6 +302,70 @@ function renderCo(v) {
   $('#price').innerHTML = ps.map(p => `<div class="pr"><span>${esc(nm(p[0]))}</span><div class="t"><span class="o" data-w="${(+p[3] || 0) / mx * 100}"></span><span class="i" data-w="${(+p[2] || 0) / mx * 100}"></span></div><span class="v num">$${esc(p[2])} / $${esc(p[3])}</span></div>`).join('') || '<div class="empty">가격 정보 없음</div>';
   grow('#price [data-w]');
   gIdx = 0; renderGains(fls); bIdx = 0; bAll = false; renderBench();
+  if (dexCo !== v) { dexCo = v; dexSel = ''; dexF = 'all'; } renderDex();
+}
+/* ---------- model collection (도감): every model the tracker has a record of, numbered in order of appearance ---------- */
+const SPEC_KO = (window.FMR_EMBLEM && FMR_EMBLEM.SPEC_KO) || {};
+// one record can name several models: "GPT-6.2 Astra / Sol", "Claude Fable 5.2 / Mythos 5.2", "gemini-2.5-pro / flash"
+function expand(model) {
+  const parts = model.replace(/\s*\(([^)]+)\)/, ' $1').split(/\s*\/\s*/).map(s => s.trim()).filter(Boolean), first = parts[0] || model;
+  return parts.map((p, i) => {
+    if (!i || /^(claude|gpt|gemini|genie)\b/i.test(p)) return p;
+    if (/\d/.test(p)) return first.split(' ')[0] + ' ' + p;
+    if (!first.includes(' ') && first.includes('-')) return first.slice(0, first.lastIndexOf('-') + 1) + p;
+    return first.split(' ').slice(0, -1).join(' ') + ' ' + p;
+  });
+}
+function dexOf(v) {
+  const map = new Map();
+  D.events.filter(e => e.vendor === v && e.type !== 'update').forEach(e => expand(e.model).forEach(n => {
+    const k = n.toLowerCase(); if (!map.has(k)) map.set(k, {name: n, v, evs: []}); map.get(k).evs.push(e);
+  }));
+  const list = [...map.values()].map(x => {
+    const k = x.name.toLowerCase();
+    x.evs.sort(byDate);
+    x.launch = x.evs.filter(e => e.type === 'launch').slice(-1)[0];
+    x.retire = x.evs.find(e => e.type === 'retire');
+    // a retiring model's scheduled date: its own name in the schedule, or its generation ("GPT-5.6" for GPT-5.6 Sol) when the schedule names only that
+    const base = k.split(' ').length > 1 && /\d/.test(k.split(' ').slice(0, -1).join(' ')) ? k.split(' ').slice(0, -1).join(' ') : '';
+    const hit = t => { t = t.toLowerCase(); return t.includes(k) || (x.evs.some(e => e.type === 'retire') && base && new RegExp('(^|[^\\w.])' + base.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![\\w.])').test(t)); };
+    const ups = D.upcoming.filter(u => u.vendor === v && hit(u.title)).sort((a, b) => a.date < b.date ? -1 : 1);
+    x.up = ups.find(u => diff(u.date) >= 0) || ups[ups.length - 1];
+    x.state = !x.retire ? 'live' : x.up && diff(x.up.date) >= 0 ? 'soon' : 'gone';
+    x.price = (D.prices || []).find(p => p[0].toLowerCase() === k);
+    x.flag = D.flagships.find(f => f.model.toLowerCase() === k);
+    const lead = x.launch || x.retire;
+    x.text = lead ? lead.summary || '' : '';
+    x.spec = window.FMR_EMBLEM ? FMR_EMBLEM.specOf(x.name, x.text) : '';
+    return x;
+  });
+  // older models known only from their retirement come first, then launches by date
+  list.sort((a, b) => (a.launch ? 1 : 0) - (b.launch ? 1 : 0) || (a.launch ? a.launch.date.localeCompare(b.launch.date) : a.name.localeCompare(b.name)));
+  list.forEach((x, i) => { x.no = 'No.' + String(i + 1).padStart(3, '0'); });
+  return list;
+}
+const stateLabel = x => x.state === 'live' ? '현역' : x.state === 'soon' ? `퇴역 ${dday(x.up.date)}` : x.up ? '퇴역' : '퇴역 공지';
+let dexSel = '', dexF = 'all', dexCo = '';
+function renderDex() {
+  const all = dexOf(co), live = all.filter(x => x.state === 'live').length;
+  const shown = all.filter(x => dexF === 'all' || (dexF === 'live' ? x.state === 'live' : x.state !== 'live'));
+  $('#dtabs').innerHTML = [['all', `전체 ${all.length}`], ['live', `현역 ${live}`], ['gone', `퇴역·예정 ${all.length - live}`]].map(([k, l]) => `<button type="button" aria-pressed="${dexF === k}" data-df="${k}">${l}</button>`).join('');
+  $('#dex-lead').textContent = `추적기가 기록한 ${D.vendors[co].short} 모델 ${all.length}종이에요. 번호는 기록에 처음 나온 순서이고, 카드를 누르면 자세한 내용이 아래에 나와요.`;
+  if (!shown.some(x => x.name === dexSel)) { const top = D.events.filter(e => e.vendor === co && e.flagship).sort(byDate)[0], pick = (top && shown.find(x => x.name === short(top.model))) || shown.filter(x => x.state === 'live' && x.flag).slice(-1)[0] || shown.filter(x => x.state === 'live' && x.launch).slice(-1)[0] || shown[shown.length - 1]; dexSel = pick ? pick.name : ''; }
+  $('#dex').innerHTML = shown.map(x => `<button type="button" class="dx${x.state !== 'live' ? ' gone' : ''}" data-dx="${esc(x.name)}" aria-pressed="${x.name === dexSel}" aria-controls="dexd">
+    <span class="no num">${x.no}</span>${emblem(x.name, co, '', x.text)}<b>${esc(nm(x.name))}</b><small>${esc((window.FMR_EMBLEM && FMR_EMBLEM.codeOf(x.name)) || (x.launch ? md(x.launch.date) + ' 출시' : '출시 기록 없음'))}</small>
+    <span class="tg ${x.state === 'live' ? 'ok' : 't-retire'}">${esc(stateLabel(x))}</span></button>`).join('') || '<div class="empty">이 조건의 모델이 없습니다.</div>';
+  const x = shown.find(y => y.name === dexSel);
+  if (!x) { $('#dexd').innerHTML = ''; return; }
+  $('#dexd').className = 'dexd' + (x.state !== 'live' ? ' gone' : '');
+  const code = window.FMR_EMBLEM ? FMR_EMBLEM.codeOf(x.name) : '', lead = x.launch || x.retire, desc = lead ? lead.plain || lead.summary || '' : '';
+  const fact = (k, val) => val ? `<div>${k}<b>${val}</b></div>` : '';
+  $('#dexd').innerHTML = `<div class="art"><span class="float">${emblem(x.name, co, 'big', x.text)}</span></div><div>
+    <span class="no num">${x.no}</span><h3>${esc(x.name)}</h3>
+    <div class="chips2">${code ? `<span class="pill">${esc(code)}</span>` : ''}${x.spec && SPEC_KO[x.spec] ? `<span class="pill">특화 · ${esc(SPEC_KO[x.spec])}</span>` : ''}<span class="tg ${x.state === 'live' ? 'ok' : 't-retire'}">${esc(stateLabel(x))}</span></div>
+    ${desc ? `<p class="dsc">${esc(desc)}</p>` : ''}
+    <div class="facts">${fact('첫 출시', x.launch ? `${esc(md(x.launch.date))} <small>${esc(ago(x.launch.date))}</small>` : '추적 이전')}${fact('가격 · 입력 / 출력', x.price ? `$${esc(x.price[2])} / $${esc(x.price[3])}` : '—')}${fact('컨텍스트', x.flag ? esc(x.flag.ctx) : '')}${fact('이전 모델', x.flag ? esc(x.flag.prev) : '')}${x.up ? fact('예정 변경', `${esc(md(x.up.date))} <small>${esc(x.up.title)}</small>`) : ''}</div>
+    <h4>기록</h4><ol>${x.evs.map(e => { const so = src(e.src); return `<li><span class="num d">${esc(e.date.replace(/-/g, '.'))}</span><span class="tg t-${e.type}">${esc(TYPE[e.type])}</span><span class="t">${esc(e.title)}</span>${so ? extLink(so.url, '출처 ↗', 'lnk2') : ''}</li>`; }).join('')}</ol></div>`;
 }
 function renderGains(fls) {
   $('#gtabs').innerHTML = fls.length > 1 ? fls.map((f, i) => `<button aria-pressed="${i === gIdx}" data-g="${i}">${esc(nm(f.prev))} → ${esc(nm(f.model))}</button>`).join('') : '';
@@ -381,7 +447,7 @@ document.addEventListener('toggle', ev => { const d = ev.target; if (d.matches &
 document.addEventListener('click', ev => {
   const star = ev.target.closest('[data-star]');
   if (star) { ev.preventDefault(); ev.stopPropagation(); toggleMark(star.dataset.star); return; }
-  const t = ev.target.closest('[data-more],[data-nr],[data-nv],[data-th],[data-g],[data-bt],[data-pre],[data-open],[data-dot],[data-spot],[data-pickb],#refresh'); if (!t) return;
+  const t = ev.target.closest('[data-more],[data-nr],[data-nv],[data-th],[data-g],[data-bt],[data-pre],[data-open],[data-dot],[data-spot],[data-pickb],[data-dx],[data-df],#refresh'); if (!t) return;
   if (t.id === 'refresh') { reload(true); return; }
   if (t.dataset.pre !== undefined) { // dashboard tiles preset the news filter
     if (t.dataset.pre === 'unread') { nf.r = 'unread'; nf.t = ''; } else if (t.dataset.pre === 'launch') { nf.r = 'all'; nf.t = 'launch'; }
@@ -392,6 +458,8 @@ document.addEventListener('click', ev => {
   if (t.dataset.dot !== undefined) { goSpot(+t.dataset.dot); spotAuto(false); return; }
   if (t.dataset.spot) { goSpot(spot + (+t.dataset.spot)); spotAuto(false); return; }
   if (t.dataset.pickb) { cmp.b = t.dataset.pickb; renderCompare(); return; }
+  if (t.dataset.df) { dexF = t.dataset.df; renderDex(); return; }
+  if (t.dataset.dx) { dexSel = t.dataset.dx; renderDex(); if (innerWidth < 1100) $('#dexd').scrollIntoView({block:'nearest', behavior:prefs.calm ? 'auto' : 'smooth'}); return; }
   if (t.dataset.more === 'bench') { bAll = !bAll; renderBench(); }
   else if (t.dataset.more === 'news') { nAll = !nAll; renderNews(); }
   else if (t.dataset.more === 'tl') { tAll = !tAll; renderTimeline(); }
