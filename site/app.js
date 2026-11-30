@@ -28,6 +28,7 @@ const ls = {
 
 let D, seen = null, firstVisit = false;
 const prefs = Object.assign({theme:'light', calm:false, vendors:VS.slice()}, ls.get('fmr-prefs', {}));
+let spotFx = null; // the spotlight's particle field, made once the page is set up
 if (!Array.isArray(prefs.vendors)) prefs.vendors = VS.slice();
 prefs.vendors = prefs.vendors.filter(v => VS.includes(v));
 let marks = ls.get('fmr-marks', []); if (!Array.isArray(marks)) marks = [];
@@ -59,6 +60,7 @@ function applyPrefs() {
   const dark = prefs.theme === 'dark' || (prefs.theme === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
   document.documentElement.dataset.ui = dark ? 'dark' : 'light';
   document.documentElement.toggleAttribute('data-calm', !!prefs.calm);
+  if (spotFx) { spotFx.set($('#spot-track').children[spot]); spotFx.run(); }
 }
 function savePrefs() { ls.set('fmr-prefs', prefs); applyPrefs(); }
 applyPrefs();
@@ -153,7 +155,7 @@ function renderSpot() {
   spot = Math.min(spot, items.length - 1);
   $('#spot-track').innerHTML = items.map((e, i) => {
     const km = keyMetric(e), f = flagOf(e), cd = codeOf(e.model);
-    return `<article class="slide ${VC[e.vendor]}" data-i="${i}" aria-roledescription="슬라이드" aria-label="${i + 1} / ${items.length}: ${esc(short(e.model))}">
+    return `<article class="slide ${VC[e.vendor]}" data-i="${i}" data-m="${esc(short(e.model))}" data-v="${esc(e.vendor)}" aria-roledescription="슬라이드" aria-label="${i + 1} / ${items.length}: ${esc(short(e.model))}">
       <div class="sl-text"><span class="eyebrow"><span class="vt">${esc(D.vendors[e.vendor].name)}</span><span class="num">${esc(md(e.date))}</span><span>${esc(ago(e.date))}</span>${badge(e)}</span>
       <h2>${esc(e.model)}</h2><p>${esc(e.plain || e.summary)}</p>
       ${f && f.in != null ? `<div class="px"><span>입력<b class="num">$${esc(f.in)}</b></span><span>출력<b class="num">$${esc(f.out)}</b></span><span>컨텍스트<b class="num sm">${esc(f.ctx)}</b></span></div>` : e.price ? `<div class="px"><span>가격<b class="num sm">${esc(e.price)}</b></span></div>` : ''}
@@ -170,6 +172,7 @@ function goSpot(i, instant) {
   t.scrollTo({left: t.children[spot].offsetLeft, behavior: instant || prefs.calm ? 'auto' : 'smooth'});
   $('#spot-n').textContent = `${String(spot + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')}`;
   $$('#spot-dots button').forEach((b, k) => b.setAttribute('aria-current', k === spot));
+  if (spotFx) spotFx.set(t.children[spot]);
 }
 function spotAuto(on) { clearInterval(spotTimer); if (on && !prefs.calm && view === 'dash') spotTimer = setInterval(() => goSpot(spot + 1), 9000); }
 function renderDash() {
@@ -483,9 +486,110 @@ document.addEventListener('click', ev => {
   else if (t.dataset.g !== undefined) { gIdx = +t.dataset.g; renderGains(D.flagships.filter(f => f.vendor === co)); }
   else if (t.dataset.bt !== undefined) { bIdx = +t.dataset.bt; bAll = false; renderBench(); }
 });
+/* ---------- spotlight particle field ----------
+   The current model's colours orbit its emblem across the whole card, after the emblems' own method: each particle
+   follows a moving target on its own orbit (springy, with a little drift), glows, and leaves a short trail. A new slide
+   scatters them outward and they settle back in the new colours; the pointer pushes them aside. It runs only while the
+   card is on screen, and stands still with the calm setting or reduced motion. */
+function makeSpotFx() {
+  const cv = $('#spot-fx'), box = $('#spot'), cx = cv && cv.getContext('2d');
+  if (!cx) return {set() {}, run() {}};
+  const TAU = Math.PI * 2, RM = matchMedia('(prefers-reduced-motion: reduce)');
+  let W = 0, H = 0, DPR = 1, N = 0, on = false, vis = false, last = 0, t = 0, ctr = [0, 0], Rmax = 300, key = '', spr = [], dark = false, tx = 0, ty = 0;
+  let P, V, R, TH, SP, C, S, PH;
+  const ptr = {x: 0, y: 0, on: false};
+  const lum = h => { const n = parseInt(h.slice(1), 16); return (.2126 * (n >> 16) + .7152 * (n >> 8 & 255) + .0722 * (n & 255)) / 255; };
+  function sprite(hex) { // bright core, soft halo; on a light card the core keeps its colour instead of going white
+    const c = document.createElement('canvas'); c.width = c.height = 32;
+    const g = c.getContext('2d'), n = parseInt(hex.slice(1), 16), r = n >> 16, gg = n >> 8 & 255, b = n & 255, gr = g.createRadialGradient(16, 16, 0, 16, 16, 16);
+    gr.addColorStop(0, dark ? `rgba(${(r + 255) >> 1},${(gg + 255) >> 1},${(b + 255) >> 1},1)` : `rgba(${r},${gg},${b},1)`);
+    gr.addColorStop(.22, `rgba(${r},${gg},${b},.9)`); gr.addColorStop(.5, `rgba(${r},${gg},${b},.22)`); gr.addColorStop(1, `rgba(${r},${gg},${b},0)`);
+    g.fillStyle = gr; g.fillRect(0, 0, 32, 32); return c;
+  }
+  function place() { // the emblem's centre within the card, whichever slide is in view
+    const s = $('#spot-track').children[spot], e = s && s.querySelector('.sl-art .emb'), br = box.getBoundingClientRect();
+    if (!e || !W) { ctr = [W * .78, H * .45]; Rmax = Math.max(W, H) * .6; return; }
+    const sr = s.getBoundingClientRect(), er = e.getBoundingClientRect();
+    ctr = [er.left - sr.left + er.width / 2, er.top - br.top + er.height / 2];
+    Rmax = Math.max(W - ctr[0], ctr[0] * .8, H * .9);
+  }
+  function target(i) { // a tilted orbit round the emblem, breathing a little, with a slow drift off it
+    const r = R[i] * Rmax * (1 + .05 * Math.sin(t * .7 + PH[i]));
+    tx = ctr[0] + Math.cos(TH[i]) * r + Math.sin(t * .4 + PH[i] * 3) * 14;
+    ty = ctr[1] + Math.sin(TH[i]) * r * .58 + Math.cos(t * .5 + PH[i] * 2) * 10;
+  }
+  function size() {
+    const r = box.getBoundingClientRect(); if (!r.width) return;
+    W = r.width; H = r.height; DPR = Math.min(devicePixelRatio || 1, 2);
+    cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+    place();
+    const n = W < 640 ? 150 : 300;
+    if (n !== N) {
+      N = n; P = new Float32Array(N * 2); V = new Float32Array(N * 2); R = new Float32Array(N); TH = new Float32Array(N); SP = new Float32Array(N); C = new Uint8Array(N); S = new Float32Array(N); PH = new Float32Array(N);
+      for (let i = 0; i < N; i++) {
+        R[i] = .1 + .9 * Math.random() ** .75; TH[i] = Math.random() * TAU; SP[i] = .5 / Math.sqrt(R[i] + .05); S[i] = .7 + 1.6 * Math.random() ** 2; PH[i] = Math.random() * TAU; C[i] = (Math.random() * 4) | 0;
+        target(i); P[i * 2] = tx; P[i * 2 + 1] = ty;
+      }
+    }
+    if (!on) snap();
+    draw(false);
+  }
+  function snap() { for (let i = 0; i < N; i++) { target(i); P[i * 2] = tx; P[i * 2 + 1] = ty; V[i * 2] = V[i * 2 + 1] = 0; } } // a still frame sits on the orbits
+  function step(dt) {
+    const f = Math.min(2.5, dt * 60);
+    for (let i = 0; i < N; i++) {
+      TH[i] += SP[i] * .24 * dt; target(i);
+      const j = i * 2; let ax = (tx - P[j]) * .012, ay = (ty - P[j + 1]) * .012;
+      if (ptr.on) { const dx = P[j] - ptr.x, dy = P[j + 1] - ptr.y, d2 = dx * dx + dy * dy; if (d2 < 12100 && d2 > 1) { const d = Math.sqrt(d2), k = (1 - d / 110) * 1.6; ax += dx / d * k; ay += dy / d * k; } }
+      V[j] = V[j] * (1 - .085 * f) + ax * f; V[j + 1] = V[j + 1] * (1 - .085 * f) + ay * f;
+      P[j] += V[j] * f; P[j + 1] += V[j + 1] * f;
+    }
+  }
+  function draw(trail) {
+    if (!N || !spr.length) return;
+    cx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    if (trail) { cx.globalCompositeOperation = 'destination-out'; cx.fillStyle = 'rgba(0,0,0,.36)'; cx.fillRect(0, 0, W, H); } else cx.clearRect(0, 0, W, H);
+    cx.globalCompositeOperation = dark ? 'lighter' : 'source-over';
+    const base = dark ? .62 : .42, k = spr.length;
+    for (let i = 0; i < N; i++) {
+      const x = P[i * 2], y = P[i * 2 + 1], d = Math.hypot(x - ctr[0], (y - ctr[1]) / .58) / Rmax, s = S[i] * (dark ? 3.2 : 2.6) * (R[i] < .25 ? 1.25 : 1);
+      cx.globalAlpha = base * (d < .55 ? 1 : Math.max(.12, 1 - (d - .55) * 1.6));
+      cx.drawImage(spr[C[i] % k], x - s, y - s, 2 * s, 2 * s);
+    }
+    cx.globalAlpha = 1; cx.globalCompositeOperation = 'source-over';
+  }
+  function frame(now) {
+    if (!on) return;
+    const dt = Math.min(.05, (now - last) / 1000 || .016); last = now; t += dt;
+    step(dt); draw(true); requestAnimationFrame(frame);
+  }
+  function run() {
+    const want = vis && !prefs.calm && !RM.matches;
+    if (want && !on) { on = true; last = performance.now(); requestAnimationFrame(frame); }
+    else if (!want) { on = false; snap(); draw(false); }
+  }
+  function set(slide) { // a new model: its colours, and a scatter outward that settles back into orbit
+    const m = (slide && slide.dataset.m) || '', v = slide && slide.dataset.v, nd = document.documentElement.dataset.ui === 'dark', k = m + '|' + nd;
+    if (k === key) return;
+    const fresh = key.split('|')[0] !== m;
+    key = k; dark = nd;
+    const p = window.FMR_EMBLEM && m ? FMR_EMBLEM.paletteOf(m, v) : ['#7f9bff'];
+    let pal = dark ? p : p.filter(h => lum(h) < .8); if (!pal.length) pal = [p[0]];
+    spr = pal.map(sprite); place();
+    if (fresh && N && on) for (let i = 0; i < N; i++) { const j = i * 2, dx = P[j] - ctr[0], dy = P[j + 1] - ctr[1], d = Math.hypot(dx, dy) || 1, s = 4 + Math.random() * 6; V[j] += dx / d * s; V[j + 1] += dy / d * s; }
+    if (!on) { snap(); draw(false); }
+  }
+  box.addEventListener('pointermove', e => { const r = box.getBoundingClientRect(); ptr.x = e.clientX - r.left; ptr.y = e.clientY - r.top; ptr.on = true; }, {passive: true});
+  box.addEventListener('pointerleave', () => { ptr.on = false; });
+  new ResizeObserver(() => size()).observe(box);
+  if (typeof IntersectionObserver === 'function') new IntersectionObserver(es => { vis = es[es.length - 1].isIntersecting; run(); }, {threshold: .05}).observe(box);
+  if (RM.addEventListener) RM.addEventListener('change', run);
+  return {set, run};
+}
+spotFx = makeSpotFx();
 // the spotlight follows swipes too: whichever slide sits in view becomes current
 let spotScroll = 0;
-$('#spot-track').addEventListener('scroll', () => { clearTimeout(spotScroll); spotScroll = setTimeout(() => { const t = $('#spot-track'), i = Math.round(t.scrollLeft / (t.clientWidth || 1)); if (i !== spot && t.children[i]) { spot = i; $('#spot-n').textContent = `${String(i + 1).padStart(2, '0')} / ${String(t.children.length).padStart(2, '0')}`; $$('#spot-dots button').forEach((b, k) => b.setAttribute('aria-current', k === i)); } }, 120); }, {passive:true});
+$('#spot-track').addEventListener('scroll', () => { clearTimeout(spotScroll); spotScroll = setTimeout(() => { const t = $('#spot-track'), i = Math.round(t.scrollLeft / (t.clientWidth || 1)); if (i !== spot && t.children[i]) { spot = i; $('#spot-n').textContent = `${String(i + 1).padStart(2, '0')} / ${String(t.children.length).padStart(2, '0')}`; $$('#spot-dots button').forEach((b, k) => b.setAttribute('aria-current', k === i)); if (spotFx) spotFx.set(t.children[i]); } }, 120); }, {passive:true});
 $('#spot').addEventListener('pointerenter', () => spotAuto(false));
 $('#spot').addEventListener('pointerleave', () => spotAuto(true));
 $('#spot').addEventListener('focusin', () => spotAuto(false));

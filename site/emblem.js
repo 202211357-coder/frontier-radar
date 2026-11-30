@@ -588,5 +588,8 @@ function codeOf(model) {
   if (/genie/i.test(name)) return 'Genie · 램프의 요정';
   return '';
 }
-window.FMR_EMBLEM = {emblem, codeOf, elementOf, placeOf, specOf, familyOf, versionOf, SPEC_KO};
+// a model's colours, for effects around its emblem
+const palCache = new Map();
+function paletteOf(model, vendor) { const n = short(model), k = vendor + '|' + n; if (!palCache.has(k)) palCache.set(k, formationOf(n, vendor, 8).pal); return palCache.get(k); }
+window.FMR_EMBLEM = {emblem, codeOf, elementOf, placeOf, specOf, familyOf, versionOf, paletteOf, SPEC_KO};
 })();
