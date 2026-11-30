@@ -5,7 +5,7 @@
    The company's naming motif picks the solid:
    - Google Gemini models are named after elements: a four-point crystal (the Gemini sparkle) whose colour, waist,
      cut and extras follow the element's group and period (noble gas: hollow with a bead; halogen: twinned;
-     alkali and alkaline earth: a metal collar; transition metal: its own tint for copper, silver and gold).
+     alkali and alkaline earth: a metal collar), always in Gemini's blues so it never reads as Claude's warm tones.
    - OpenAI GPT models are named after sky bodies (Sol sun, Terra earth, Luna moon, Astra star): a glass sun,
      globe, crescent, six-point star or planet, with the OpenAI rosette engraved on it.
    - Anthropic Claude models are named after literary forms: Haiku is a red seal engraved with three strokes (5-7-5),
@@ -153,13 +153,13 @@ const rosette = (ctx, r) => () => { const bw = r * .46, bh = r * 1.02; for (let 
 const rays = (ctx, r, seed, n = 12) => () => { const rnd = rngOf(seed); for (let i = 0; i < n; i++) { const a = i * TAU / n - Math.PI / 2, l = r * (.72 + rnd() * .28); ctx.moveTo(0, 0); ctx.lineTo(l * Math.cos(a), l * Math.sin(a)); } };
 
 /* ---------- Gemini: the element's crystal ---------- */
-function profileOf(z, group, period) { // after the element's place in the table
-  const shift = (z * 13) % 23 - 11, coinage = {29: 22, 47: 207, 79: 43}, noble = [0, 310, 22, 257, 216, 192, 236, 280];
+function profileOf(z, group, period) { // after the element's place in the table; every hue stays in Gemini's blues (cyan to indigo)
+  const shift = ((z * 13) % 23 - 11) * .6, noble = [0, 262, 220, 252, 198, 228, 244];
   if (group === 18) return {hue: noble[period], hollow: true, waist: 2.9 + period * .16, cut: 4 + period};
-  if (group === 17) return {hue: 163 + shift, twin: true, waist: 4.2, cut: 5};
-  if (group <= 2) return {hue: 202 + shift, collar: true, waist: 3.6, cut: 6};
-  if (group >= 3 && group <= 12) return {hue: coinage[z] ?? 195 + shift, waist: 2.9, cut: 4 + period % 3};
-  return {hue: 248 + shift, waist: 3.1 + (group - 13) * .15, cut: 5};
+  if (group === 17) return {hue: 190 + shift, twin: true, waist: 4.2, cut: 5};
+  if (group <= 2) return {hue: 206 + shift, collar: true, waist: 3.6, cut: 6};
+  if (group >= 3 && group <= 12) return {hue: 214 + shift, waist: 2.9, cut: 4 + period % 3};
+  return {hue: 236 + shift, waist: 3.1 + (group - 13) * .15, cut: 5};
 }
 function crystal(ctx, z, period, p) {
   const n = 4 * p.cut, rx = 78 + (z * 7 % 14), ry = 84 + period, bevel = .39 + (z * 7 % 17) / 100;
