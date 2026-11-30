@@ -55,11 +55,15 @@ NAME_RE = re.compile(
     r"(GPT[-‑ ]?\d[\w.\-]*(?: (?:Astra|Sol|Terra|Luna|Cyber|Chat|Pro|mini|nano|Codex|Live|Rosalind)\b)*"
     r"|gpt-[\w.\-]+|o\d(?:-[\w]+)?\b"
     r"|Gemini(?: \d[\d.]*)?(?: (?:Pro|Flash|Flash-Lite|Ultra|Neon|Carbon|Argon|Hydrogen|Omni|Decision|Robotics|Nano)\b)+(?: [\d.]+)?(?: Flash)?"
-    r"|gemini-[\w.\-]+|Gemma \d[\w.]*|Genie \d|Veo \d[\w.]*|Imagen \d[\w.]*"
+    r"|gemini-[\w.\-]+|Gemma \d[\w.]*|Genie \d|Veo \d[\w.]*|Imagen \d[\w.]*|GPT Image [\d.]+"
     r"|Claude (?:Opus|Sonnet|Haiku|Fable|Mythos) [\d.]+|claude-(?:opus|sonnet|haiku|fable|mythos)-[\d\-]+)", re.I)
 ACTION_RE = re.compile(r"introduc|launch|releas|now available|generally available|\bGA\b|preview|experimental|rolling out|new model"
                        r"|deprecat|retir|sunset|shut ?down|discontinu|routes? to|routing|removal|removed", re.I)
 RETIRE_RE = re.compile(r"deprecat|retir|sunset|shut ?down|discontinu|routes? to|routing|removal|removed", re.I)
+# specialised variants and product features (decision, research, image, voice, video, world, security, chat tab...):
+# reported briefly as a feature, not as a new model
+FEATURE_RE = re.compile(r"\b(decision|rosalind|research|image|imagen|genie|omni|live|voice|audio|tts|realtime|transcribe|cyber"
+                        r"|chat|codex|embedding|robotics|veo|health\w*|configs?|fast mode)\b|gpt-image", re.I)
 
 
 MAX_BYTES = 8 * 1024 * 1024  # an official page or feed is far smaller; anything bigger is refused
@@ -197,9 +201,13 @@ def to_event(c):
     found = [m.group(0) for m in NAME_RE.finditer(c["title"] + " " + c["text"])]
     model = next((m for m in found if re.search(r"\d", m)), found[0] if found else c["title"])
     typ = "retire" if RETIRE_RE.search(c["title"] + " " + c["text"][:300]) else "launch"
+    extra = {}
+    if FEATURE_RE.search(model):
+        extra = {"change": "end" if typ == "retire" else "add"}
+        typ = "feature"
     ev = {
         "id": f"{c['vendor'][0]}-{slug(model)}-{c['date'][5:].replace('-', '')}",
-        "date": c["date"], "vendor": c["vendor"], "type": typ, "model": clean(model, 80),
+        "date": c["date"], "vendor": c["vendor"], "type": typ, **extra, "model": clean(model, 80),
         "title": clean(c["title"], 120),
         "summary": clean(c["text"], 240),
         "status": "auto", "src": None, "url": safe_url(c.get("url")),
@@ -232,7 +240,7 @@ def merge(data, cands):
         ids.add(ev["id"])
         known.append((ev["vendor"], norm(ev["model"]), ev["date"]))
         added.append(ev)
-        if ev["type"] == "retire":  # a dated deadline in a retirement notice becomes an upcoming item
+        if ev["type"] == "retire" or ev.get("change") == "end":  # a dated deadline in a retirement notice becomes an upcoming item
             for d in sorted({iso(m) for m in DATE_RE.finditer(c["text"]) if iso(m) > c["date"]})[:2]:
                 data["upcoming"].append({"date": d, "vendor": ev["vendor"], "title": f"{ev['model']} 변경 적용",
                                          "detail": ev["summary"][:80], "src": ev["src"]})
@@ -256,14 +264,20 @@ def notify(added, site_url):
     sent = []
     if not added:
         return sent
-    head = ", ".join(f"{e['model']}" for e in added[:3]) + (f" 외 {len(added) - 3}건" if len(added) > 3 else "")
-    body = "\n".join(f"• [{e['vendor']}] {e['date']} {e['title']}" for e in added[:10])
-    title = f"새 AI 모델 소식: {head}"
+    models = [e for e in added if e["type"] != "feature"]
+    feats = [e for e in added if e["type"] == "feature"]
+    names = lambda es: ", ".join(e["model"] for e in es[:3]) + (f" 외 {len(es) - 3}건" if len(es) > 3 else "")
+    lines = [f"• [{e['vendor']}] {e['date']} {e['title']}" for e in models[:10]]
+    if feats:  # features in one short line, not one entry each
+        lines.append(f"• 기능 {'추가' if all(e.get('change') != 'end' for e in feats) else '변경'}: {names(feats)}")
+    body = "\n".join(lines)
+    title = f"새 AI 모델 소식: {names(models)}" + (f" (+기능 {len(feats)}건)" if feats else "") if models else f"기능 추가·변경: {names(feats)}"
+    quiet = not models
     if os.environ.get("NTFY_TOPIC"):
         server = os.environ.get("NTFY_SERVER", "https://ntfy.sh").rstrip("/")
         try:
             r = requests.post(f"{server}/{os.environ['NTFY_TOPIC']}", data=body.encode(),
-                              headers={"Title": title.encode(), "Click": site_url, "Tags": "rocket"}, timeout=20)
+                              headers={"Title": title.encode(), "Click": site_url, "Tags": "sparkles" if quiet else "rocket", "Priority": "low" if quiet else "default"}, timeout=20)
             if r.ok:
                 sent.append("ntfy")
         except Exception as e:  # noqa: BLE001

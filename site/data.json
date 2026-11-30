@@ -61,14 +61,15 @@
    "id": "g-genie4",
    "date": "2026-11-19",
    "vendor": "google",
-   "type": "launch",
+   "type": "feature",
    "model": "Genie 4",
    "title": "Genie 4 월드 모델 API 공개",
    "summary": "Interactions API GA. 720p/24fps 인터랙티브 월드 생성.",
    "price": "$1.50 입력 / $9.00 텍스트 출력 / $17.50 비디오 출력 (1M 토큰)",
    "status": "verified",
    "src": "gemCL",
-   "plain": "글이나 이미지로 시작해 직접 돌아다니며 조작할 수 있는 가상 세계 영상을 실시간으로 만들어 주는 월드 모델이에요."
+   "plain": "글이나 이미지로 시작해 직접 돌아다니며 조작할 수 있는 가상 세계 영상을 실시간으로 만들어 주는 월드 모델이에요.",
+   "change": "add"
   },
   {
    "id": "g-neon",
@@ -114,13 +115,14 @@
    "id": "g-decision1",
    "date": "2026-11-11",
    "vendor": "google",
-   "type": "launch",
+   "type": "feature",
    "model": "Gemini Decision 1",
    "title": "Gemini Decision 1 + Decisions API",
    "summary": "의사결정 특화 모델과 전용 API 공개.",
    "status": "verified",
    "src": "gemCL",
-   "plain": "의사결정 지원에 특화된 Gemini 모델과, 이를 쓰는 전용 Decisions API가 공개됐어요."
+   "plain": "의사결정 지원에 특화된 Gemini 모델과, 이를 쓰는 전용 Decisions API가 공개됐어요.",
+   "change": "add"
   },
   {
    "id": "g-carbon",
@@ -141,13 +143,14 @@
    "id": "g-omni12",
    "date": "2026-11-05",
    "vendor": "google",
-   "type": "launch",
+   "type": "feature",
    "model": "Gemini Omni 1.2 Flash",
    "title": "Gemini Omni 1.2 Flash GA",
    "summary": "비디오 출력 $12/1M. omni-1.1-flash는 12-03부터 1.2로 라우팅.",
    "status": "verified",
    "src": "gemCL",
-   "plain": "영상을 만들어 내는 Gemini Omni의 새 버전이에요. 이전 1.1 Flash는 12월 3일부터 자동으로 1.2로 넘어가요."
+   "plain": "영상을 만들어 내는 Gemini Omni의 새 버전이에요. 이전 1.1 Flash는 12월 3일부터 자동으로 1.2로 넘어가요.",
+   "change": "add"
   },
   {
    "id": "g-25-route",
@@ -198,24 +201,26 @@
    "id": "o-health",
    "date": "2026-11-24",
    "vendor": "openai",
-   "type": "update",
+   "type": "feature",
    "model": "Healthcare configs",
    "title": "API 헬스케어 모델 구성",
    "summary": "Astra·Sol을 의료 용도로 맞춘 구성, Responses API 제공.",
    "status": "verified",
-   "src": "oaiRN"
+   "src": "oaiRN",
+   "change": "add"
   },
   {
    "id": "o-62chat",
    "date": "2026-11-23",
    "vendor": "openai",
-   "type": "launch",
+   "type": "feature",
    "model": "GPT-6.2 (Chat)",
    "title": "ChatGPT Chat 탭에 GPT-6.2",
    "summary": "GPT-6.2 Sol 기반. Plus/Pro/Business/Enterprise.",
    "status": "record",
    "src": null,
-   "plain": "ChatGPT 채팅 화면의 기본 모델이 GPT-6.2(Sol 기반)로 바뀌었어요. Plus, Pro, Business, Enterprise 사용자 대상이에요."
+   "plain": "ChatGPT 채팅 화면의 기본 모델이 GPT-6.2(Sol 기반)로 바뀌었어요. Plus, Pro, Business, Enterprise 사용자 대상이에요.",
+   "change": "add"
   },
   {
    "id": "o-56-retire",
@@ -232,13 +237,14 @@
    "id": "o-live11",
    "date": "2026-11-21",
    "vendor": "openai",
-   "type": "launch",
+   "type": "feature",
    "model": "GPT-Live-1.1",
    "title": "GPT-Live-1.1 풀듀플렉스 음성",
    "summary": "활성 $0.05/분 · 대기 $0.02/분.",
    "status": "record",
    "src": null,
-   "plain": "말하는 도중에도 끊김 없이 듣고 대답하는 실시간 음성 대화 모델이에요."
+   "plain": "말하는 도중에도 끊김 없이 듣고 대답하는 실시간 음성 대화 모델이에요.",
+   "change": "add"
   },
   {
    "id": "o-62",
@@ -260,46 +266,50 @@
    "id": "o-img2-retire",
    "date": "2026-11-10",
    "vendor": "openai",
-   "type": "retire",
+   "type": "feature",
    "model": "gpt-image-2",
    "title": "gpt-image-2 API 퇴역 공지",
    "summary": "2027-02-10 종료.",
    "status": "record",
-   "src": null
+   "src": null,
+   "change": "end"
   },
   {
    "id": "o-cyber",
    "date": "2026-11-05",
    "vendor": "openai",
-   "type": "launch",
+   "type": "feature",
    "model": "GPT-6 Cyber",
    "title": "GPT-6 Cyber",
    "summary": "보안 특화 모델. gpt-5.5-cyber-preview는 2027-02-01 종료 공지.",
    "status": "record",
-   "src": null
+   "src": null,
+   "change": "add"
   },
   {
    "id": "o-img26",
    "date": "2026-11-04",
    "vendor": "openai",
-   "type": "launch",
+   "type": "feature",
    "model": "GPT Image 2.6",
    "title": "GPT Image 2.6",
    "summary": "이미지 생성 모델 업데이트.",
    "status": "record",
-   "src": null
+   "src": null,
+   "change": "add"
   },
   {
    "id": "o-rosalind",
    "date": "2026-10-30",
    "vendor": "openai",
-   "type": "launch",
+   "type": "feature",
    "model": "GPT-6 Rosalind Research",
    "title": "GPT-6 Rosalind Research (제한 공개)",
    "summary": "승인된 연구 고객 한정, Work·Codex·API(gpt-6-rosalind). Chat 탭 미제공.",
    "status": "verified",
    "src": "oaiRN",
-   "plain": "생명과학 연구를 돕는 연구용 GPT-6 모델이에요. 승인된 연구 기관만 쓸 수 있어요."
+   "plain": "생명과학 연구를 돕는 연구용 GPT-6 모델이에요. 승인된 연구 기관만 쓸 수 있어요.",
+   "change": "add"
   },
   {
    "id": "o-terra61",
@@ -390,12 +400,13 @@
    "id": "a-opus48fast",
    "date": "2026-10-30",
    "vendor": "anthropic",
-   "type": "retire",
+   "type": "feature",
    "model": "Opus 4.8 fast mode",
    "title": "Opus 4.8 fast mode 제거 공지",
    "summary": "11-30 제거. 대체: Opus 5.5.",
    "status": "verified",
-   "src": "claudeRN"
+   "src": "claudeRN",
+   "change": "end"
   },
   {
    "id": "a-haiku55",

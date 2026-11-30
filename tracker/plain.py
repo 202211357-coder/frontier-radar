@@ -77,6 +77,9 @@ def plain_ko(ev: dict, text: str, name_re: re.Pattern | None = None) -> str:
     model, typ = ev["model"], ev["type"]
     blob = f"{ev.get('title', '')} {text}"
     out = []
+    if typ == "feature":  # a specialised variant or product feature: one short sentence
+        end = ev.get("change") == "end"
+        return f"{vendor}{ga} {model} {'제공 종료 일정을 알렸어요' if end else '기능을 추가했어요'}."
     if typ == "retire":
         routing = re.search(r"\brout(e|es|ing)\b", blob, re.I)
         out.append(f"{vendor}{ga} {model} {'자동 전환(라우팅)' if routing else '지원 중단'} 일정을 알렸어요.")

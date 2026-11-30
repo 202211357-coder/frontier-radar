@@ -1,22 +1,24 @@
 'use strict';
-/* Model emblems, generated from the model's name and painted as glass objects on a canvas.
-   Every emblem is one cut-glass solid in the style of a faceted crystal: a thick back rim, a bevelled band,
-   then either facets that meet at an apex, a flat polished table, or a hollow centre that holds a bead.
-   The company's naming motif picks the solid:
-   - Google Gemini models are named after elements: a four-point crystal (the Gemini sparkle) whose colour, waist,
-     cut and extras follow the element's group and period (noble gas: hollow with a bead; halogen: twinned;
-     alkali and alkaline earth: a metal collar), always in Gemini's blues so it never reads as Claude's warm tones.
-   - OpenAI GPT models are named after sky bodies (Sol sun, Terra earth, Luna moon, Astra star): a yellow glass sun,
-     teal-green globe, silver crescent, violet six-point star or planet, else the emerald rosette; the rosette is engraved on each.
-   - Anthropic Claude models are named after literary forms: Haiku is a red seal engraved with three strokes (5-7-5),
-     Sonnet a glass tablet of 14 lines (4-4-4-2), Opus a thick closed volume with a gold-stamped cover, Fable an open
-     book with the Claude burst rising from it, Mythos a labyrinth disc. Anything else is the burst itself in glass.
-   What a model specialises in (security, research, voice, video, speed...) adds a small glass badge, and the version
-   sits on a glass chip. A model the tracker has never seen is drawn by the same rules from the tables below.
-   The page asks for <fmr-emblem> elements; each is painted once per name and size, then copied. */
+/* Model emblems: a liquid-glass tile holding a particle formation.
+   The particles follow the portfolio piece's method: each one is pulled toward a moving target with a spring,
+   kept lively by a small flow-field drift, and drawn as an additive glow (bright core, soft halo) that leaves a short
+   trail. The glass is a tinted squircle with a bright rim, a sheen across the top and the formation's colour pooling
+   at its lower edge.
+   The formation keeps each company's naming idea and each model's character:
+   - Gemini (elements): Hydrogen is one electron racing round a soft 1s cloud (the light, fast model); Carbon a
+     honeycomb lattice with a pulse spreading through its bonds (the backbone); Neon a neon tube bent into the Gemini
+     sparkle with current running through it (the flagship); Argon three full shells, 2-8-8, turning slowly (argos,
+     "idle"). Other elements get their own Bohr shells.
+   - OpenAI (sky): Sol a sun with granulation, corona and prominences; Terra a turning globe with continents, clouds
+     and air; Luna a cratered moon whose lit side waxes and wanes; Astra (Latin "stars") a spiral galaxy. Planets
+     and the plain OpenAI rosette, a six-looped line, cover the rest.
+   - Claude (literary forms): Haiku seventeen beads in 5-7-5 read by a passing light; Sonnet fourteen lines, eight and
+     six, rhyming lines sharing a colour; Opus one unbroken line, a (2,5) torus knot; Fable an open book with a plume
+     rising from the spine; Mythos constellations on a celestial sphere. Anything else is the Claude burst.
+   Large emblems animate while on screen and assemble from scattered particles when they appear; tiles and cards
+   animate under the pointer; list icons are still. Reduced motion and the calm setting keep every emblem still. */
 (() => {
 const TAU = Math.PI * 2;
-const f1 = n => (Math.round(n * 10) / 10).toString();
 const escx = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function seedOf(s) { let h = 2166136261; for (const c of s.toLowerCase()) { h ^= c.codePointAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
 function rngOf(seed) { let a = seed || 1; return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
@@ -35,7 +37,7 @@ const SKY = {sol:'sun', helios:'sun', terra:'earth', gaia:'earth', luna:'moon', 
   mars:'planet', venus:'planet', jupiter:'planet', saturn:'ringed', mercury:'planet', neptune:'planet', comet:'star', aurora:'mark'};
 const SKY_KO = {sun:'태양', earth:'지구', moon:'달', star:'별', planet:'행성', ringed:'고리 행성', mark:'하늘'};
 const SKY_NAME = {sol:'Sol · 태양', terra:'Terra · 지구', luna:'Luna · 달', astra:'Astra · 라틴어로 별', nova:'Nova · 새 별'};
-const PLANET_HUE = {mars: 12, venus: 44, jupiter: 28, saturn: 40, mercury: 30, neptune: 212};
+
 // Anthropic literary forms: Japanese verse, European verse, the work itself, the tale
 const LIT = {haiku:'haiku', tanka:'haiku', senryu:'haiku', sonnet:'sonnet', ode:'sonnet', elegy:'sonnet', ballad:'sonnet', villanelle:'sonnet',
   opus:'opus', magnum:'opus', fable:'fable', parable:'fable', tale:'fable', saga:'fable', mythos:'mythos', myth:'mythos', legend:'mythos', epic:'mythos'};
@@ -62,284 +64,523 @@ function placeOf(z) {
   return {period, group: k};
 }
 
-/* ---------- glass ---------- */
-const hsl = (h, s, l, a = 1) => `hsla(${f1(h)},${f1(Math.max(0, Math.min(100, s)))}%,${f1(Math.max(0, Math.min(100, l)))}%,${a})`;
-function poly(ctx, pts, fill, edge, w = .35) {
-  ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]); ctx.closePath();
-  ctx.fillStyle = fill; ctx.fill(); if (edge) { ctx.strokeStyle = edge; ctx.lineWidth = w; ctx.stroke(); }
+// shells by the Madelung order, right for the light elements these names use
+function shells(z) {
+  const order = [[1, 2], [2, 2], [2, 6], [3, 2], [3, 6], [4, 2], [3, 10], [4, 6], [5, 2], [4, 10], [5, 6]];
+  const n = {}; let left = z;
+  for (const [sh, cap] of order) { if (left <= 0) break; const k = Math.min(cap, left); n[sh] = (n[sh] || 0) + k; left -= k; }
+  return Object.keys(n).sort().map(k => n[k]);
 }
-function shadow(ctx, x, y, w, h, color) {
-  ctx.save(); ctx.translate(x, y); ctx.scale(w, h);
-  const g = ctx.createRadialGradient(0, 0, 0, 0, 0, 1); g.addColorStop(0, color); g.addColorStop(1, 'rgba(0,0,0,0)');
-  ctx.fillStyle = g; ctx.fillRect(-1, -1, 2, 2); ctx.restore();
-}
-function rr(ctx, x, y, w, h, r) { ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
-// a line cut into the glass: the main stroke plus an offset one, light under dark for an incision, dark under light for a raised line
-function engrave(ctx, trace, w, main, shade) {
-  ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.lineWidth = w;
-  ctx.save(); ctx.translate(.9, 1.1); ctx.beginPath(); trace(); ctx.strokeStyle = shade; ctx.stroke(); ctx.restore();
-  ctx.beginPath(); trace(); ctx.strokeStyle = main; ctx.stroke(); ctx.restore();
+// the word a model is named after, which decides its formation; '' when the name follows no naming idea
+function familyOf(name, vendor) {
+  if (vendor === 'google') { const e = elementOf(name); return e ? e.sym : ''; }
+  if (vendor === 'openai') { const s = skyOf(name); return s ? s.word : ''; }
+  const l = litOf(name); return l ? l.kind : '';
 }
 
-// outlines, all around (0, 0); in superellipse() power 1 is an ellipse, above 1 the sides pinch in (a four-point star), below 1 they square off
-function superellipse(n, rx, ry, power) {
-  return Array.from({length: n}, (_, i) => {
-    const a = TAU * i / n, x = Math.cos(a), y = Math.sin(a), r = (Math.abs(x) ** (2 / power) + Math.abs(y) ** (2 / power)) ** (-power / 2);
-    return [rx * r * x, ry * r * y];
+/* ---------- small maths ---------- */
+const frac = x => x - Math.floor(x);
+function gauss(rnd) { let u = 0; while (!u) u = rnd(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(TAU * rnd()); }
+function unit(rnd) { const y = 1 - 2 * rnd(), r = Math.sqrt(1 - y * y), a = rnd() * TAU; return [Math.cos(a) * r, y, Math.sin(a) * r]; }
+const fib = (i, n) => { const y = 1 - 2 * (i + .5) / n, r = Math.sqrt(1 - y * y), a = i * 2.39996323; return [Math.cos(a) * r, y, Math.sin(a) * r]; };
+const rgb = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+const norm3 = v => { const l = Math.hypot(v[0], v[1], v[2]) || 1; return [v[0] / l, v[1] / l, v[2] / l]; };
+
+/* ---------- formations ----------
+   Each returns {N, C (palette index per particle, frame may change it), pal, bg [centre, edge], view, frame}.
+   frame(t, X, Y, Z, A) writes every particle's target (unit space, about -1..1, y down) and brightness at time t.
+   view: spin (turns per second about the vertical, in radians), tilt (about the horizontal), yaw, sway, ox/oy (offset). */
+const make = (N, pal, bg, view, C, frame, solid = 0) => ({N, pal, bg, view, C, frame, solid}); // solid: the body's radius squared, its far side hidden
+
+// Gemini ------------------------------------------------------------------------------------------------
+function hydrogen(N, rnd) { // one electron racing round a soft 1s cloud, a bright proton at the centre
+  const K = new Uint8Array(N), C = new Uint8Array(N), D = new Float32Array(N * 3), R = new Float32Array(N), S = new Float32Array(N);
+  for (let i = 0; i < N; i++) {
+    const q = rnd(), j = i * 3;
+    if (q < .66) { K[i] = 0; D.set(unit(rnd), j); R[i] = Math.min(1, -Math.log(rnd() * rnd() * rnd() + 1e-9) * .17); C[i] = rnd() < .25 ? 2 : 0; }
+    else if (q < .93) { K[i] = 1; S[i] = rnd(); C[i] = S[i] < .14 ? 1 : 0; D[j] = gauss(rnd) * .014; D[j + 1] = gauss(rnd) * .014; D[j + 2] = gauss(rnd) * .014; }
+    else { K[i] = 2; C[i] = 1; D[j] = gauss(rnd) * .04; D[j + 1] = gauss(rnd) * .04; D[j + 2] = gauss(rnd) * .04; }
+  }
+  const ci = Math.cos(.55), si = Math.sin(.55);
+  return make(N, ['#7fd8ff', '#f2fbff', '#3f86ff'], ['#123a7a', '#040b1f'], {spin: .22, tilt: .25}, C, (t, X, Y, Z, A) => {
+    for (let i = 0; i < N; i++) {
+      const j = i * 3;
+      if (K[i] === 0) { const b = R[i] * (1 + .05 * Math.sin(t * 1.7 + R[i] * 9)) * .9; X[i] = D[j] * b; Y[i] = D[j + 1] * b; Z[i] = D[j + 2] * b; A[i] = .26 + .3 * (1 - R[i]); }
+      else if (K[i] === 1) { const a = t * 2.6 - S[i] * 2.1, x = Math.cos(a) * .86, y = Math.sin(a) * .86; X[i] = x + D[j]; Y[i] = y * ci + D[j + 1]; Z[i] = y * si + D[j + 2]; A[i] = .12 + 1.8 * (1 - S[i]) ** 3; }
+      else { X[i] = D[j]; Y[i] = D[j + 1]; Z[i] = D[j + 2]; A[i] = 1.4; }
+    }
   });
 }
-function star(n, R, r, jitter = 0, seed = 1) {
-  const rnd = rngOf(seed), pts = [];
-  for (let i = 0; i < n; i++) { const a = i * TAU / n - Math.PI / 2, t = R * (1 - jitter * rnd()); pts.push([t * Math.cos(a), t * Math.sin(a)], [r * Math.cos(a + Math.PI / n), r * Math.sin(a + Math.PI / n)]); }
-  return pts;
-}
-const flower = (n, lobes, R, dip) => Array.from({length: n}, (_, i) => { const a = TAU * i / n, r = R * (1 - dip * (.5 - .5 * Math.cos(lobes * a))); return [r * Math.cos(a), r * Math.sin(a)]; });
-
-/* One cut-glass solid, after a faceted crystal: the back rim gives thickness, the bevel band catches the light by
-   the direction it faces, and the centre is faceted to an apex, polished flat, or hollow around a bead.
-   o: hue, sat (x), lit (+), cut (every cut-th edge is bright), bevel, depth [dx, dy], seed, apex,
-      hueAt(i) for per-facet colour, rim {hue, sat, lit} to colour the thickness (a book's pages), flat, hollow, core(ctx, inner). */
-function solid(ctx, front, o) {
-  const n = front.length, hue = o.hue, sat = o.sat ?? 1, lit = o.lit ?? 0, seed = o.seed ?? 0, bevel = o.bevel ?? .45, cut = o.cut || 4;
-  const [dx, dy] = o.depth || [7, 7], bright = o.bright || (i => i % cut === 0);
-  const at = (k, ox, oy) => front.map(([x, y]) => [ox + k * x, oy + k * y]);
-  const back = at(.96, dx, dy), inner = at(bevel, -2, -3), innerBack = at(bevel - .06, 1, 1);
-  const col = (h, s, l, t) => hsl(h, s * (t ? t.sat : sat), l + (t ? t.lit : lit));
-  function band(out, ins, surface, tone) {
-    for (let i = 0; i < n; i++) {
-      const j = (i + 1) % n, mx = (out[i][0] + out[j][0]) / 2, my = (out[i][1] + out[j][1]) / 2;
-      const light = (Math.cos(Math.atan2(my, mx) + 1.9) + 1) / 2, shift = Math.sin(i * 1.3 + seed) * (o.flat ? 6 : 17), h = tone ? tone.hue : o.hueAt ? o.hueAt(i) : hue;
-      const g = ctx.createLinearGradient(mx, my, (ins[i][0] + ins[j][0]) / 2, (ins[i][1] + ins[j][1]) / 2);
-      g.addColorStop(0, col(h + shift, 67, 31 + light * 47, tone));
-      g.addColorStop(surface === 'rim' ? .18 : .38, col(h - 17, 78, 81 + 13 * light, tone));
-      g.addColorStop(.63, col(h + shift, 76, 49 + light * 26, tone));
-      g.addColorStop(1, col(h + 13, 85, 92, tone));
-      poly(ctx, [out[i], out[j], ins[j], ins[i]], g, bright(i) ? 'rgba(255,255,255,.8)' : 'rgba(255,255,255,.16)');
-    }
+function carbon(N, rnd) { // a honeycomb sheet; a pulse spreads out through the bonds, the sheet ripples
+  const d = .16, atoms = [], bonds = [];
+  for (let i = -8; i <= 8; i++) for (let j = -8; j <= 8; j++) {
+    const ax = (i + j / 2) * Math.sqrt(3) * d, ay = j * 1.5 * d - d / 2;
+    for (const y of [ay, ay + d]) if (Math.hypot(ax, y) < .9) atoms.push([ax, y]);
   }
-  band(back, front, 'rim', o.rim);
-  band(front, inner, 'face');
-  if (o.hollow) {
-    band(inner, innerBack, 'rim');
-    if (o.core) o.core(ctx, inner);
-  } else if (o.flat) { // a polished table, with a soft reflection across its upper left
-    const g = ctx.createLinearGradient(-70, -80, 70, 80);
-    g.addColorStop(0, col(hue + 9, 75, 93)); g.addColorStop(.45, col(hue - 6, 72, 70)); g.addColorStop(1, col(hue - 12, 74, 50));
-    poly(ctx, inner, g, 'rgba(255,255,255,.55)', .6);
-    ctx.save(); poly(ctx, inner, 'rgba(0,0,0,0)'); ctx.clip();
-    const s = ctx.createLinearGradient(-60, -70, 10, 10); s.addColorStop(0, 'rgba(255,255,255,.42)'); s.addColorStop(1, 'rgba(255,255,255,0)');
-    ctx.fillStyle = s; ctx.beginPath(); ctx.ellipse(-30, -40, 70, 34, -.7, 0, TAU); ctx.fill(); ctx.restore();
-  } else {
-    const c = o.apex || [-4, -6];
-    for (let i = 0; i < n; i++) {
-      const j = (i + 1) % n, h = o.hueAt ? o.hueAt(i) : hue, g = ctx.createLinearGradient(inner[i][0], inner[i][1], c[0], c[1]);
-      g.addColorStop(0, col(h + 9, 75, 95)); g.addColorStop(1, col(h - 12, 72, 46 + 30 * (.5 + .5 * Math.sin(i + seed))));
-      poly(ctx, [inner[i], inner[j], c], g, 'rgba(255,255,255,.45)');
-    }
+  for (let a = 0; a < atoms.length; a++) for (let b = a + 1; b < atoms.length; b++) if (Math.abs(Math.hypot(atoms[a][0] - atoms[b][0], atoms[a][1] - atoms[b][1]) - d) < .01) bonds.push([a, b]);
+  const C = new Uint8Array(N), P = new Float32Array(N * 3), Q = new Float32Array(N);
+  for (let i = 0; i < N; i++) {
+    const j = i * 3;
+    if (rnd() < .3) { const p = atoms[(rnd() * atoms.length) | 0]; P[j] = p[0] + gauss(rnd) * .016; P[j + 1] = p[1] + gauss(rnd) * .016; P[j + 2] = gauss(rnd) * .016; C[i] = 1; Q[i] = 1; }
+    else { const [a, b] = bonds[(rnd() * bonds.length) | 0], u = rnd(), A0 = atoms[a], B0 = atoms[b]; P[j] = A0[0] + (B0[0] - A0[0]) * u + gauss(rnd) * .005; P[j + 1] = A0[1] + (B0[1] - A0[1]) * u + gauss(rnd) * .005; P[j + 2] = 0; C[i] = rnd() < .2 ? 2 : 0; Q[i] = 0; }
   }
-  return inner;
+  return make(N, ['#6f8dff', '#e4eaff', '#4bb4ff'], ['#16226a', '#05081c'], {spin: 0, yaw: .2, sway: .14, tilt: .95}, C, (t, X, Y, Z, A) => {
+    const c = Math.cos(t * .12), s = Math.sin(t * .12);
+    for (let i = 0; i < N; i++) {
+      const j = i * 3, x = P[j] * c - P[j + 1] * s, y = P[j] * s + P[j + 1] * c, r = Math.hypot(x, y), w = frac(r * 1.1 - t * .32);
+      X[i] = x; Y[i] = y; Z[i] = P[j + 2] + .09 * Math.sin(r * 6 - t * 1.5);
+      A[i] = (Q[i] ? 1.05 : .42) + (w < .09 ? 1.3 * (1 - w / .09) : 0);
+    }
+  });
 }
-function bead(r, hue) {
-  return ctx => {
-    const g = ctx.createRadialGradient(-2, -3, 0, 0, 0, r);
-    g.addColorStop(0, '#fff'); g.addColorStop(.27, hsl(hue - 14, 86, 91)); g.addColorStop(.69, hsl(hue, 69, 57)); g.addColorStop(.91, hsl(hue + 12, 81, 84)); g.addColorStop(1, hsl(hue, 48, 43));
-    ctx.beginPath(); ctx.arc(0, 0, r, 0, TAU); ctx.fillStyle = g; ctx.fill();
-  };
+function sparklePath(M, rx, ry, power) { // the Gemini sparkle as a closed line, resampled to equal steps
+  const raw = [];
+  for (let k = 0; k <= 2000; k++) { const a = TAU * k / 2000, x = Math.cos(a), y = Math.sin(a), r = (Math.abs(x) ** (2 / power) + Math.abs(y) ** (2 / power)) ** (-power / 2); raw.push([rx * r * x, ry * r * y]); }
+  const len = [0]; for (let k = 1; k < raw.length; k++) len.push(len[k - 1] + Math.hypot(raw[k][0] - raw[k - 1][0], raw[k][1] - raw[k - 1][1]));
+  const out = []; let k = 0;
+  for (let m = 0; m < M; m++) { const L = len[len.length - 1] * m / M; while (len[k + 1] < L) k++; const f = (L - len[k]) / ((len[k + 1] - len[k]) || 1); out.push([raw[k][0] + (raw[k + 1][0] - raw[k][0]) * f, raw[k][1] + (raw[k + 1][1] - raw[k][1]) * f]); }
+  return out;
 }
-
-/* ---------- company marks, as engraving ---------- */
-// OpenAI: six rounded links laid around a hexagon
-const rosette = (ctx, r) => () => { const bw = r * .46, bh = r * 1.02; for (let i = 0; i < 6; i++) { ctx.save(); ctx.rotate(i * TAU / 6); rr(ctx, r * .06, -bh * .82, bw, bh, bw / 2); ctx.restore(); } };
-// Claude: rays of uneven length from one point
-const rays = (ctx, r, seed, n = 12) => () => { const rnd = rngOf(seed); for (let i = 0; i < n; i++) { const a = i * TAU / n - Math.PI / 2, l = r * (.72 + rnd() * .28); ctx.moveTo(0, 0); ctx.lineTo(l * Math.cos(a), l * Math.sin(a)); } };
-
-/* ---------- Gemini: the element's crystal ---------- */
-function profileOf(z, group, period) { // after the element's place in the table; every hue stays in Gemini's blues (cyan to indigo, below OpenAI's violet star)
-  const shift = ((z * 13) % 23 - 11) * .6, noble = [0, 240, 220, 236, 198, 228, 244];
-  if (group === 18) return {hue: noble[period], hollow: true, waist: 2.9 + period * .16, cut: 4 + period};
-  if (group === 17) return {hue: 190 + shift, twin: true, waist: 4.2, cut: 5};
-  if (group <= 2) return {hue: 206 + shift, collar: true, waist: 3.6, cut: 6};
-  if (group >= 3 && group <= 12) return {hue: 214 + shift, waist: 2.9, cut: 4 + period % 3};
-  return {hue: 236 + shift, waist: 3.1 + (group - 13) * .15, cut: 5};
+function neon(N, rnd) { // a neon tube bent into the sparkle, current running round it; the full 2-8 shells inside
+  const path = sparklePath(720, .92, .98, 3.1), K = new Uint8Array(N), C = new Uint8Array(N), U = new Float32Array(N), O = new Float32Array(N * 3);
+  for (let i = 0; i < N; i++) {
+    const q = rnd(), j = i * 3;
+    U[i] = rnd();
+    if (q < .66) { K[i] = 0; C[i] = 0; O[j] = gauss(rnd) * .028; O[j + 1] = gauss(rnd) * .028; O[j + 2] = gauss(rnd) * .028; }
+    else if (q < .8) { K[i] = 1; C[i] = 1; O[j] = gauss(rnd) * .006; O[j + 1] = gauss(rnd) * .006; O[j + 2] = gauss(rnd) * .006; }
+    else { K[i] = 2; const sh = rnd() < .3 ? 0 : 1, e = rnd() < .45; C[i] = e ? 3 : 2; O[j] = sh; O[j + 1] = e ? ((rnd() * (sh ? 8 : 2)) | 0) : -1; O[j + 2] = gauss(rnd) * .012; }
+  }
+  return make(N, ['#4fb2ff', '#ffffff', '#3a63ff', '#a8e6ff'], ['#0d2c6e', '#030817'], {spin: 0, sway: .3, tilt: .12}, C, (t, X, Y, Z, A) => {
+    const glow = .92 + .08 * Math.sin(t * 2.3);
+    for (let i = 0; i < N; i++) {
+      const j = i * 3;
+      if (K[i] < 2) {
+        const p = path[(U[i] * 720) | 0], e1 = frac(U[i] - t * .3), e2 = frac(U[i] + .5 - t * .3), e = Math.min(e1, 1 - e1, e2, 1 - e2);
+        X[i] = p[0] + O[j]; Y[i] = p[1] + O[j + 1]; Z[i] = O[j + 2];
+        A[i] = (K[i] ? 1.25 : .62) * glow + 1.7 * Math.exp(-e * e * 700);
+      } else {
+        const sh = O[j], r = sh ? .4 : .19, el = O[j + 1], tl = sh ? .9 : -.7, a = el >= 0 ? el * TAU / (sh ? 8 : 2) + t * (sh ? .5 : .9) : U[i] * TAU;
+        const x = Math.cos(a) * r, y = Math.sin(a) * r;
+        X[i] = x; Y[i] = y * Math.cos(tl); Z[i] = y * Math.sin(tl) + O[j + 2];
+        A[i] = el >= 0 ? 1.3 : .2;
+      }
+    }
+  });
 }
-function crystal(ctx, z, period, p) {
-  const n = 4 * p.cut, rx = 78 + (z * 7 % 14), ry = 84 + period, bevel = .39 + (z * 7 % 17) / 100;
-  solid(ctx, superellipse(n, rx, ry, p.waist + period * .055), {hue: p.hue, cut: p.cut, bevel, depth: [6 + period * .5, 7], seed: z, apex: [-5 + z % 9, -6 - period],
-    hollow: p.hollow, core: bead(3.8 + period * 1.05, p.hue)});
+// full shells as rings, electrons as beads on them; Argon (argos, "idle") turns slowly
+function bohr(N, rnd, z, pal, bg, speed) {
+  const sh = shells(z), n = sh.length, K = new Uint8Array(N), C = new Uint8Array(N), S = new Uint8Array(N), E = new Int16Array(N), U = new Float32Array(N), G = new Float32Array(N * 3);
+  const rad = sh.map((_, k) => n === 1 ? .6 : .3 + .62 * k / (n - 1)), inc = sh.map((_, k) => 1.05 + .08 * k), node = sh.map((_, k) => k * Math.PI / n + .35);
+  for (let i = 0; i < N; i++) {
+    const q = rnd(), j = i * 3; G[j] = gauss(rnd); G[j + 1] = gauss(rnd); G[j + 2] = gauss(rnd);
+    if (q < .1) { K[i] = 2; C[i] = 1; continue; }
+    const k = (rnd() * n) | 0; S[i] = k; U[i] = rnd();
+    if (q < .58) { K[i] = 0; C[i] = rnd() < .3 ? 2 : 0; E[i] = -1; } else { K[i] = 1; C[i] = 1; E[i] = (rnd() * sh[k]) | 0; }
+  }
+  return make(N, pal, bg, {spin: 0, sway: .25, tilt: .2}, C, (t, X, Y, Z, A) => {
+    for (let i = 0; i < N; i++) {
+      const j = i * 3;
+      if (K[i] === 2) { X[i] = G[j] * .055; Y[i] = G[j + 1] * .055; Z[i] = G[j + 2] * .055; A[i] = 1.3; continue; }
+      const k = S[i], r = rad[k], a = K[i] ? E[i] * TAU / sh[k] + t * speed * (.5 / (k + 1)) + G[j] * .03 : U[i] * TAU, w = K[i] ? .012 : .008;
+      const x = Math.cos(a) * r + G[j] * w, y = Math.sin(a) * r + G[j + 1] * w, ci = Math.cos(inc[k]), si = Math.sin(inc[k]), cn = Math.cos(node[k]), sn = Math.sin(node[k]);
+      const y1 = y * ci, z1 = y * si + G[j + 2] * w;
+      X[i] = x * cn - y1 * sn; Y[i] = x * sn + y1 * cn; Z[i] = z1;
+      A[i] = K[i] ? 1.35 : .34;
+    }
+  });
 }
-function gemini(ctx, name, seed) {
+function sparkleCloud(N, rnd) { // a Gemini model without an element name: the sparkle filled with light
+  const C = new Uint8Array(N), P = new Float32Array(N * 3);
+  for (let i = 0; i < N; i++) {
+    let x, y; do { x = rnd() * 2 - 1; y = rnd() * 2 - 1; } while (Math.abs(x) ** (2 / 3) + Math.abs(y) ** (2 / 3) > 1);
+    P[i * 3] = x * .92; P[i * 3 + 1] = y; P[i * 3 + 2] = gauss(rnd) * .05; C[i] = rnd() < .2 ? 1 : 0;
+  }
+  return make(N, ['#5b8cff', '#e8f0ff'], ['#122a72', '#040a20'], {spin: 0, sway: .3, tilt: .1}, C, (t, X, Y, Z, A) => {
+    for (let i = 0; i < N; i++) { const j = i * 3, r = Math.hypot(P[j], P[j + 1]); X[i] = P[j]; Y[i] = P[j + 1]; Z[i] = P[j + 2]; A[i] = .5 + .7 * Math.exp(-((frac(r * .9 - t * .3) - .5) ** 2) * 60); }
+  });
+}
+function geminiOf(name, N, rnd) {
   const el = elementOf(name);
-  let z, period, p;
-  if (el) { const at = placeOf(el.z); z = el.z; period = at.period; p = profileOf(z, at.group, period); }
-  else { z = 1 + seed % 40; period = 3; p = {hue: HUE.google, waist: 3.3, cut: 5}; } // not an element: the plain sparkle in Gemini blue
-  shadow(ctx, 110, 198, 71, 7, 'rgba(60,73,117,.24)'); shadow(ctx, 127, 195, 36, 4, hsl(p.hue, 80, 65, .32));
-  ctx.save(); ctx.translate(106, 100); ctx.rotate(((z * 5 % 15) - 7) * Math.PI / 180);
-  if (p.twin) { ctx.save(); ctx.rotate(.18 + period * .02); ctx.scale(.81, .84); ctx.globalAlpha = .55; crystal(ctx, z, period, p); ctx.restore(); }
-  crystal(ctx, z, period, p);
-  if (p.collar) {
-    const g = ctx.createLinearGradient(-55, 0, 55, 0); g.addColorStop(0, '#586d9a'); g.addColorStop(.28, '#d0efff'); g.addColorStop(.57, '#739de1'); g.addColorStop(1, '#e2eafb');
-    ctx.beginPath(); ctx.ellipse(2, 3, 65, 15, -.37, 0, Math.PI); ctx.strokeStyle = g; ctx.lineWidth = 3; ctx.stroke();
-  }
-  ctx.restore();
-  return p.hue;
+  if (!el) return sparkleCloud(N, rnd);
+  if (el.sym === 'H') return hydrogen(N, rnd);
+  if (el.sym === 'C') return carbon(N, rnd);
+  if (el.sym === 'Ne') return neon(N, rnd);
+  if (el.sym === 'Ar') return bohr(N, rnd, 18, ['#a9a6ff', '#ffffff', '#7486ff'], ['#1d1a5c', '#07061b'], .55);
+  const g = placeOf(el.z).group;
+  const pal = g === 18 ? ['#a9a6ff', '#ffffff', '#7486ff'] : g === 17 ? ['#5fe0ff', '#effcff', '#3a9cff'] : g <= 2 ? ['#7fd0ff', '#ffffff', '#4a8cff'] : ['#7c9bff', '#eef2ff', '#4f6dff'];
+  return bohr(N, rnd, el.z, pal, ['#132a6a', '#050a1e'], 1);
 }
 
-/* ---------- OpenAI: the sky body in glass, the rosette engraved ---------- */
-function ring(ctx, hue, front) {
-  ctx.save(); ctx.rotate(-.32); ctx.beginPath(); ctx.rect(-140, front ? 0 : -70, 280, 70); ctx.clip();
-  ctx.beginPath(); ctx.ellipse(0, 0, 104, 26, 0, 0, TAU); ctx.moveTo(80, 0); ctx.ellipse(0, 0, 80, 16, 0, 0, TAU);
-  const g = ctx.createLinearGradient(-104, -20, 104, 20); g.addColorStop(0, hsl(hue, 70, 90, .92)); g.addColorStop(.5, hsl(hue - 10, 72, 62, .86)); g.addColorStop(1, hsl(hue + 10, 80, 93, .92));
-  ctx.fillStyle = g; ctx.fill('evenodd'); ctx.strokeStyle = 'rgba(255,255,255,.8)'; ctx.lineWidth = 1; ctx.stroke(); ctx.restore();
-}
-function openai(ctx, name, seed, rnd) {
-  const sky = skyOf(name), kind = sky ? sky.kind : 'mark';
-  // each body its own colour, apart from Gemini's blues and Claude's oranges: emerald mark, yellow sun, teal-green earth, silver moon, violet star
-  const hue = {sun: 50, earth: 172, moon: 250, star: 288, planet: PLANET_HUE[sky && sky.word] ?? 30, ringed: 40, mark: HUE.openai}[kind];
-  const mark = (r, x = 0, y = 0, main = 'rgba(255,255,255,.85)', shade = 'rgba(10,50,60,.28)') => { ctx.save(); ctx.translate(x, y); engrave(ctx, rosette(ctx, r), Math.max(1.6, r * .11), main, shade); ctx.restore(); };
-  shadow(ctx, 110, 198, 71, 7, 'rgba(60,73,117,.24)'); shadow(ctx, 127, 195, 36, 4, hsl(hue, 80, 65, .32));
-  ctx.save(); ctx.translate(106, 100); ctx.rotate(((seed % 11) - 5) * Math.PI / 180);
-  if (kind === 'sun') { // twelve rays around a hollow that holds the burning core
-    solid(ctx, star(12, 90, 62), {hue, cut: 2, bevel: .62, seed, hollow: true, core: c => {
-      const g = c.createRadialGradient(-6, -8, 2, 0, 0, 32); g.addColorStop(0, '#fffbe6'); g.addColorStop(.4, '#ffd65a'); g.addColorStop(.85, '#ff9a1f'); g.addColorStop(1, '#e86a10');
-      c.beginPath(); c.arc(0, 0, 32, 0, TAU); c.fillStyle = g; c.fill(); }});
-    mark(18, 0, 0, 'rgba(255,255,255,.9)', 'rgba(170,70,0,.35)');
-  } else if (kind === 'earth') { // a cut globe, some facets land
-    const ph = rnd() * TAU, land = Array.from({length: 32}, (_, i) => Math.sin(i * .55 + ph) + .6 * Math.sin(i * 1.7 + 2 * ph) > .55); // land in a few continents, not scattered
-    solid(ctx, superellipse(32, 80, 80, 1), {hue, cut: 4, bevel: .44, seed, hueAt: i => land[i] ? 108 : hue, apex: [-6, -8]});
-    mark(13, -6, -8);
-  } else if (kind === 'moon') { // a glass disc cut to a crescent
-    solid(ctx, superellipse(30, 80, 80, 1), {hue, sat: .22, lit: 4, cut: 3, bevel: .46, seed, apex: [-30, 4]});
-    ctx.save(); ctx.globalCompositeOperation = 'destination-out'; ctx.beginPath(); ctx.arc(34, -26, 70, 0, TAU); ctx.fill(); ctx.restore();
-    ctx.save(); ctx.beginPath(); ctx.arc(0, 0, 80, 0, TAU); ctx.clip(); ctx.beginPath(); ctx.arc(34, -26, 70, 0, TAU);
-    ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.lineWidth = 2.2; ctx.stroke(); ctx.restore();
-    mark(12, -46, 18);
-  } else if (kind === 'star') {
-    solid(ctx, star(6, 92, 40), {hue, cut: 2, bevel: .5, seed, apex: [-3, -5]});
-    mark(14, -3, -5, 'rgba(255,255,255,.9)', 'rgba(60,0,80,.3)');
-  } else if (kind === 'planet' || kind === 'ringed') {
-    if (kind === 'ringed') ring(ctx, hue, false);
-    solid(ctx, superellipse(28, 64, 64, 1), {hue, sat: .85, cut: 4, bevel: .48, seed, apex: [-5, -7]});
-    if (kind === 'ringed') ring(ctx, hue, true);
-    mark(11, -5, -7);
-  } else { // no sky word: the rosette itself, as a six-lobed glass
-    solid(ctx, flower(36, 6, 86, .4), {hue, cut: 6, bevel: .5, seed, apex: [-3, -4]});
-    mark(24, -3, -4, 'rgba(255,255,255,.9)', 'rgba(10,60,50,.35)');
+// OpenAI -------------------------------------------------------------------------------------------------
+function sol(N, rnd) { // granulated surface, corona streamers flowing out, two prominence loops
+  const K = new Uint8Array(N), C = new Uint8Array(N), D = new Float32Array(N * 3), S = new Float32Array(N), streams = Array.from({length: 16}, () => unit(rnd));
+  const loops = [0, 1].map(() => { const a = unit(rnd), b = norm3(a.map(v => v + gauss(rnd) * .5)); return [a, b]; });
+  for (let i = 0; i < N; i++) {
+    const q = rnd(), j = i * 3; S[i] = rnd();
+    if (q < .56) { K[i] = 0; D.set(fib(i, N), j); C[i] = rnd() < .35 ? 1 : 0; }
+    else if (q < .9) { K[i] = 1; const s = streams[(rnd() * 16) | 0]; D.set(norm3([s[0] + gauss(rnd) * .1, s[1] + gauss(rnd) * .1, s[2] + gauss(rnd) * .1]), j); C[i] = 2; }
+    else { K[i] = 2; D[j] = rnd() < .5 ? 0 : 1; C[i] = 3; }
   }
-  ctx.restore();
-  return hue;
-}
-
-/* ---------- Anthropic: the literary form in glass, the burst engraved or set in ---------- */
-function anthropic(ctx, name, seed, rnd) {
-  const lit = litOf(name), kind = lit ? lit.kind : 'mark', hue = {haiku: 8, sonnet: 34, opus: 10, fable: 36, mythos: 350, mark: HUE.anthropic}[kind];
-  const burstGem = (x, y, R, d = 3) => { ctx.save(); ctx.translate(x, y); solid(ctx, star(12, R, R * .3, .26, seed), {hue: HUE.anthropic, cut: 2, bevel: .5, seed, depth: [d, d], apex: [-1, -2]}); ctx.restore(); };
-  const ink = (trace, w = 2.6) => engrave(ctx, trace, w, 'rgba(92,44,20,.66)', 'rgba(255,255,255,.7)');
-  const gold = () => { const g = ctx.createLinearGradient(-40, -64, 46, 64); g.addColorStop(0, '#ffe9a8'); g.addColorStop(.5, '#e0aa45'); g.addColorStop(1, '#b37a22'); return g; };
-  shadow(ctx, 110, 198, 71, 7, 'rgba(90,50,30,.22)'); shadow(ctx, 127, 195, 36, 4, hsl(hue, 80, 65, .3));
-  ctx.save(); ctx.translate(106, 100);
-  if (kind === 'haiku') { // a red seal: three strokes of 5, 7 and 5, read right to left, the burst as the signature
-    ctx.rotate(-.05);
-    solid(ctx, superellipse(32, 72, 72, .45), {hue, lit: -4, cut: 8, bevel: .8, flat: true, seed, depth: [7, 8]});
-    [[26, 5], [0, 7], [-26, 5]].forEach(([x, k]) => engrave(ctx, () => { const y0 = -40, y1 = y0 + k * 10; ctx.moveTo(x, y0); ctx.quadraticCurveTo(x + 5, (y0 + y1) / 2, x - 1, y1); }, 7, 'rgba(255,255,255,.9)', 'rgba(110,0,0,.4)'));
-    ctx.save(); ctx.translate(-34, 40); engrave(ctx, rays(ctx, 11, seed), 2.6, 'rgba(255,255,255,.9)', 'rgba(110,0,0,.4)'); ctx.restore();
-  } else if (kind === 'sonnet') { // a tablet of 14 lines in 4-4-4-2, the last couplet indented
-    ctx.rotate(.04);
-    solid(ctx, superellipse(40, 62, 86, .3), {hue, sat: .75, lit: 4, cut: 10, bevel: .86, flat: true, seed, depth: [7, 8]});
-    let y = -52; [4, 4, 4, 2].forEach((k, g) => { for (let i = 0; i < k; i++) { const x0 = g === 3 ? -30 : -42, w = 48 + rnd() * 26, yy = y; ink(() => { ctx.moveTo(x0, yy); ctx.lineTo(x0 + w, yy); }); y += 6.6; } y += 4.6; });
-    ctx.save(); ctx.translate(38, -62); engrave(ctx, rays(ctx, 13, seed), 2.8, hsl(HUE.anthropic, 80, 52), 'rgba(255,255,255,.75)'); ctx.restore();
-  } else if (kind === 'opus') { // the magnum opus: a thick closed volume, cream page block, banded spine, gold-stamped cover
-    ctx.rotate(-.05);
-    solid(ctx, superellipse(40, 58, 82, .25), {hue, sat: .95, lit: -10, cut: 10, bevel: .88, flat: true, seed, depth: [16, 9], rim: {hue: 40, sat: .4, lit: 12}});
-    [-46, -16, 14, 44].forEach(y => engrave(ctx, () => { ctx.moveTo(-50, y); ctx.lineTo(-38, y); }, 4.4, '#e9b955', 'rgba(60,10,0,.45)'));
-    engrave(ctx, () => { rr(ctx, -30, -62, 74, 124, 5); }, 2.2, gold(), 'rgba(60,10,0,.4)');
-    engrave(ctx, () => { rr(ctx, -25, -57, 64, 114, 3); }, 1, gold(), 'rgba(60,10,0,.3)');
-    ctx.save(); ctx.translate(7, -8); engrave(ctx, rays(ctx, 24, seed), 4, gold(), 'rgba(60,10,0,.45)'); ctx.restore();
-    engrave(ctx, () => { ctx.moveTo(-6, 36); ctx.lineTo(20, 36); }, 3, gold(), 'rgba(60,10,0,.4)');
-    ctx.beginPath(); ctx.moveTo(18, 70); ctx.lineTo(18, 96); ctx.lineTo(23, 91); ctx.lineTo(28, 96); ctx.lineTo(28, 70); ctx.closePath(); ctx.fillStyle = '#c9302c'; ctx.fill();
-  } else if (kind === 'fable') { // an open glass book, the burst rising from its spine like a spark
-    ctx.translate(0, 16);
-    for (const s of [-1, 1]) {
-      const pts = [], q = (a, c, b, k) => { for (let t = 0; t < k; t++) { const u = t / k; pts.push([(1 - u) ** 2 * a[0] + 2 * (1 - u) * u * c[0] + u * u * b[0], (1 - u) ** 2 * a[1] + 2 * (1 - u) * u * c[1] + u * u * b[1]]); } };
-      q([0, -22], [s * 40, -42], [s * 88, -32], 6); q([s * 88, -32], [s * 88, 6], [s * 88, 42], 4); q([s * 88, 42], [s * 40, 30], [0, 52], 6); q([0, 52], [0, 15], [0, -22], 4);
-      const cx = s * 44, cy = 8, own = pts.map(([x, y]) => [x - cx, y - cy]);
-      ctx.save(); ctx.translate(cx, cy);
-      solid(ctx, own, {hue, sat: .45, lit: 10, bevel: .84, flat: true, seed: seed + s, depth: [4, 6], bright: i => i % 5 === 0});
-      ctx.restore();
-      for (let i = 0; i < 4; i++) { const y = -6 + i * 11; ink(() => { ctx.moveTo(s * 16, y - 2); ctx.lineTo(s * 70, y + (s * 3 - 1)); }, 2.2); }
+  const R0 = .6;
+  return make(N, ['#ffd84a', '#fff7d6', '#ff9a2a', '#ff5a1f'], ['#4a2a06', '#140802'], {spin: .1, tilt: .2}, C, (t, X, Y, Z, A) => {
+    for (let i = 0; i < N; i++) {
+      const j = i * 3;
+      if (K[i] === 0) { const x = D[j], y = D[j + 1], z = D[j + 2], g = Math.sin(9 * x + t * 1.6) * Math.cos(8 * y - t * 1.2) * Math.sin(7 * z + t), r = R0 * (1 + .025 * g); X[i] = x * r; Y[i] = y * r; Z[i] = z * r; A[i] = .55 + .45 * (g > .2 ? 1 : 0); }
+      else if (K[i] === 1) { const s = frac(S[i] + t * .16), r = R0 + s * .5; X[i] = D[j] * r; Y[i] = D[j + 1] * r; Z[i] = D[j + 2] * r; A[i] = (1 - s) ** 1.6 * .9; }
+      else { const [a, b] = loops[D[j]], u = S[i], h = Math.sin(Math.PI * u) * .3, r = R0 + h; let v = [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u]; v = norm3(v); X[i] = v[0] * r; Y[i] = v[1] * r; Z[i] = v[2] * r; const e = frac(u - t * .4); A[i] = .7 + 1.2 * Math.exp(-(Math.min(e, 1 - e) ** 2) * 300); }
     }
-    burstGem(0, -60, 30, 3);
-  } else if (kind === 'mythos') { // a labyrinth disc with the burst at its heart
-    ctx.rotate(((seed % 9) - 4) * Math.PI / 180);
-    solid(ctx, superellipse(40, 82, 82, 1), {hue, sat: .85, lit: -6, cut: 5, bevel: .86, flat: true, seed});
-    for (let i = 0; i < 4; i++) { const r = 24 + i * 13, gap = .5 + (i % 2) * Math.PI; engrave(ctx, () => { ctx.arc(0, 0, r, gap + .35, gap + TAU - .35); }, 4, 'rgba(255,255,255,.88)', 'rgba(70,0,20,.4)'); }
-    burstGem(0, 0, 18, 2);
-  } else { // no literary word: the burst itself, cut in glass
-    ctx.rotate(((seed % 11) - 5) * Math.PI / 180);
-    solid(ctx, star(12, 90, 26, .26, seed), {hue, cut: 2, bevel: .5, seed, apex: [-3, -5]});
+  }, .36);
+}
+function terra(N, rnd) { // a turning globe: continents, oceans, drifting clouds, a thin shell of air
+  const lands = Array.from({length: 7}, () => [unit(rnd), .25 + rnd() * .35]), K = new Uint8Array(N), C = new Uint8Array(N), D = new Float32Array(N * 3), L = new Uint8Array(N);
+  for (let i = 0; i < N; i++) {
+    const q = rnd(), j = i * 3;
+    if (q < .8) { K[i] = 0; const v = fib(i, N); D.set(v, j); L[i] = lands.some(([c, r]) => v[0] * c[0] + v[1] * c[1] + v[2] * c[2] > Math.cos(r)) ? 1 : 0; C[i] = L[i] ? 1 : 0; }
+    else if (q < .9) { K[i] = 1; D.set(unit(rnd), j); C[i] = 2; }
+    else { K[i] = 2; D.set(unit(rnd), j); C[i] = 3; }
   }
-  ctx.restore();
-  return hue;
+  return make(N, ['#22c7c0', '#9be86a', '#ffffff', '#7af0ff'], ['#07383a', '#020e0f'], {spin: .32, tilt: .4}, C, (t, X, Y, Z, A) => {
+    const cc = Math.cos(t * .05), sc = Math.sin(t * .05);
+    for (let i = 0; i < N; i++) {
+      const j = i * 3; let x = D[j], y = D[j + 1], z = D[j + 2], r = .7;
+      if (K[i] === 1) { const x1 = x * cc + z * sc; z = -x * sc + z * cc; x = x1; r = .74; }
+      if (K[i] === 2) r = .79;
+      X[i] = x * r; Y[i] = y * r; Z[i] = z * r;
+      A[i] = K[i] === 0 ? (L[i] ? .85 : .42) : K[i] === 1 ? .32 : .16;
+    }
+  }, .49);
+}
+function luna(N, rnd) { // a cratered moon; the light moves round it, so its phase waxes and wanes
+  const craters = Array.from({length: 10}, () => [unit(rnd), .08 + rnd() * .2]), C = new Uint8Array(N), D = new Float32Array(N * 3), M = new Float32Array(N);
+  for (let i = 0; i < N; i++) {
+    const v = fib(i, N); D.set(v, i * 3); let m = 1;
+    for (const [c, r] of craters) { const d = Math.acos(Math.max(-1, Math.min(1, v[0] * c[0] + v[1] * c[1] + v[2] * c[2]))); if (d < r) m = Math.min(m, d > r * .78 ? 1.5 : .45); else if (d < r * 1.12) m = Math.max(m, 1.25); }
+    M[i] = m; C[i] = m > 1.2 ? 1 : m < .6 ? 2 : 0;
+  }
+  return make(N, ['#e6ebf5', '#ffffff', '#8f9bb5'], ['#1c2336', '#06080e'], {spin: 0, yaw: .3, sway: .1, tilt: .15}, C, (t, X, Y, Z, A) => {
+    const la = 1.2 + .9 * Math.sin(t * .18), lx = Math.sin(la), lz = Math.cos(la);
+    for (let i = 0; i < N; i++) {
+      const j = i * 3, x = D[j], y = D[j + 1], z = D[j + 2], d = x * lx + z * lz, lit = d < -.05 ? 0 : d > .25 ? 1 : (d + .05) / .3;
+      X[i] = x * .74; Y[i] = y * .74; Z[i] = z * .74; A[i] = .03 + lit * .82 * M[i];
+    }
+  }, .55);
+}
+function astra(N, rnd) { // Latin "stars": a two-armed spiral galaxy, the inner part turning faster
+  const K = new Uint8Array(N), C = new Uint8Array(N), R = new Float32Array(N), T0 = new Float32Array(N), H = new Float32Array(N * 3);
+  for (let i = 0; i < N; i++) {
+    const q = rnd(), j = i * 3; H[j] = gauss(rnd); H[j + 1] = gauss(rnd); H[j + 2] = gauss(rnd);
+    if (q < .16) { K[i] = 0; C[i] = 3; }
+    else if (q < .84) { K[i] = 1; const r = .1 + .85 * rnd() ** .85; R[i] = r; T0[i] = ((rnd() * 2) | 0) * Math.PI + Math.log(r / .1) * 2.1 + gauss(rnd) * .28 * (1 - r * .4); C[i] = rnd() < .14 ? 1 : rnd() < .5 ? 0 : 2; }
+    else { K[i] = 2; C[i] = 1; const u = unit(rnd), r = .4 + rnd() * .6; H[j] = u[0] * r; H[j + 1] = u[1] * r; H[j + 2] = u[2] * r; }
+  }
+  return make(N, ['#c08bff', '#ffffff', '#7d6dff', '#ffd08a'], ['#2a0f55', '#0a0418'], {spin: 0, yaw: .2, sway: .15, tilt: 1.05}, C, (t, X, Y, Z, A) => {
+    for (let i = 0; i < N; i++) {
+      const j = i * 3;
+      if (K[i] === 0) { X[i] = H[j] * .12; Y[i] = H[j + 1] * .07; Z[i] = H[j + 2] * .12; A[i] = 1.1; }
+      else if (K[i] === 1) { const r = R[i], a = T0[i] + t * .35 / (r + .35); X[i] = Math.cos(a) * r; Z[i] = Math.sin(a) * r; Y[i] = H[j + 1] * .025; A[i] = C[i] === 1 ? 1.4 : .5 + .3 * (1 - r); }
+      else { X[i] = H[j]; Y[i] = H[j + 1]; Z[i] = H[j + 2]; A[i] = .16; }
+    }
+  });
+}
+function planet(N, rnd, word, ringed) { // banded sphere, Saturn with its ring
+  const pal = {mars: ['#ff7a4a', '#ffd0b0', '#c8401a'], venus: ['#ffe09a', '#fff6dc', '#e0a640'], jupiter: ['#e8b48a', '#fff0dc', '#b0703f'], saturn: ['#f3d49a', '#fff6e0', '#c9a060'],
+    mercury: ['#c9c3bb', '#f4f1ec', '#8f8880'], neptune: ['#5aa8ff', '#e8f4ff', '#2f6bd8']}[word] || ['#f3d49a', '#fff6e0', '#c9a060'];
+  const K = new Uint8Array(N), C = new Uint8Array(N), D = new Float32Array(N * 3);
+  for (let i = 0; i < N; i++) {
+    const j = i * 3;
+    if (ringed && rnd() < .38) { K[i] = 1; const a = rnd() * TAU, r = .82 + rnd() * .3; D[j] = Math.cos(a) * r; D[j + 1] = gauss(rnd) * .006; D[j + 2] = Math.sin(a) * r; C[i] = rnd() < .3 ? 1 : 0; }
+    else { K[i] = 0; const v = fib(i, N); D.set(v, j); const b = Math.sin(v[1] * 13 + Math.sin(v[0] * 3) * .6); C[i] = b > .45 ? 2 : b < -.6 ? 1 : 0; }
+  }
+  return make(N, pal, ['#2f2410', '#0c0904'], {spin: .2, tilt: ringed ? .42 : .25}, C, (t, X, Y, Z, A) => {
+    for (let i = 0; i < N; i++) { const j = i * 3, r = K[i] ? 1 : .56; X[i] = D[j] * r; Y[i] = D[j + 1] * r; Z[i] = D[j + 2] * r; A[i] = K[i] ? .35 : .62; }
+  }, .31);
+}
+function rosette(N, rnd) { // the OpenAI mark as one six-looped line, light running along it
+  const C = new Uint8Array(N), U = new Float32Array(N), O = new Float32Array(N * 3);
+  for (let i = 0; i < N; i++) { U[i] = rnd(); const w = rnd() < .2 ? .006 : .024; O[i * 3] = gauss(rnd) * w; O[i * 3 + 1] = gauss(rnd) * w; O[i * 3 + 2] = gauss(rnd) * w; C[i] = w < .01 ? 1 : 0; }
+  return make(N, ['#2fe6a0', '#ecfff7', '#13a37a'], ['#07402f', '#02100c'], {spin: 0, sway: .3, tilt: .35}, C, (t, X, Y, Z, A) => {
+    for (let i = 0; i < N; i++) {
+      const j = i * 3, a = U[i] * TAU + t * .06, e = frac(U[i] * 3 - t * .22);
+      X[i] = .56 * Math.cos(a) + .34 * Math.cos(-5 * a) + O[j]; Y[i] = .56 * Math.sin(a) + .34 * Math.sin(-5 * a) + O[j + 1]; Z[i] = .16 * Math.sin(6 * a) + O[j + 2];
+      A[i] = (C[i] ? 1.1 : .55) + 1.3 * Math.exp(-(Math.min(e, 1 - e) ** 2) * 400);
+    }
+  });
+}
+function openaiOf(name, N, rnd) {
+  const s = skyOf(name);
+  if (!s) return rosette(N, rnd);
+  return {sun: sol, earth: terra, moon: luna, star: astra}[s.kind]?.(N, rnd) || planet(N, rnd, s.word, s.kind === 'ringed');
 }
 
-/* ---------- badge and version chip ---------- */
+// Claude --------------------------------------------------------------------------------------------------
+function haiku(N, rnd) { // 5-7-5: seventeen beads on three threads, a light reading them in turn
+  const rows = [5, 7, 5], d = .28, rg = .38, beads = [];
+  rows.forEach((c, r) => { for (let q = 0; q < c; q++) beads.push([(q - (c - 1) / 2) * d, (r - 1) * rg]); });
+  const B = new Int8Array(N), C = new Uint8Array(N), P = new Float32Array(N * 3);
+  for (let i = 0; i < N; i++) {
+    const j = i * 3;
+    if (rnd() < .12) { const r = (rnd() * 3) | 0, half = ((rows[r] - 1) / 2 + .6) * d; B[i] = -1; P[j] = (rnd() * 2 - 1) * half; P[j + 1] = (r - 1) * rg; P[j + 2] = gauss(rnd) * .01; C[i] = 2; }
+    else { const q = (rnd() * 17) | 0, v = unit(rnd), rr = (rnd() < .7 ? 1 : Math.cbrt(rnd())) * .075; B[i] = q; P[j] = beads[q][0] + v[0] * rr; P[j + 1] = beads[q][1] + v[1] * rr; P[j + 2] = v[2] * rr; C[i] = 0; }
+  }
+  return make(N, ['#ff8aa6', '#fff2f5', '#ff5d7c'], ['#45101f', '#140409'], {spin: 0, sway: .25, tilt: .2}, C, (t, X, Y, Z, A) => {
+    const head = (t * 5.5) % 23;
+    for (let i = 0; i < N; i++) {
+      const j = i * 3, b = B[i]; let a = .3, sc = 1;
+      if (b >= 0) { const dq = b - head, e = dq * dq < 9 ? Math.exp(-dq * dq * 1.1) : 0; a = .62 + 1.5 * e; sc = 1 + .5 * e; C[i] = e > .5 ? 1 : 0; const bx = beads[b][0], by = beads[b][1]; X[i] = bx + (P[j] - bx) * sc; Y[i] = by + (P[j + 1] - by) * sc; Z[i] = P[j + 2] * sc; }
+      else { X[i] = P[j]; Y[i] = P[j + 1]; Z[i] = P[j + 2]; }
+      A[i] = a;
+    }
+  });
+}
+function sonnet(N, rnd) { // fourteen lines split eight and six; rhyming lines share a colour and move together
+  const RHYME = [0, 1, 1, 0, 0, 1, 1, 0, 2, 3, 4, 2, 3, 4], lens = Array.from({length: 14}, () => .74 + .26 * rnd());
+  const I = new Uint8Array(N), Q = new Float32Array(N), J = new Float32Array(N * 2), C = new Uint8Array(N);
+  for (let i = 0; i < N; i++) { const l = (rnd() * 14) | 0; I[i] = l; Q[i] = -1 + 2 * lens[l] * rnd(); J[i * 2] = gauss(rnd) * .05; J[i * 2 + 1] = gauss(rnd) * .05; C[i] = RHYME[l]; }
+  const Wd = .82, Lh = .108;
+  return make(N, ['#ffcf6a', '#ff9a4a', '#ff7b8a', '#fff0d0', '#ffb56b'], ['#41300a', '#140e03'], {spin: 0, sway: .22, tilt: .22}, C, (t, X, Y, Z, A) => {
+    for (let i = 0; i < N; i++) {
+      const l = I[i], rh = RHYME[l], a = Q[i], arg = a * (2.6 + rh * .7) - t * (1 + rh * .22) + rh * 1.3, m = Math.sin(a * 2.2 - t * 1.4 + l * .45);
+      X[i] = a * Wd; Y[i] = ((l - 6.5) + (l > 7 ? .45 : -.45) + Math.sin(arg) * .42 + J[i * 2]) * Lh; Z[i] = (Math.cos(arg * .8) * 1.5 + J[i * 2 + 1]) * Lh;
+      A[i] = .62 + (m > 0 ? m ** 4 * 1.1 : 0);
+    }
+  });
+}
+function opus(N, rnd) { // one unbroken line: a (2,5) torus knot, three lights running along it
+  const U = new Float32Array(N), O = new Float32Array(N * 3), C = new Uint8Array(N);
+  for (let i = 0; i < N; i++) { U[i] = rnd() * TAU; const g = rnd() < .12 ? .07 : .022; O[i * 3] = gauss(rnd) * g; O[i * 3 + 1] = gauss(rnd) * g; O[i * 3 + 2] = gauss(rnd) * g; }
+  return make(N, ['#ff7a3c', '#ffe0c0', '#ff4f1f'], ['#4a1708', '#160602'], {spin: 0, sway: .3, tilt: .62}, C, (t, X, Y, Z, A) => {
+    const Rk = .6, rk = .27, spin = t * .16;
+    for (let i = 0; i < N; i++) {
+      const j = i * 3, th = U[i] + t * .03, r = Rk + rk * Math.cos(5 * th);
+      X[i] = r * Math.cos(2 * th + spin) + O[j]; Y[i] = r * Math.sin(2 * th + spin) + O[j + 1]; Z[i] = rk * Math.sin(5 * th) + O[j + 2];
+      const e = frac(U[i] * .4774648 - t * .2) - .5, hot = e * e < .02 ? 1.5 * Math.exp(-e * e * 260) : 0;
+      A[i] = .62 + hot; C[i] = hot > .6 ? 1 : 0;
+    }
+  });
+}
+function fable(N, rnd) { // an open book: lines of text on two pages, a plume rising from the spine
+  const Wp = .6, Hp = .82, lens = Array.from({length: 26}, () => .55 + .45 * rnd()), S = new Float32Array(N), Ph = new Float32Array(N), Sp = new Float32Array(N), Am = new Float32Array(N), P = new Float32Array(N * 3), C = new Uint8Array(N);
+  for (let i = 0; i < N; i++) {
+    const j = i * 3, r = rnd();
+    if (r < .28) { S[i] = rnd(); Ph[i] = rnd() * TAU; Sp[i] = rnd(); Am[i] = 1; continue; }
+    const side = rnd() < .5 ? -1 : 1; let a, b;
+    if (r < .74) { const li = (rnd() * 13) | 0; b = (li + 1.2) / 15 + gauss(rnd) * .004; a = .1 + .82 * lens[(side > 0 ? 13 : 0) + li] * rnd(); Am[i] = .9; C[i] = 0; }
+    else if (r < .88) { a = rnd(); b = rnd(); Am[i] = .28; C[i] = 0; }
+    else { const e = rnd(); Am[i] = .75; C[i] = 3; if (e < .4) { a = 1; b = rnd(); } else if (e < .68) { a = rnd(); b = 0; } else if (e < .96) { a = rnd(); b = 1; } else { a = 0; b = rnd(); } }
+    S[i] = -1; P[j] = side * a * Wp; P[j + 1] = (b - .5) * Hp; P[j + 2] = .16 * Math.sin(Math.PI * Math.min(1, a * 1.1)) * (1 - .3 * a);
+  }
+  return make(N, ['#ffe9c8', '#ffc061', '#fff8ee', '#ffb08a'], ['#3e2812', '#130b04'], {spin: 0, sway: .2, tilt: 1.0, oy: .34}, C, (t, X, Y, Z, A) => {
+    for (let i = 0; i < N; i++) {
+      const j = i * 3;
+      if (S[i] >= 0) {
+        const s = frac(S[i] + t * (.05 + .05 * Sp[i])), rho = .05 + .38 * s * Math.sqrt(s), ph = Ph[i] + s * 5 + t * .3;
+        X[i] = rho * Math.cos(ph); Y[i] = rho * Math.sin(ph) * .7; Z[i] = s * 1.3; A[i] = Math.sin(Math.PI * s) * 1.2; C[i] = s < .45 ? 1 : 2;
+      } else { X[i] = P[j]; Y[i] = P[j + 1]; Z[i] = P[j + 2]; A[i] = Am[i]; }
+    }
+  });
+}
+function mythos(N, rnd) { // constellations drawn on a celestial sphere, over a band of stardust
+  const stars = [], edges = [], pole = unit(rnd);
+  for (let c = 0; c < 9; c++) {
+    const first = stars.length, count = 4 + ((rnd() * 3) | 0); let from = first;
+    stars.push(unit(rnd));
+    for (let q = 1; q < count; q++) { const p = stars[from], st = .2 + .16 * rnd(), w = unit(rnd); stars.push(norm3([p[0] + w[0] * st, p[1] + w[1] * st, p[2] + w[2] * st])); edges.push([from, stars.length - 1]); from = rnd() < .25 ? first + ((rnd() * (stars.length - first)) | 0) : stars.length - 1; }
+  }
+  const P = new Float32Array(N * 3), Am = new Float32Array(N), C = new Uint8Array(N), Rd = .88;
+  for (let i = 0; i < N; i++) {
+    const j = i * 3, r = rnd(); let v, rad = Rd;
+    if (r < .2) { const p = stars[(rnd() * stars.length) | 0]; v = norm3([p[0] + gauss(rnd) * .012, p[1] + gauss(rnd) * .012, p[2] + gauss(rnd) * .012]); Am[i] = 1.5; C[i] = 1; }
+    else if (r < .5) { const e = edges[(rnd() * edges.length) | 0], p = stars[e[0]], q = stars[e[1]], u = rnd(); v = norm3([p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u, p[2] + (q[2] - p[2]) * u]); Am[i] = .65; C[i] = 2; }
+    else { v = unit(rnd); if (rnd() < .6) { const d = v[0] * pole[0] + v[1] * pole[1] + v[2] * pole[2], g = gauss(rnd) * .16 - d; v = norm3([v[0] + pole[0] * g, v[1] + pole[1] * g, v[2] + pole[2] * g]); } Am[i] = .2 + .4 * rnd() * rnd(); C[i] = 0; rad = Rd * (.96 + .08 * rnd()); }
+    P[j] = v[0] * rad; P[j + 1] = v[1] * rad; P[j + 2] = v[2] * rad;
+  }
+  return make(N, ['#ff5f86', '#ffffff', '#ffb2a0'], ['#3c0a1e', '#120208'], {spin: .08, tilt: .35}, C, (t, X, Y, Z, A) => {
+    for (let i = 0; i < N; i++) { const j = i * 3; X[i] = P[j]; Y[i] = P[j + 1]; Z[i] = P[j + 2]; A[i] = Am[i] * (C[i] === 1 ? .85 + .25 * Math.sin(t * 2 + i) : 1); }
+  });
+}
+function burst(N, rnd) { // the Claude burst: twelve rays of uneven length
+  const n = 12, len = Array.from({length: n}, () => .62 + rnd() * .3), K = new Uint8Array(N), U = new Float32Array(N), O = new Float32Array(N * 2), C = new Uint8Array(N);
+  for (let i = 0; i < N; i++) { K[i] = (rnd() * n) | 0; U[i] = rnd() ** .8; O[i * 2] = gauss(rnd) * .022; O[i * 2 + 1] = gauss(rnd) * .022; C[i] = U[i] < .15 ? 1 : 0; }
+  return make(N, ['#ff7a3c', '#ffe3c8'], ['#4a1708', '#160602'], {spin: 0, sway: .3, tilt: .15}, C, (t, X, Y, Z, A) => {
+    for (let i = 0; i < N; i++) { const k = K[i], a = k * TAU / n - Math.PI / 2 + t * .05, r = U[i] * len[k] * (1 + .04 * Math.sin(t * 2 + k)); X[i] = Math.cos(a) * r + O[i * 2]; Y[i] = Math.sin(a) * r + O[i * 2 + 1]; Z[i] = 0; A[i] = .5 + .7 * Math.exp(-((frac(U[i] - t * .4) - .5) ** 2) * 40); }
+  });
+}
+function anthropicOf(name, N, rnd) {
+  const l = litOf(name);
+  return ({haiku, sonnet, opus, fable, mythos}[l && l.kind] || burst)(N, rnd);
+}
+function formationOf(name, vendor, N) {
+  const rnd = rngOf(seedOf(vendor + '|' + name));
+  return vendor === 'google' ? geminiOf(name, N, rnd) : vendor === 'openai' ? openaiOf(name, N, rnd) : anthropicOf(name, N, rnd);
+}
+
+/* ---------- drawing ---------- */
+const SPR = new Map();
+function sprite(hex) { // bright core, soft halo
+  if (SPR.has(hex)) return SPR.get(hex);
+  const c = document.createElement('canvas'); c.width = c.height = 48;
+  const g = c.getContext('2d'), [r, gg, b] = rgb(hex), gr = g.createRadialGradient(24, 24, 0, 24, 24, 24);
+  gr.addColorStop(0, `rgba(${(r + 255) >> 1},${(gg + 255) >> 1},${(b + 255) >> 1},1)`); gr.addColorStop(.16, `rgba(${r},${gg},${b},.95)`);
+  gr.addColorStop(.4, `rgba(${r},${gg},${b},.26)`); gr.addColorStop(1, `rgba(${r},${gg},${b},0)`);
+  g.fillStyle = gr; g.fillRect(0, 0, 48, 48); SPR.set(hex, c); return c;
+}
+const CX = 108, CY = 106, RAD = 64, FOC = 3.4, T0 = 3;
+const TX = 10, TY = 8, TW = 196, TH = 196;
+function squircle(ctx, x = TX, y = TY, w = TW, h = TH) {
+  ctx.beginPath();
+  for (let k = 0; k <= 72; k++) {
+    const a = k / 72 * TAU, c = Math.cos(a), s = Math.sin(a), px = x + w / 2 + w / 2 * Math.sign(c) * Math.abs(c) ** .4, py = y + h / 2 + h / 2 * Math.sign(s) * Math.abs(s) ** .4;
+    k ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
+  }
+  ctx.closePath();
+}
+// project and draw every particle, in the 216-unit square
+function particles(ctx, f, t, PX, PY, PZ, A, sizeK, gain) {
+  const v = f.view, yaw = (v.yaw || 0) + (v.spin || 0) * t + (v.sway ?? .18) * Math.sin(t * .45), tilt = v.tilt || 0;
+  const ca = Math.cos(yaw), sa = Math.sin(yaw), cb = Math.cos(tilt), sb = Math.sin(tilt), ox = (v.ox || 0) * RAD, oy = (v.oy || 0) * RAD, sp = f.pal.map(sprite), C = f.C;
+  ctx.save(); squircle(ctx); ctx.clip(); ctx.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < f.N; i++) {
+    const x = PX[i], y = PY[i], z = PZ[i], x1 = x * ca + z * sa, z1 = -x * sa + z * ca, y2 = y * cb - z1 * sb, z2 = y * sb + z1 * cb, p = FOC / (FOC - z2);
+    if (p <= 0 || (z2 < 0 && x1 * x1 + y2 * y2 < f.solid)) continue; // the far side of a solid body is hidden behind it
+    let a = A[i] * gain * (.5 + .5 * Math.min(1.4, p)); if (a < .01) continue;
+    let s = 2.1 * sizeK * p; if (a > 1) { s *= 1 + (a - 1) * .45; a = 1; }
+    ctx.globalAlpha = a; ctx.drawImage(sp[C[i]], CX + x1 * p * RAD + ox - s, CY + y2 * p * RAD + oy - s, 2 * s, 2 * s);
+  }
+  ctx.restore();
+}
+function back(ctx, f) { // the tinted glass body, with its shadow
+  ctx.save(); squircle(ctx); ctx.shadowColor = 'rgba(8,14,30,.3)'; ctx.shadowBlur = 14; ctx.shadowOffsetY = 6;
+  const g = ctx.createRadialGradient(CX, CY - 18, 8, CX, CY, 150); g.addColorStop(0, f.bg[0]); g.addColorStop(1, f.bg[1]);
+  ctx.fillStyle = g; ctx.fill(); ctx.restore();
+}
+function front(ctx, f) { // sheen, the formation's light pooling at the lower edge, and the rim
+  const [r, g, b] = rgb(f.pal[0]);
+  ctx.save(); squircle(ctx); ctx.clip();
+  const c = ctx.createRadialGradient(CX, 222, 6, CX, 222, 118); c.addColorStop(0, `rgba(${r},${g},${b},.34)`); c.addColorStop(1, `rgba(${r},${g},${b},0)`);
+  ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = c; ctx.fillRect(0, 0, 216, 216); ctx.globalCompositeOperation = 'source-over';
+  const s = ctx.createLinearGradient(0, TY, 0, 92); s.addColorStop(0, 'rgba(255,255,255,.24)'); s.addColorStop(1, 'rgba(255,255,255,0)');
+  ctx.fillStyle = s; ctx.beginPath(); ctx.ellipse(CX, 14, 122, 72, 0, 0, TAU); ctx.fill(); ctx.restore();
+  ctx.save(); squircle(ctx);
+  const e = ctx.createLinearGradient(TX, TY, TX + TW, TY + TH); e.addColorStop(0, 'rgba(255,255,255,.85)'); e.addColorStop(.45, 'rgba(255,255,255,.12)'); e.addColorStop(1, 'rgba(255,255,255,.42)');
+  ctx.strokeStyle = e; ctx.lineWidth = 2; ctx.stroke();
+  squircle(ctx, TX + 4, TY + 4, TW - 8, TH - 8); ctx.strokeStyle = 'rgba(255,255,255,.08)'; ctx.lineWidth = 1; ctx.stroke(); ctx.restore();
+}
+function rr(ctx, x, y, w, h, r) { ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
 const ICON = {shield: ['M0 -9 L8 -6 V0 C8 6 4 9 0 11 C-4 9 -8 6 -8 0 V-6 Z'], helix: ['M-6 -10 C6 -4 6 4 -6 10 M6 -10 C-6 -4 -6 4 6 10 M-4 -5 H4 M-4 5 H4'],
   wave: ['M-10 -1 V1 M-5 -6 V6 M0 -10 V10 M5 -6 V6 M10 -2 V2'], play: ['M-4 -7 L7 0 L-4 7 Z', 1], globe: ['M9 0 A9 9 0 1 1 -9 0 A9 9 0 1 1 9 0 M-9 0 H9 M0 -9 C5 -4 5 4 0 9 C-5 4 -5 -4 0 -9'],
   branch: ['M-8 8 V-2 C-8 -6 -4 -8 0 -8 H8 M-8 2 C-8 -2 -4 -2 0 -2 H8 M5 -11 L8 -8 L5 -5'], frame: ['M-7 -7 H7 Q9 -7 9 -5 V5 Q9 7 7 7 H-7 Q-9 7 -9 5 V-5 Q-9 -7 -7 -7 Z M-9 4 L-3 -1 L2 3 L5 0 L9 4'],
   bolt: ['M2 -11 L-6 2 H0 L-2 11 L6 -2 H0 Z', 1], bubble: ['M-9 -6 H9 V5 H-1 L-6 9 V5 H-9 Z']};
 function badge(ctx, kind, hue) {
   const d = ICON[kind]; if (!d || typeof Path2D === 'undefined') return;
-  ctx.save(); ctx.translate(182, 178);
-  const g = ctx.createRadialGradient(-6, -7, 2, 0, 0, 21); g.addColorStop(0, '#fff'); g.addColorStop(.7, hsl(hue, 70, 94)); g.addColorStop(1, hsl(hue, 55, 80));
-  ctx.beginPath(); ctx.arc(0, 0, 20, 0, TAU); ctx.fillStyle = g; ctx.shadowColor = 'rgba(20,30,60,.25)'; ctx.shadowBlur = 6; ctx.shadowOffsetY = 2; ctx.fill();
+  ctx.save(); ctx.translate(182, 180);
+  const g = ctx.createRadialGradient(-5, -6, 2, 0, 0, 19); g.addColorStop(0, '#fff'); g.addColorStop(.7, `hsl(${hue},70%,94%)`); g.addColorStop(1, `hsl(${hue},55%,80%)`);
+  ctx.beginPath(); ctx.arc(0, 0, 18, 0, TAU); ctx.fillStyle = g; ctx.shadowColor = 'rgba(0,0,0,.3)'; ctx.shadowBlur = 6; ctx.shadowOffsetY = 2; ctx.fill();
   ctx.shadowColor = 'rgba(0,0,0,0)'; ctx.strokeStyle = 'rgba(255,255,255,.95)'; ctx.lineWidth = 1.5; ctx.stroke();
-  const p = new Path2D(d[0]); ctx.strokeStyle = ctx.fillStyle = hsl(hue, 62, 40); ctx.lineWidth = 2.6; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const p = new Path2D(d[0]); ctx.strokeStyle = ctx.fillStyle = `hsl(${hue},62%,38%)`; ctx.lineWidth = 2.6; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
   if (d[1]) ctx.fill(p); ctx.stroke(p); ctx.restore();
 }
-function chip(ctx, txt, hue) {
+function chip(ctx, txt) { // the version on a clear glass chip
   if (!txt) return;
-  ctx.save(); ctx.font = `800 22px ${FONT}`; const w = ctx.measureText(txt).width + 20;
-  ctx.beginPath(); rr(ctx, 6, 168, w, 32, 16); ctx.fillStyle = 'rgba(255,255,255,.82)'; ctx.shadowColor = 'rgba(20,30,60,.2)'; ctx.shadowBlur = 6; ctx.shadowOffsetY = 2; ctx.fill();
-  ctx.shadowColor = 'rgba(0,0,0,0)'; ctx.strokeStyle = 'rgba(255,255,255,.95)'; ctx.lineWidth = 1.2; ctx.stroke();
-  ctx.fillStyle = hsl(hue, 45, 26); ctx.textBaseline = 'middle'; ctx.fillText(txt, 16, 185); ctx.restore();
+  ctx.save(); ctx.font = `800 19px ${FONT}`; const w = ctx.measureText(txt).width + 18;
+  ctx.beginPath(); rr(ctx, 20, 168, w, 28, 14); ctx.fillStyle = 'rgba(255,255,255,.2)'; ctx.fill();
+  ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 1; ctx.stroke();
+  ctx.fillStyle = '#fff'; ctx.textBaseline = 'middle'; ctx.fillText(txt, 29, 183); ctx.restore();
 }
 
-/* ---------- painting and the element ---------- */
-const short = m => String(m).split(' / ')[0];
-function paint(ctx, name, vendor, spec, compact) { // in a 216-unit square; compact: icon size, the object alone and larger
-  const seed = seedOf(name), rnd = rngOf(seed);
-  if (compact) { ctx.translate(108, 104); ctx.scale(1.2, 1.2); ctx.translate(-108, -112); }
-  const tone = vendor === 'google' ? gemini(ctx, name, seed) : vendor === 'openai' ? openai(ctx, name, seed, rnd) : anthropic(ctx, name, seed, rnd);
-  if (compact) return;
-  chip(ctx, versionOf(name), tone);
-  if (spec) badge(ctx, spec, HUE[vendor] ?? HUE.anthropic);
+/* ---------- emblem element ---------- */
+const SIZE = {big: [560, 1200, 1.05, .66], mid: [256, 700, 1.3, .74], icon: [160, 340, 1.8, .95]}; // canvas px, particles, particle size, brightness
+const layersCache = new Map();
+function layers(name, vendor, spec, size) { // glass body and glass front, kept per model and size
+  const key = `${vendor}|${name}|${spec}|${size}`;
+  if (layersCache.has(key)) return layersCache.get(key);
+  const [px, N] = SIZE[size], f = formationOf(name, vendor, N), mk = () => { const c = document.createElement('canvas'); c.width = c.height = px; const x = c.getContext('2d'); x.scale(px / 216, px / 216); return [c, x]; };
+  const [bc, bx] = mk(), [fc, fx] = mk();
+  back(bx, f); front(fx, f);
+  if (size !== 'icon') { chip(fx, versionOf(name)); if (spec) badge(fx, spec, HUE[vendor] ?? HUE.anthropic); }
+  const L = {f, back: bc, front: fc, px}; layersCache.set(key, L); return L;
 }
-const masters = new Map();
-function master(name, vendor, spec, px, compact) {
-  const key = `${vendor}|${name}|${spec}|${px}|${compact ? 1 : 0}`;
-  if (masters.has(key)) return masters.get(key);
-  const c = document.createElement('canvas'); c.width = c.height = px;
-  const ctx = c.getContext('2d'); if (!ctx) return null;
-  ctx.scale(px / 216, px / 216); paint(ctx, name, vendor, spec, compact);
-  masters.set(key, c); return c;
+const stills = new Map();
+function still(name, vendor, spec, size) { // the whole emblem at rest
+  const key = `${vendor}|${name}|${spec}|${size}`;
+  if (stills.has(key)) return stills.get(key);
+  const L = layers(name, vendor, spec, size), f = L.f, [px, N, sk, gn] = SIZE[size], c = document.createElement('canvas'); c.width = c.height = px;
+  const x = c.getContext('2d'); if (!x) return null;
+  const X = new Float32Array(N), Y = new Float32Array(N), Z = new Float32Array(N), A = new Float32Array(N);
+  f.frame(T0, X, Y, Z, A);
+  x.drawImage(L.back, 0, 0); x.save(); x.scale(px / 216, px / 216); particles(x, f, T0, X, Y, Z, A, sk, gn); x.restore(); x.drawImage(L.front, 0, 0);
+  stills.set(key, c); return c;
 }
+const motionOK = () => !(matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.hasAttribute('data-calm'));
+const live = new Set(); let raf = 0;
+function loop(now) { raf = 0; const t = now / 1000; for (const el of live) el.tick(t); if (live.size) raf = requestAnimationFrame(loop); }
+const io = typeof IntersectionObserver === 'function' ? new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play(true) : e.target.pause()), {threshold: .35}) : null;
+
 class FmrEmblem extends HTMLElement {
   connectedCallback() {
-    if (this.firstChild) return;
-    // list icons and small cards (64px or less) are too small for the chip and badge to read
-    const {m = '', v = '', t = ''} = this.dataset, compact = !!this.closest('.ic, .card-art, .cc-art'), px = this.classList.contains('big') ? 560 : compact ? 160 : 256;
-    const src = master(m, v, t, px, compact);
-    if (!src) { this.textContent = versionOf(m); return; }
-    const c = document.createElement('canvas'); c.width = c.height = px; c.setAttribute('aria-hidden', 'true');
-    c.getContext('2d').drawImage(src, 0, 0); this.appendChild(c);
+    if (!this._c) {
+      const {m = '', v = '', t = ''} = this.dataset;
+      this._size = this.classList.contains('big') ? 'big' : this.closest('.ic, .card-art, .cc-art') ? 'icon' : 'mid';
+      const src = still(m, v, t, this._size);
+      if (!src) { this.textContent = versionOf(m); return; }
+      const c = document.createElement('canvas'); c.width = c.height = src.width; c.setAttribute('aria-hidden', 'true');
+      this._x = c.getContext('2d'); this._x.drawImage(src, 0, 0); this._c = c; this.appendChild(c);
+    }
+    // big emblems and the company header play while on screen; tiles and cards play under the pointer
+    if (this._size === 'big' || this.closest('.ch-art')) { if (io) io.observe(this); }
+    else if (this._size === 'mid') {
+      this._host = this.closest('.dx, .tile, .cc, .card, a, button');
+      if (this._host) { this._on = () => this.play(false); this._off = () => this.pause(); this._host.addEventListener('pointerenter', this._on); this._host.addEventListener('pointerleave', this._off); }
+    }
+  }
+  disconnectedCallback() {
+    this.pause(); if (io) io.unobserve(this);
+    if (this._host) { this._host.removeEventListener('pointerenter', this._on); this._host.removeEventListener('pointerleave', this._off); this._host = null; }
+  }
+  play(intro) {
+    if (!this._c || !motionOK()) return;
+    const {m = '', v = '', t = ''} = this.dataset, L = layers(m, v, t, this._size), N = L.f.N;
+    if (!this._s) {
+      const tr = document.createElement('canvas'); tr.width = tr.height = L.px;
+      this._s = {L, X: new Float32Array(N), Y: new Float32Array(N), Z: new Float32Array(N), A: new Float32Array(N), PX: new Float32Array(N), PY: new Float32Array(N), PZ: new Float32Array(N),
+        VX: new Float32Array(N), VY: new Float32Array(N), VZ: new Float32Array(N), tr, tx: tr.getContext('2d'), t0: null, lt: T0};
+      L.f.frame(T0, this._s.PX, this._s.PY, this._s.PZ, this._s.A);
+    }
+    const s = this._s;
+    if (intro) { // gather from scattered dust each time it comes into view
+      const r = rngOf(seedOf(m) + (Date.now() & 1023));
+      for (let i = 0; i < N; i++) { const u = unit(r), d = 1.1 + r() * .9; s.PX[i] = u[0] * d; s.PY[i] = u[1] * d; s.PZ[i] = u[2] * d; s.VX[i] = s.VY[i] = s.VZ[i] = 0; }
+      s.tx.clearRect(0, 0, L.px, L.px);
+    }
+    s.t0 = null; live.add(this); if (!raf) raf = requestAnimationFrame(loop);
+  }
+  pause() { live.delete(this); }
+  tick(now) {
+    const s = this._s; if (!s) { this.pause(); return; }
+    if (!motionOK()) { this.pause(); this._x.clearRect(0, 0, this._c.width, this._c.height); this._x.drawImage(still(this.dataset.m || '', this.dataset.v || '', this.dataset.t || '', this._size), 0, 0); return; }
+    if (s.t0 === null) s.t0 = now - (s.lt - T0); // resume the formation's clock where it stopped
+    const L = s.L, f = L.f, N = f.N, lt = T0 + (now - s.t0), [px, , sk, gn] = SIZE[this._size];
+    s.lt = lt; f.frame(lt, s.X, s.Y, s.Z, s.A);
+    for (let i = 0; i < N; i++) { // spring toward the target, with a little drift so nothing sits dead still
+      const n = .0016 * Math.sin(s.PY[i] * 5.3 + lt * 1.3 + i * .7), m2 = .0016 * Math.cos(s.PX[i] * 4.7 - lt * 1.1 + i * .3);
+      s.VX[i] = s.VX[i] * .8 + (s.X[i] - s.PX[i]) * .085 + n; s.VY[i] = s.VY[i] * .8 + (s.Y[i] - s.PY[i]) * .085 + m2; s.VZ[i] = s.VZ[i] * .8 + (s.Z[i] - s.PZ[i]) * .085;
+      s.PX[i] += s.VX[i]; s.PY[i] += s.VY[i]; s.PZ[i] += s.VZ[i];
+    }
+    const tx = s.tx; // trails: fade what is there, add this frame
+    tx.setTransform(1, 0, 0, 1, 0, 0); tx.globalCompositeOperation = 'destination-out'; tx.fillStyle = 'rgba(0,0,0,.42)'; tx.fillRect(0, 0, px, px);
+    tx.globalCompositeOperation = 'source-over'; tx.setTransform(px / 216, 0, 0, px / 216, 0, 0);
+    particles(tx, f, lt, s.PX, s.PY, s.PZ, s.A, sk, gn);
+    const x = this._x; x.clearRect(0, 0, px, px); x.drawImage(L.back, 0, 0);
+    x.globalCompositeOperation = 'lighter'; x.drawImage(s.tr, 0, 0); x.globalCompositeOperation = 'source-over'; x.drawImage(L.front, 0, 0);
   }
 }
 if (window.customElements && !customElements.get('fmr-emblem')) customElements.define('fmr-emblem', FmrEmblem);
 
+const short = m => String(m).split(' / ')[0];
 function emblem(model, vendor, cls = '', text = '') {
   const name = short(model), spec = specOf(name, text);
   return `<fmr-emblem class="emb ${escx(cls)}" role="img" aria-label="${escx(name)} 상징" data-m="${escx(name)}" data-v="${escx(vendor)}" data-t="${spec}"></fmr-emblem>`;
 }
-// what the codename means, for the small chip under the spotlight emblem
+// what the codename means, for the chip under the spotlight emblem
 function codeOf(model) {
   const name = short(model), el = elementOf(name); if (el) return `${el.z} ${el.sym} · ${el.ko}`;
   const sk = skyOf(name); if (sk) return SKY_NAME[sk.word] || `${sk.word[0].toUpperCase() + sk.word.slice(1)} · ${SKY_KO[sk.kind]}`;
@@ -347,5 +588,5 @@ function codeOf(model) {
   if (/genie/i.test(name)) return 'Genie · 램프의 요정';
   return '';
 }
-window.FMR_EMBLEM = {emblem, codeOf, elementOf, placeOf, specOf, SPEC_KO};
+window.FMR_EMBLEM = {emblem, codeOf, elementOf, placeOf, specOf, familyOf, versionOf, SPEC_KO};
 })();

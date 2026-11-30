@@ -8,7 +8,9 @@ const safeUrl = u => (typeof u === 'string' && /^https:\/\/[A-Za-z0-9.-]+(\/[^\s
 const extLink = (u, label, cls = '') => { const s = safeUrl(u); return s ? `<a class="${cls}" href="${esc(s)}" target="_blank" rel="noopener noreferrer">${label}</a>` : ''; };
 
 const VC = {google:'vg', openai:'vo', anthropic:'va'}, VS = ['google','openai','anthropic'];
-const TYPE = {launch:'출시', retire:'지원 중단·퇴역', update:'기타 변경', preview:'프리뷰'};
+const TYPE = {launch:'출시', retire:'지원 중단·퇴역', update:'기타 변경', preview:'프리뷰', feature:'기능 추가·변경'};
+// specialised variants and product features (decision, research, image, voice...) are reported briefly, not as models
+const typeLabel = e => e.type === 'feature' ? (e.change === 'end' ? '기능 종료' : '기능 추가') : (TYPE[e.type] || e.type);
 const KIND = {dated:'changelog', rss:'RSS 피드', links:'뉴스 목록'};
 const day = s => new Date(s + 'T00:00:00+09:00');
 const today = new Date(new Date().toLocaleDateString('en-CA', {timeZone:'Asia/Seoul'}) + 'T00:00:00+09:00');
@@ -86,12 +88,19 @@ function renderBadge() {
 }
 
 /* ---------- one expandable item, used everywhere ---------- */
+const FX_ICON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.4 2.4M15.3 15.3l2.4 2.4M6.3 17.7l2.4-2.4M15.3 8.7l2.4-2.4"/></svg>';
 const STAR = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.5 5.3 5.8.7-4.3 4 1.1 5.8L12 16.6l-5.1 2.8 1.1-5.8-4.3-4 5.8-.7z"/></svg>';
 function item(e, o = {}) {
-  const so = src(e.src), km = keyMetric(e), on = marks.includes(e.id);
+  const so = src(e.src), on = marks.includes(e.id);
+  if (e.type === 'feature') return `<details class="it fx ${VC[e.vendor]}${o.icon ? ' has-ic' : ''}" data-id="${esc(e.id)}"><summary>${o.icon ? `<span class="ic fxi" aria-hidden="true">${FX_ICON}</span>` : ''}<span class="tx">
+    <span class="meta">${o.noVendor ? '' : `<span class="vt">${esc(D.vendors[e.vendor].short)}</span>`}${o.noDate ? '' : `<span class="num">${esc(md(e.date))}</span>`}<span class="tg t-feature">${esc(typeLabel(e))}</span></span>
+    <b class="t">${esc(short(e.model))}<span class="chev" aria-hidden="true">›</span></b><p class="s">${esc(e.plain || e.summary)}</p></span>
+    <span class="side2">${badge(e)}<button type="button" class="star" data-star="${esc(e.id)}" aria-pressed="${on}" aria-label="${on ? '북마크 해제' : '북마크'}">${STAR}</button></span></summary>
+    <div class="ex"><p class="s2">${esc(e.title)}${e.summary ? ` · ${esc(e.summary)}` : ''}</p><div class="acts">${so ? extLink(so.url, '공식 출처 ↗', 'lnk') : ''}${o.coLink ? `<a class="lnk" href="#${e.vendor}">${esc(D.vendors[e.vendor].short)} 페이지 →</a>` : ''}</div></div></details>`;
+  const km = keyMetric(e);
   const rows = [['가격', e.price], ['컨텍스트', e.context], ['제공', e.availability]].filter(r => r[1]);
   return `<details class="it ${VC[e.vendor]}${o.icon ? ' has-ic' : ''}" data-id="${esc(e.id)}"><summary>${o.icon ? `<span class="ic${e.type === 'retire' ? ' gone' : ''}">${emblem(e.model, e.vendor, '', e.summary)}</span>` : ''}<span class="tx">
-    <span class="meta">${o.noVendor ? '' : `<span class="vt">${esc(D.vendors[e.vendor].short)}</span>`}${o.noDate ? '' : `<span class="num">${esc(md(e.date))}</span>`}<span class="tg t-${esc(e.type)}">${esc(TYPE[e.type] || e.type)}</span></span>
+    <span class="meta">${o.noVendor ? '' : `<span class="vt">${esc(D.vendors[e.vendor].short)}</span>`}${o.noDate ? '' : `<span class="num">${esc(md(e.date))}</span>`}<span class="tg t-${esc(e.type)}">${esc(typeLabel(e))}</span></span>
     <b class="t">${esc(e.title)}<span class="chev" aria-hidden="true">›</span></b><p class="s">${esc(e.summary)}</p>${km ? `<span class="km">${esc(km.label)} <b class="num">${esc(km.value)}</b></span>` : ''}</span>
     <span class="side2">${badge(e)}<button type="button" class="star" data-star="${esc(e.id)}" aria-pressed="${on}" aria-label="${on ? '북마크 해제' : '북마크'}">${STAR}</button></span></summary>
     <div class="ex">${e.plain ? `<p class="plain">${esc(e.plain)}${e.plainAuto ? ' <span class="tg auto" title="공식 문서의 내용으로 자동 작성">자동 작성</span>' : ''}</p>` : ''}<div>${stTag(e)} <span class="num" style="color:var(--mute);font-size:13px">${esc(e.date)} · ${esc(ago(e.date))}</span>${km && km.note ? ` <span class="note" style="display:inline">${esc(km.label)}: ${esc(km.note)}</span>` : ''}</div>
@@ -193,7 +202,7 @@ function renderWatch() {
     return `<a class="tile glass press ${VC[v]}" href="#${v}">${fl ? `<span class="tile-art">${emblem(fl.model, v)}</span>` : ''}<h3>${esc(D.vendors[v].name)}</h3><p>${esc(D.vendors[v].intro || '')}</p>
       <dl><dt>최신 플래그십</dt><dd>${esc(fl ? short(fl.model) : '—')}<small>${fl ? `<span class="nw">${esc(md(fl.date))} 출시</span> · <span class="nw">${esc(ago(fl.date))}</span>` : ''}</small></dd>
       <dt>최근 30일</dt><dd>출시 ${n30}건</dd>
-      <dt>모델 도감</dt><dd>${dex.length}종<small>현역 ${dex.filter(x => x.state === 'live').length} · 퇴역·예정 ${dex.filter(x => x.state !== 'live').length}</small></dd>
+      <dt>모델 도감</dt><dd>현재 라인업 ${dex.length}종<small>${esc(dex.map(x => x.name.replace(/^(Gemini|Claude) (\d[\d.]* )?/, '').replace(/^GPT-[\d.]+ /, '')).join(' · '))}${dex.some(x => x.state !== 'live') ? ` · 퇴역 예정 ${dex.filter(x => x.state !== 'live').length}` : ''}</small></dd>
       <dt>다음 예정 변경</dt><dd>${nx ? `${esc(nx.title)}<small><span class="nw">${esc(md(nx.date))}</span> · <span class="nw">${dday(nx.date)} 남음</span></small>` : '없음'}</dd></dl>
       <span class="go">도감·타임라인·벤치마크 보기 →</span></a>`;
   }).join('');
@@ -236,7 +245,7 @@ function renderCompare() {
   const card = name => {
     const v = (all.find(x => x.m === name) || {}).v || 'google', ev = D.events.filter(e => e.vendor === v && short(e.model).toLowerCase().startsWith(name.toLowerCase())).sort(byDate)[0];
     const pr = (D.prices || []).find(p => p[0] === name);
-    return `<div class="cc glass ${VC[v]}"><span class="cc-art">${emblem(name, v)}</span><div><span class="vt">${esc(D.vendors[v].short)}</span><h3>${esc(name)}</h3><p>${ev ? `${esc(md(ev.date))} ${esc(TYPE[ev.type])}` : '출시 기록 없음'}${pr ? ` · <span class="nw">$${esc(pr[2])} / $${esc(pr[3])}</span>` : ''}</p></div></div>`;
+    return `<div class="cc glass ${VC[v]}"><span class="cc-art">${emblem(name, v)}</span><div><span class="vt">${esc(D.vendors[v].short)}</span><h3>${esc(name)}</h3><p>${ev ? `${esc(md(ev.date))} ${esc(typeLabel(ev))}` : '출시 기록 없음'}${pr ? ` · <span class="nw">$${esc(pr[2])} / $${esc(pr[3])}</span>` : ''}</p></div></div>`;
   };
   $('#cmp-cards').innerHTML = card(cmp.a) + '<span class="vs" aria-hidden="true">vs</span>' + card(cmp.b);
   const shared = D.benchTables.filter(t => t.models.some(x => x[0] === cmp.a) && t.models.some(x => x[0] === cmp.b));
@@ -283,7 +292,7 @@ function renderTimeline() {
   shown.forEach(e => {
     const k = e.date.slice(0, 7);
     if (k !== m) { m = k; h += `<li class="mon">${+k.slice(5)}월</li>`; }
-    const cls = e.type === 'retire' ? 'ret' : e.flagship ? 'flag' : '';
+    const cls = e.type === 'retire' ? 'ret' : e.type === 'feature' ? 'fx' : e.flagship ? 'flag' : '';
     h += `<li><div class="when num">${esc(md(e.date))}<small>${esc(ago(e.date))}</small></div><span class="node ${cls}${isNew(e) ? ' unread' : ''}" data-n="${esc(e.id)}"></span>${item(e, {noVendor:true, noDate:true})}</li>`;
   });
   if (evs.length > 10) h += `<li class="mon"><button class="more glass press" data-more="tl">${tAll ? '접기' : `${evs.length}건 모두 보기`}</button></li>`;
@@ -318,7 +327,7 @@ function expand(model) {
 }
 function dexOf(v) {
   const map = new Map();
-  D.events.filter(e => e.vendor === v && e.type !== 'update').forEach(e => expand(e.model).forEach(n => {
+  D.events.filter(e => e.vendor === v && (e.type === 'launch' || e.type === 'retire')).forEach(e => expand(e.model).forEach(n => {
     const k = n.toLowerCase(); if (!map.has(k)) map.set(k, {name: n, v, evs: []}); map.get(k).evs.push(e);
   }));
   const list = [...map.values()].map(x => {
@@ -339,7 +348,11 @@ function dexOf(v) {
     x.spec = window.FMR_EMBLEM ? FMR_EMBLEM.specOf(x.name, x.text) : '';
     return x;
   });
-  // older models known only from their retirement come first, then launches by date
+  // the current lineup: names that follow the company's naming idea (element, sky body, literary form), newest version
+  // of each; earlier versions and earlier generations drop out, and a lineup model's retirement still shows
+  const F = window.FMR_EMBLEM, ver = x => parseFloat(F ? F.versionOf(x.name) : '') || 0, best = new Map();
+  list.forEach(x => { const fam = F ? F.familyOf(x.name, v) : ''; if (!fam) return; const b = best.get(fam); if (!b || ver(x) > ver(b) || (ver(x) === ver(b) && x.launch && !b.launch)) best.set(fam, x); });
+  list.length = 0; list.push(...best.values());
   list.sort((a, b) => (a.launch ? 1 : 0) - (b.launch ? 1 : 0) || (a.launch ? a.launch.date.localeCompare(b.launch.date) : a.name.localeCompare(b.name)));
   list.forEach((x, i) => { x.no = 'No.' + String(i + 1).padStart(3, '0'); });
   return list;
@@ -350,7 +363,8 @@ function renderDex() {
   const all = dexOf(co), live = all.filter(x => x.state === 'live').length;
   const shown = all.filter(x => dexF === 'all' || (dexF === 'live' ? x.state === 'live' : x.state !== 'live'));
   $('#dtabs').innerHTML = [['all', `전체 ${all.length}`], ['live', `현역 ${live}`], ['gone', `퇴역·예정 ${all.length - live}`]].map(([k, l]) => `<button type="button" aria-pressed="${dexF === k}" data-df="${k}">${l}</button>`).join('');
-  $('#dex-lead').textContent = `추적기가 기록한 ${D.vendors[co].short} 모델 ${all.length}종이에요. 번호는 기록에 처음 나온 순서이고, 카드를 누르면 자세한 내용이 아래에 나와요.`;
+  $('#dex-lead').textContent = `지금 ${D.vendors[co].short} 라인업 ${all.length}종이에요. ${{google:'원소', openai:'하늘', anthropic:'문학 형식'}[co]} 이름을 쓰는 최신 모델만 담고, 이전 세대와 특화 모델은 뺐어요. 퇴역이 공지되면 카드에 표시돼요.`;
+  $('#dtabs').hidden = all.every(x => x.state === 'live');
   if (!shown.some(x => x.name === dexSel)) { const top = D.events.filter(e => e.vendor === co && e.flagship).sort(byDate)[0], pick = (top && shown.find(x => x.name === short(top.model))) || shown.filter(x => x.state === 'live' && x.flag).slice(-1)[0] || shown.filter(x => x.state === 'live' && x.launch).slice(-1)[0] || shown[shown.length - 1]; dexSel = pick ? pick.name : ''; }
   $('#dex').innerHTML = shown.map(x => `<button type="button" class="dx${x.state !== 'live' ? ' gone' : ''}" data-dx="${esc(x.name)}" aria-pressed="${x.name === dexSel}" aria-controls="dexd">
     <span class="no num">${x.no}</span>${emblem(x.name, co, '', x.text)}<b>${esc(nm(x.name))}</b><small>${esc((window.FMR_EMBLEM && FMR_EMBLEM.codeOf(x.name)) || (x.launch ? md(x.launch.date) + ' 출시' : '출시 기록 없음'))}</small>
@@ -365,7 +379,7 @@ function renderDex() {
     <div class="chips2">${code ? `<span class="pill">${esc(code)}</span>` : ''}${x.spec && SPEC_KO[x.spec] ? `<span class="pill">특화 · ${esc(SPEC_KO[x.spec])}</span>` : ''}<span class="tg ${x.state === 'live' ? 'ok' : 't-retire'}">${esc(stateLabel(x))}</span></div>
     ${desc ? `<p class="dsc">${esc(desc)}</p>` : ''}
     <div class="facts">${fact('첫 출시', x.launch ? `${esc(md(x.launch.date))} <small>${esc(ago(x.launch.date))}</small>` : '추적 이전')}${fact('가격 · 입력 / 출력', x.price ? `$${esc(x.price[2])} / $${esc(x.price[3])}` : '—')}${fact('컨텍스트', x.flag ? esc(x.flag.ctx) : '')}${fact('이전 모델', x.flag ? esc(x.flag.prev) : '')}${x.up ? fact('예정 변경', `${esc(md(x.up.date))} <small>${esc(x.up.title)}</small>`) : ''}</div>
-    <h4>기록</h4><ol>${x.evs.map(e => { const so = src(e.src); return `<li><span class="num d">${esc(e.date.replace(/-/g, '.'))}</span><span class="tg t-${e.type}">${esc(TYPE[e.type])}</span><span class="t">${esc(e.title)}</span>${so ? extLink(so.url, '출처 ↗', 'lnk2') : ''}</li>`; }).join('')}</ol></div>`;
+    <h4>기록</h4><ol>${x.evs.map(e => { const so = src(e.src); return `<li><span class="num d">${esc(e.date.replace(/-/g, '.'))}</span><span class="tg t-${e.type}">${esc(typeLabel(e))}</span><span class="t">${esc(e.title)}</span>${so ? extLink(so.url, '출처 ↗', 'lnk2') : ''}</li>`; }).join('')}</ol></div>`;
 }
 function renderGains(fls) {
   $('#gtabs').innerHTML = fls.length > 1 ? fls.map((f, i) => `<button aria-pressed="${i === gIdx}" data-g="${i}">${esc(nm(f.prev))} → ${esc(nm(f.model))}</button>`).join('') : '';
