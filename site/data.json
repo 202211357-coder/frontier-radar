@@ -1007,7 +1007,7 @@
    7.5
   ]
  ],
- "checked": "2026-12-01 03:07 KST",
+ "checked": "2026-12-01 06:07 KST",
  "errors": [],
  "watch": [
   {
@@ -1026,7 +1026,7 @@
    "kind": "dated",
    "url": "https://platform.claude.com/docs/en/release-notes/overview",
    "ok": true,
-   "items": 400
+   "items": 403
   },
   {
    "id": "openai-rn",
@@ -1035,7 +1035,7 @@
    "kind": "dated",
    "url": "https://help.openai.com/en/articles/9624314-model-release-notes",
    "ok": true,
-   "items": 191
+   "items": 194
   },
   {
    "id": "openai-news",
