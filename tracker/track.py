@@ -216,6 +216,34 @@ def to_event(c):
     return ev
 
 
+def expand(model: str) -> list[str]:
+    """One record can name several models: 'GPT-6.2 Astra / Sol' -> GPT-6.2 Astra, GPT-6.2 Sol."""
+    parts = [p.strip() for p in re.split(r"\s*/\s*", re.sub(r"\s*\(([^)]+)\)", r" \1", model)) if p.strip()]
+    if not parts:
+        return [model]
+    first, out = parts[0], [parts[0]]
+    for p in parts[1:]:
+        if re.match(r"(claude|gpt|gemini|genie)\b", p, re.I):
+            out.append(p)
+        elif re.search(r"\d", p):
+            out.append(first.split(" ")[0] + " " + p)
+        elif " " not in first and "-" in first:
+            out.append(first[:first.rfind("-") + 1] + p)
+        else:
+            out.append(" ".join(first.split(" ")[:-1] + [p]))
+    return out
+
+
+def launched_here(data, ev) -> bool:
+    """A retirement is news only for a model this site has a launch record for; older models stay off the page."""
+    kinds = ("feature",) if ev["type"] == "feature" else ("launch",)
+    def parts(n: str) -> frozenset:  # name parts, with API ids read as names: claude-opus-5-5 -> {opus, 5.5}
+        n = re.sub(r"(\d)-(\d)", r"\1.\2", n.lower()).replace("claude", "")
+        return frozenset(re.findall(r"[a-z]+|\d+(?:\.\d+)?", n))
+    names = [parts(n) for e in data["events"] if e["vendor"] == ev["vendor"] and e["type"] in kinds for n in expand(e["model"])]
+    return any(len(a) >= 2 and any(a <= b or b <= a for b in names if b) for a in (parts(n) for n in expand(ev["model"])))
+
+
 def merge(data, cands):
     added = []
     known = [(e["vendor"], norm(e["model"]), e["date"]) for e in data["events"]]
@@ -229,6 +257,8 @@ def merge(data, cands):
     for c in sorted(cands, key=lambda x: x["date"]):
         ev = to_event(c)
         if dup(ev):
+            continue
+        if (ev["type"] == "retire" or ev.get("change") == "end") and not launched_here(data, ev):
             continue
         while ev["id"] in ids:
             ev["id"] += "x"

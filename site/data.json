@@ -88,17 +88,6 @@
    "plain": "Gemini 4 Carbon에 가까운 추론 능력을 작업당 약 32% 낮은 비용으로 쓰는 모델이에요. 100만 토큰 문맥으로 긴 코드와 문서를 한 번에 다루고, Gemini 앱에서는 3.1 Pro를 대신해요."
   },
   {
-   "id": "g-31pro-retire",
-   "date": "2026-11-18",
-   "vendor": "google",
-   "type": "retire",
-   "model": "Gemini 3.1 Pro",
-   "title": "Gemini 3.1 Pro, 앱에서 Neon으로 교체",
-   "summary": "Gemini 앱 모델 교체 보도. API 퇴역일은 공식 미확인.",
-   "status": "record",
-   "src": null
-  },
-  {
    "id": "g-hydrogen",
    "date": "2026-11-12",
    "vendor": "google",
@@ -153,17 +142,6 @@
    "change": "add"
   },
   {
-   "id": "g-25-route",
-   "date": "2026-11-02",
-   "vendor": "google",
-   "type": "retire",
-   "model": "gemini-2.5-pro / flash",
-   "title": "gemini-2.5-pro·flash 라우팅 공지",
-   "summary": "12-01부터 신규 모델로 라우팅.",
-   "status": "verified",
-   "src": "gemCL"
-  },
-  {
    "id": "g-argon",
    "date": "2026-10-13",
    "vendor": "google",
@@ -174,28 +152,6 @@
    "price": "$2 / $10 (11-30까지) → $4 / $20",
    "status": "verified",
    "src": "gemCL"
-  },
-  {
-   "id": "g-gemini4",
-   "date": "2026-09-30",
-   "vendor": "google",
-   "type": "launch",
-   "model": "Gemini 4",
-   "title": "Gemini 4 세대 공개",
-   "summary": "Gemini 4 제품군 발표.",
-   "status": "record",
-   "src": null
-  },
-  {
-   "id": "g-38flash",
-   "date": "2026-09-02",
-   "vendor": "google",
-   "type": "launch",
-   "model": "Gemini 3.8 Flash",
-   "title": "Gemini 3.8 Flash",
-   "summary": "Flash 계열 업데이트.",
-   "status": "record",
-   "src": null
   },
   {
    "id": "o-health",
@@ -221,17 +177,6 @@
    "src": null,
    "plain": "ChatGPT 채팅 화면의 기본 모델이 GPT-6.2(Sol 기반)로 바뀌었어요. Plus, Pro, Business, Enterprise 사용자 대상이에요.",
    "change": "add"
-  },
-  {
-   "id": "o-56-retire",
-   "date": "2026-11-23",
-   "vendor": "openai",
-   "type": "retire",
-   "model": "GPT-5.6 Sol/Terra",
-   "title": "ChatGPT·Codex에서 GPT-5.6 퇴역 공지",
-   "summary": "12-23 적용. Chat은 Sol, Work·Codex는 Sol·Terra. API 언급 없음.",
-   "status": "record",
-   "src": null
   },
   {
    "id": "o-live11",
@@ -261,18 +206,6 @@
    "status": "verified",
    "src": "gpt62",
    "plain": "Astra는 어려운 전문 작업용 최상위 모델, Sol은 일상 업무용 실속 모델이에요. OpenAI는 둘 다 이전 세대보다 적은 출력 토큰으로 더 나은 결과를 낸다고 발표했어요."
-  },
-  {
-   "id": "o-img2-retire",
-   "date": "2026-11-10",
-   "vendor": "openai",
-   "type": "feature",
-   "model": "gpt-image-2",
-   "title": "gpt-image-2 API 퇴역 공지",
-   "summary": "2027-02-10 종료.",
-   "status": "record",
-   "src": null,
-   "change": "end"
   },
   {
    "id": "o-cyber",
@@ -325,28 +258,6 @@
    "plain": "GPT-6.1 세대의 저가형 모델이에요. 이미지 이해, 컴퓨터 조작, 글쓰기를 $1/$5의 낮은 가격으로 처리해요."
   },
   {
-   "id": "o-55-retire",
-   "date": "2026-10-14",
-   "vendor": "openai",
-   "type": "retire",
-   "model": "GPT-5.5",
-   "title": "ChatGPT에서 GPT-5.5 퇴역",
-   "summary": "ChatGPT·Work·Codex에서 제거, API는 영향 없음.",
-   "status": "verified",
-   "src": "oaiRN"
-  },
-  {
-   "id": "o-sol61",
-   "date": "2026-09-29",
-   "vendor": "openai",
-   "type": "launch",
-   "model": "GPT-6.1 Sol",
-   "title": "GPT-6.1 Sol",
-   "summary": "Sol 업데이트.",
-   "status": "record",
-   "src": null
-  },
-  {
    "id": "o-6sol",
    "date": "2026-09-22",
    "vendor": "openai",
@@ -356,29 +267,6 @@
    "summary": "GPT-6 경량 라인업.",
    "status": "record",
    "src": null
-  },
-  {
-   "id": "o-6astra",
-   "date": "2026-09-03",
-   "vendor": "openai",
-   "type": "launch",
-   "flagship": true,
-   "model": "GPT-6 Astra",
-   "title": "GPT-6 Astra",
-   "summary": "GPT-6 세대 플래그십.",
-   "status": "record",
-   "src": null
-  },
-  {
-   "id": "a-opus45-dep",
-   "date": "2026-11-23",
-   "vendor": "anthropic",
-   "type": "retire",
-   "model": "Claude Opus 4.5",
-   "title": "Claude Opus 4.5 지원 중단 공지",
-   "summary": "API 퇴역 2027-01-22. 대체: claude-opus-5-5.",
-   "status": "verified",
-   "src": "claudeRN"
   },
   {
    "id": "a-fable52",
@@ -397,18 +285,6 @@
    "plain": "Anthropic이 일반에 공개한 가장 강력한 모델이에요. 코딩, 과학 연구, 컴퓨터 조작 점수가 5.1보다 크게 올랐고 출력은 최대 30% 빨라졌어요. 보안 연구용 Mythos 5.2는 인증된 조직만 써요."
   },
   {
-   "id": "a-opus48fast",
-   "date": "2026-10-30",
-   "vendor": "anthropic",
-   "type": "feature",
-   "model": "Opus 4.8 fast mode",
-   "title": "Opus 4.8 fast mode 제거 공지",
-   "summary": "11-30 제거. 대체: Opus 5.5.",
-   "status": "verified",
-   "src": "claudeRN",
-   "change": "end"
-  },
-  {
    "id": "a-haiku55",
    "date": "2026-10-07",
    "vendor": "anthropic",
@@ -418,17 +294,6 @@
    "summary": "5.5 세대 경량 모델.",
    "status": "record",
    "src": null
-  },
-  {
-   "id": "a-sonnet45-dep",
-   "date": "2026-09-30",
-   "vendor": "anthropic",
-   "type": "retire",
-   "model": "Claude Sonnet 4.5",
-   "title": "Claude Sonnet 4.5 퇴역 공지",
-   "summary": "API 퇴역 11-30. 대체: Sonnet 5.5.",
-   "status": "verified",
-   "src": "claudeRN"
   },
   {
    "id": "a-sonnet55",
@@ -456,63 +321,9 @@
    "status": "verified",
    "src": "opus55",
    "plain": "Opus 5보다 크게 좋아졌는데 가격은 $5/$25에서 $4/$20으로 내렸어요. 기본 설정에서 비용이 40% 줄고 출력은 30% 넘게 빨라졌다고 발표했어요."
-  },
-  {
-   "id": "a-fable51",
-   "date": "2026-09-01",
-   "vendor": "anthropic",
-   "type": "launch",
-   "model": "Claude Fable 5.1",
-   "title": "Claude Fable 5.1",
-   "summary": "Fable 5 업데이트.",
-   "status": "record",
-   "src": null
   }
  ],
- "upcoming": [
-  {
-   "date": "2026-12-01",
-   "vendor": "google",
-   "title": "gemini-2.5-pro·flash 라우팅",
-   "detail": "신규 모델로 자동 전환",
-   "src": "gemCL"
-  },
-  {
-   "date": "2026-12-03",
-   "vendor": "google",
-   "title": "gemini-omni-1.1-flash → 1.2",
-   "detail": "자동 라우팅",
-   "src": "gemCL"
-  },
-  {
-   "date": "2026-12-23",
-   "vendor": "openai",
-   "title": "ChatGPT·Codex GPT-5.6 퇴역",
-   "detail": "Chat: Sol / Work·Codex: Sol·Terra",
-   "src": null
-  },
-  {
-   "date": "2027-01-22",
-   "vendor": "anthropic",
-   "title": "Claude Opus 4.5 API 퇴역",
-   "detail": "claude-opus-5-5로 이전",
-   "src": "claudeRN"
-  },
-  {
-   "date": "2027-02-01",
-   "vendor": "openai",
-   "title": "gpt-5.5-cyber-preview 종료",
-   "detail": "GPT-6 Cyber로 이전",
-   "src": null
-  },
-  {
-   "date": "2027-02-10",
-   "vendor": "openai",
-   "title": "gpt-image-2 API 종료",
-   "detail": "GPT Image 2.6으로 이전",
-   "src": null
-  }
- ],
+ "upcoming": [],
  "flagships": [
   {
    "vendor": "anthropic",

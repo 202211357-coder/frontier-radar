@@ -592,9 +592,21 @@ document.addEventListener('pointermove', ev => {
 const ro = new ResizeObserver(() => { syncNav(); if (view === 'dash') goSpot(spot, true); });
 
 /* ---------- boot / refresh ---------- */
+// only the current generation stays on the page: when a newer version of the same family (an element, sky body or
+// literary form) has launched, the older one's records are history and leave the news and timelines, and so does a
+// retirement notice for a model that never launched here
+function pruneOld(d) {
+  const F = window.FMR_EMBLEM; if (!F) return d;
+  const ver = n => parseFloat(F.versionOf(n)) || 0, newest = new Map(), launched = new Set();
+  d.events.forEach(e => { if (e.type === 'launch') expand(e.model).forEach(n => { launched.add(n.toLowerCase()); const f = F.familyOf(n, e.vendor); if (f) newest.set(e.vendor + f, Math.max(newest.get(e.vendor + f) || 0, ver(n))); }); });
+  const current = (n, e) => { const f = F.familyOf(n, e.vendor); return f ? ver(n) >= (newest.get(e.vendor + f) || 0) : e.type === 'launch' || launched.has(n.toLowerCase()); };
+  const gone = new Set(d.events.filter(e => e.type !== 'feature' && !expand(e.model).some(n => current(n, e))).map(e => e.id));
+  d.events = d.events.filter(e => !gone.has(e.id)); d.upcoming = (d.upcoming || []).filter(u => !gone.has(u.src));
+  return d;
+}
 function setData(d) {
   if (!d || !Array.isArray(d.events)) throw new Error('형식 오류');
-  D = d;
+  D = pruneOld(d);
   $('#chk').textContent = checkedAgo();
   $('#sidestat').textContent = `${D.schedule || '자동 점검'} · ${checkedAgo()}`;
 }
