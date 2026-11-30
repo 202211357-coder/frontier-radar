@@ -28,7 +28,7 @@ const ls = {
 
 let D, seen = null, firstVisit = false;
 const prefs = Object.assign({theme:'light', calm:false, vendors:VS.slice()}, ls.get('fmr-prefs', {}));
-let spotFx = null; // the spotlight's particle field, made once the page is set up
+let spotFx = null, coFx = null; // particle fields of the spotlight and the company header, made once the page is set up
 if (!Array.isArray(prefs.vendors)) prefs.vendors = VS.slice();
 prefs.vendors = prefs.vendors.filter(v => VS.includes(v));
 let marks = ls.get('fmr-marks', []); if (!Array.isArray(marks)) marks = [];
@@ -60,7 +60,8 @@ function applyPrefs() {
   const dark = prefs.theme === 'dark' || (prefs.theme === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
   document.documentElement.dataset.ui = dark ? 'dark' : 'light';
   document.documentElement.toggleAttribute('data-calm', !!prefs.calm);
-  if (spotFx) { spotFx.set($('#spot-track').children[spot]); spotFx.run(); }
+  if (spotFx) { spotFx.set(slideEmb($('#spot-track').children[spot])); spotFx.run(); }
+  if (coFx) { coFx.set($('#ch .ch-art fmr-emblem')); coFx.run(); }
 }
 function savePrefs() { ls.set('fmr-prefs', prefs); applyPrefs(); }
 applyPrefs();
@@ -172,7 +173,7 @@ function goSpot(i, instant) {
   t.scrollTo({left: t.children[spot].offsetLeft, behavior: instant || prefs.calm ? 'auto' : 'smooth'});
   $('#spot-n').textContent = `${String(spot + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')}`;
   $$('#spot-dots button').forEach((b, k) => b.setAttribute('aria-current', k === spot));
-  if (spotFx) spotFx.set(t.children[spot]);
+  if (spotFx) spotFx.set(slideEmb(t.children[spot]));
 }
 function spotAuto(on) { clearInterval(spotTimer); if (on && !prefs.calm && view === 'dash') spotTimer = setInterval(() => goSpot(spot + 1), 9000); }
 function renderDash() {
@@ -307,6 +308,7 @@ function renderCo(v) {
   $('#v-co').className = 'view ' + VC[v];
   $('#ch').innerHTML = `<div class="ch-t">${fl ? `<span class="ch-art float">${emblem(fl.model, v)}</span>` : ''}<div><h1>${esc(D.vendors[v].name)}</h1><p>${esc(D.vendors[v].intro || '')}. 최신 플래그십은 <b>${esc(fl ? short(fl.model) : '—')}</b>${fl ? ` (${esc(md(fl.date))}, ${esc(ago(fl.date))})` : ''}입니다.</p></div></div>
     <div class="mini"><div class="glass">30일 출시<b class="num">${evs.filter(e => e.type === 'launch' && diff(e.date) >= -30).length}건</b></div><div class="glass">60일 퇴역 공지<b class="num">${evs.filter(e => e.type === 'retire' && diff(e.date) >= -60).length}건</b></div><div class="glass">다음 예정 변경<b class="num">${ups[0] ? dday(ups[0].date) : '—'}</b></div></div>`;
+  if (coFx) coFx.set($('#ch .ch-art fmr-emblem'));
   tAll = false; renderTimeline();
   const fls = D.flagships.filter(f => f.vendor === v);
   $('#cards').innerHTML = fls.map(f => { const so = src(f.src); return `<article class="card glass"><div class="card-h"><span class="card-art">${emblem(f.model, v)}</span><div><h3>${esc(f.model)}</h3><span class="ago">${esc(md(f.date))} · ${esc(ago(f.date))}</span></div></div><div class="px"><span>입력<b class="num">${f.in != null ? '$' + esc(f.in) : '—'}</b></span><span>출력<b class="num">${f.out != null ? '$' + esc(f.out) : '—'}</b></span><span>컨텍스트<b class="num sm">${esc(f.ctx)}</b></span></div><div style="font-size:13px;color:var(--mute)">이전 모델: ${esc(f.prev)}</div><ul>${(f.notes || []).map(t => `<li>${esc(t)}</li>`).join('')}</ul>${so ? extLink(so.url, '공식 발표 ↗') : ''}</article>`; }).join('') || '<div class="card glass empty">등록된 플래그십 정보가 없습니다.</div>';
@@ -486,16 +488,18 @@ document.addEventListener('click', ev => {
   else if (t.dataset.g !== undefined) { gIdx = +t.dataset.g; renderGains(D.flagships.filter(f => f.vendor === co)); }
   else if (t.dataset.bt !== undefined) { bIdx = +t.dataset.bt; bAll = false; renderBench(); }
 });
-/* ---------- spotlight particle field ----------
-   The current model's colours orbit its emblem across the whole card, after the emblems' own method: each particle
-   follows a moving target on its own orbit (springy, with a little drift), glows, and leaves a short trail. A new slide
-   scatters them outward and they settle back in the new colours; the pointer pushes them aside. It runs only while the
-   card is on screen, and stands still with the calm setting or reduced motion. */
-function makeSpotFx() {
-  const cv = $('#spot-fx'), box = $('#spot'), cx = cv && cv.getContext('2d');
+/* ---------- particle field round an emblem ----------
+   Used by the dashboard spotlight and the company page header. The model's colours orbit its emblem across the whole
+   card, after the emblems' own method: each particle follows a moving target on its own tilted orbit (springy, with a
+   little drift), glows, and leaves a short trail. A new model scatters them outward and they settle back in its
+   colours; the pointer pushes them aside. A field runs only while its card is on screen, and stands still with the
+   calm setting or reduced motion.
+   anchor(emblem, cardRect) gives the emblem's centre within the card; count(width) the number of particles. */
+function makeOrbitFx(box, cv, {anchor, count = w => w < 640 ? 150 : 300, alpha = 1} = {}) {
+  const cx = box && cv && cv.getContext('2d');
   if (!cx) return {set() {}, run() {}};
   const TAU = Math.PI * 2, RM = matchMedia('(prefers-reduced-motion: reduce)');
-  let W = 0, H = 0, DPR = 1, N = 0, on = false, vis = false, last = 0, t = 0, ctr = [0, 0], Rmax = 300, key = '', spr = [], dark = false, tx = 0, ty = 0;
+  let W = 0, H = 0, DPR = 1, N = 0, on = false, vis = false, last = 0, t = 0, ctr = [0, 0], Rmax = 300, sq = .58, key = '', spr = [], dark = false, tx = 0, ty = 0, emb = null;
   let P, V, R, TH, SP, C, S, PH;
   const ptr = {x: 0, y: 0, on: false};
   const lum = h => { const n = parseInt(h.slice(1), 16); return (.2126 * (n >> 16) + .7152 * (n >> 8 & 255) + .0722 * (n & 255)) / 255; };
@@ -506,24 +510,25 @@ function makeSpotFx() {
     gr.addColorStop(.22, `rgba(${r},${gg},${b},.9)`); gr.addColorStop(.5, `rgba(${r},${gg},${b},.22)`); gr.addColorStop(1, `rgba(${r},${gg},${b},0)`);
     g.fillStyle = gr; g.fillRect(0, 0, 32, 32); return c;
   }
-  function place() { // the emblem's centre within the card, whichever slide is in view
-    const s = $('#spot-track').children[spot], e = s && s.querySelector('.sl-art .emb'), br = box.getBoundingClientRect();
-    if (!e || !W) { ctr = [W * .78, H * .45]; Rmax = Math.max(W, H) * .6; return; }
-    const sr = s.getBoundingClientRect(), er = e.getBoundingClientRect();
-    ctr = [er.left - sr.left + er.width / 2, er.top - br.top + er.height / 2];
+  function place() { // where the emblem sits in the card, and how far the orbits reach
+    const br = box.getBoundingClientRect();
+    const a = emb && emb.isConnected && W ? anchor(emb, br) : null;
+    ctr = a || [W * .78, H * .45];
     Rmax = Math.max(W - ctr[0], ctr[0] * .8, H * .9);
+    sq = Math.max(.3, Math.min(.58, (Math.max(ctr[1], H - ctr[1]) + 20) / Rmax)); // flatter orbits in a short card
   }
   function target(i) { // a tilted orbit round the emblem, breathing a little, with a slow drift off it
     const r = R[i] * Rmax * (1 + .05 * Math.sin(t * .7 + PH[i]));
     tx = ctr[0] + Math.cos(TH[i]) * r + Math.sin(t * .4 + PH[i] * 3) * 14;
-    ty = ctr[1] + Math.sin(TH[i]) * r * .58 + Math.cos(t * .5 + PH[i] * 2) * 10;
+    ty = ctr[1] + Math.sin(TH[i]) * r * sq + Math.cos(t * .5 + PH[i] * 2) * 10;
   }
+  function snap() { for (let i = 0; i < N; i++) { target(i); P[i * 2] = tx; P[i * 2 + 1] = ty; V[i * 2] = V[i * 2 + 1] = 0; } } // a still frame sits on the orbits
   function size() {
     const r = box.getBoundingClientRect(); if (!r.width) return;
     W = r.width; H = r.height; DPR = Math.min(devicePixelRatio || 1, 2);
     cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
     place();
-    const n = W < 640 ? 150 : 300;
+    const n = count(W);
     if (n !== N) {
       N = n; P = new Float32Array(N * 2); V = new Float32Array(N * 2); R = new Float32Array(N); TH = new Float32Array(N); SP = new Float32Array(N); C = new Uint8Array(N); S = new Float32Array(N); PH = new Float32Array(N);
       for (let i = 0; i < N; i++) {
@@ -534,7 +539,6 @@ function makeSpotFx() {
     if (!on) snap();
     draw(false);
   }
-  function snap() { for (let i = 0; i < N; i++) { target(i); P[i * 2] = tx; P[i * 2 + 1] = ty; V[i * 2] = V[i * 2 + 1] = 0; } } // a still frame sits on the orbits
   function step(dt) {
     const f = Math.min(2.5, dt * 60);
     for (let i = 0; i < N; i++) {
@@ -550,9 +554,9 @@ function makeSpotFx() {
     cx.setTransform(DPR, 0, 0, DPR, 0, 0);
     if (trail) { cx.globalCompositeOperation = 'destination-out'; cx.fillStyle = 'rgba(0,0,0,.36)'; cx.fillRect(0, 0, W, H); } else cx.clearRect(0, 0, W, H);
     cx.globalCompositeOperation = dark ? 'lighter' : 'source-over';
-    const base = dark ? .62 : .42, k = spr.length;
+    const base = (dark ? .62 : .42) * alpha, k = spr.length;
     for (let i = 0; i < N; i++) {
-      const x = P[i * 2], y = P[i * 2 + 1], d = Math.hypot(x - ctr[0], (y - ctr[1]) / .58) / Rmax, s = S[i] * (dark ? 3.2 : 2.6) * (R[i] < .25 ? 1.25 : 1);
+      const x = P[i * 2], y = P[i * 2 + 1], d = Math.hypot(x - ctr[0], (y - ctr[1]) / sq) / Rmax, s = S[i] * (dark ? 3.2 : 2.6) * (R[i] < .25 ? 1.25 : 1);
       cx.globalAlpha = base * (d < .55 ? 1 : Math.max(.12, 1 - (d - .55) * 1.6));
       cx.drawImage(spr[C[i] % k], x - s, y - s, 2 * s, 2 * s);
     }
@@ -568,10 +572,11 @@ function makeSpotFx() {
     if (want && !on) { on = true; last = performance.now(); requestAnimationFrame(frame); }
     else if (!want) { on = false; snap(); draw(false); }
   }
-  function set(slide) { // a new model: its colours, and a scatter outward that settles back into orbit
-    const m = (slide && slide.dataset.m) || '', v = slide && slide.dataset.v, nd = document.documentElement.dataset.ui === 'dark', k = m + '|' + nd;
-    if (k === key) return;
-    const fresh = key.split('|')[0] !== m;
+  function set(el) { // a model's emblem: its colours, and a scatter outward that settles back into orbit
+    emb = el || null;
+    const m = (el && el.dataset.m) || '', v = el && el.dataset.v, nd = document.documentElement.dataset.ui === 'dark', k = v + '|' + m + '|' + nd;
+    if (k === key) { place(); return; }
+    const fresh = key.split('|').slice(0, 2).join('|') !== v + '|' + m;
     key = k; dark = nd;
     const p = window.FMR_EMBLEM && m ? FMR_EMBLEM.paletteOf(m, v) : ['#7f9bff'];
     let pal = dark ? p : p.filter(h => lum(h) < .8); if (!pal.length) pal = [p[0]];
@@ -586,10 +591,13 @@ function makeSpotFx() {
   if (RM.addEventListener) RM.addEventListener('change', run);
   return {set, run};
 }
-spotFx = makeSpotFx();
+const slideEmb = s => s && s.querySelector('.sl-art fmr-emblem');
+// the spotlight slides scroll sideways, so its emblem is placed by where it sits within its slide
+spotFx = makeOrbitFx($('#spot'), $('#spot-fx'), {anchor: (e, br) => { const s = e.closest('.slide'), sr = s.getBoundingClientRect(), er = e.getBoundingClientRect(); return [er.left - sr.left + er.width / 2, er.top - br.top + er.height / 2]; }});
+coFx = makeOrbitFx($('#chbox'), $('#ch-fx'), {anchor: (e, br) => { const er = e.getBoundingClientRect(); return [er.left - br.left + er.width / 2, er.top - br.top + er.height / 2]; }, count: w => w < 640 ? 90 : 180});
 // the spotlight follows swipes too: whichever slide sits in view becomes current
 let spotScroll = 0;
-$('#spot-track').addEventListener('scroll', () => { clearTimeout(spotScroll); spotScroll = setTimeout(() => { const t = $('#spot-track'), i = Math.round(t.scrollLeft / (t.clientWidth || 1)); if (i !== spot && t.children[i]) { spot = i; $('#spot-n').textContent = `${String(i + 1).padStart(2, '0')} / ${String(t.children.length).padStart(2, '0')}`; $$('#spot-dots button').forEach((b, k) => b.setAttribute('aria-current', k === i)); if (spotFx) spotFx.set(t.children[i]); } }, 120); }, {passive:true});
+$('#spot-track').addEventListener('scroll', () => { clearTimeout(spotScroll); spotScroll = setTimeout(() => { const t = $('#spot-track'), i = Math.round(t.scrollLeft / (t.clientWidth || 1)); if (i !== spot && t.children[i]) { spot = i; $('#spot-n').textContent = `${String(i + 1).padStart(2, '0')} / ${String(t.children.length).padStart(2, '0')}`; $$('#spot-dots button').forEach((b, k) => b.setAttribute('aria-current', k === i)); if (spotFx) spotFx.set(slideEmb(t.children[i])); } }, 120); }, {passive:true});
 $('#spot').addEventListener('pointerenter', () => spotAuto(false));
 $('#spot').addEventListener('pointerleave', () => spotAuto(true));
 $('#spot').addEventListener('focusin', () => spotAuto(false));
