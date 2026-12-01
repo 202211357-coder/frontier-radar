@@ -1,0 +1,329 @@
+{
+  "events": [
+    {
+      "id": "chatgpt-6-2-chat",
+      "prisms": [
+        "sol"
+      ],
+      "company": "openai",
+      "title": "ChatGPT에 도착한 GPT-6.2",
+      "kind": "feature",
+      "date": "2026-11-23",
+      "summary": "GPT-6.2 Sol을 대화에 맞춰 조정한 모델이 ChatGPT의 채팅 탭에 적용됩니다. 이미지 속 세부 사항을 파악하고 복잡한 지시를 따르는 능력이 향상됐습니다.",
+      "improvements": [
+        "사진에 관한 질문과 여러 조건이 얽힌 요청에 더 정확하게 답합니다.",
+        "Plus·Pro·Business·Enterprise 플랜부터 순차 적용됩니다."
+      ],
+      "benchmarks": [
+        {
+          "name": "이미지 이해",
+          "value": "71.7%",
+          "previous": "47.4%",
+          "context": "OpenAI 채팅 탭 내부 평가. 이전 값은 GPT-6입니다."
+        },
+        {
+          "name": "복합 지시 이행",
+          "value": "78.1%",
+          "previous": "62.5%",
+          "context": "OpenAI가 선별한 어려운 프롬프트에서 GPT-6과 비교한 결과입니다."
+        }
+      ],
+      "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+      "model": "GPT-6.2 Chat",
+      "change": "add"
+    },
+    {
+      "id": "gemini-4-neon",
+      "company": "google",
+      "title": "Gemini 4 Neon",
+      "kind": "release",
+      "date": "2026-11-18",
+      "summary": "긴 코딩 작업과 자료 분석을 빠르게 처리하는 Gemini 모델입니다. 문서·표·영상에 흩어진 정보를 한 번에 읽고 결과물을 작성합니다.",
+      "improvements": [
+        "작업 도중 사용자가 방향을 수정하면 남은 단계에 반영합니다.",
+        "긴 코딩 세션에서 같은 파일을 반복해 읽는 일을 줄였습니다."
+      ],
+      "benchmarks": [
+        {
+          "name": "Terminal-Bench 4.1",
+          "value": "65.2%",
+          "context": "터미널에서 여러 단계의 코딩 작업을 완료하는 평가입니다. Google 발표 수치입니다."
+        },
+        {
+          "name": "FrontierCode 2.0",
+          "value": "46.2%",
+          "context": "기본 추론 설정인 high에서 실제 코드베이스 변경 과제를 평가했습니다."
+        }
+      ],
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
+      "model": "Gemini 4 Neon"
+    },
+    {
+      "id": "gpt-6-2-astra-sol",
+      "company": "openai",
+      "title": "GPT-6.2 Astra · Sol",
+      "kind": "release",
+      "date": "2026-11-17",
+      "summary": "Astra는 복잡한 전문 작업에, Sol은 일상적인 작업에 초점을 맞췄습니다. 두 모델 모두 전작보다 적은 출력 토큰으로 결과물을 만듭니다.",
+      "improvements": [
+        "Astra는 슬라이드·문서·스프레드시트를 만들 때 입력한 양식과 업계 관행을 더 충실하게 따릅니다.",
+        "Sol은 코드를 작성하고 여러 단계의 업무를 수행할 때 필요한 연산량을 줄였습니다."
+      ],
+      "benchmarks": [
+        {
+          "name": "Agents’ Last Exam",
+          "value": "+5.2점",
+          "context": "여러 단계의 전문 업무를 평가한 결과입니다. GPT-6 Astra 대비 GPT-6.2 Astra의 점수 차이입니다."
+        },
+        {
+          "name": "Terminal-Bench-Science 0.1",
+          "value": "+9%p",
+          "context": "터미널을 이용한 과학 연구 과제에서 GPT-6 Astra 대비 GPT-6.2 Astra의 점수 차이입니다."
+        }
+      ],
+      "url": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+      "model": "GPT-6.2 Astra · Sol"
+    },
+    {
+      "id": "gemini-4-hydrogen",
+      "company": "google",
+      "title": "Gemini 4 Hydrogen",
+      "kind": "release",
+      "date": "2026-11-12",
+      "summary": "일상적인 코딩과 빠른 반복 작업을 위한 Gemini 4 모델입니다. 저장소 안에서 여러 파일을 찾고 함께 읽어 필요한 수정 범위를 좁힙니다.",
+      "improvements": [
+        "Gemini 3.8 Flash보다 코딩 과제 완수율이 높아졌습니다.",
+        "검색 결과가 없거나 도구 실행에 실패했을 때 다음 단계를 조정합니다."
+      ],
+      "benchmarks": [
+        {
+          "name": "Terminal-Bench 4.1",
+          "value": "57.0%",
+          "previous": "18.2%",
+          "context": "Google 발표의 Gemini 3.8 Flash 비교 결과입니다. Hydrogen은 기본 추론 설정인 high를 사용했습니다."
+        }
+      ],
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/",
+      "model": "Gemini 4 Hydrogen"
+    },
+    {
+      "id": "gemini-4-carbon-rollout",
+      "company": "google",
+      "title": "Gemini 4 Carbon 이용 확대",
+      "kind": "release",
+      "date": "2026-11-10",
+      "summary": "보안 연구자에게 먼저 제공되던 Carbon이 Google AI Ultra 구독자에게도 열립니다. Gemini 앱과 검색의 AI 모드에서 순차적으로 사용할 수 있습니다.",
+      "improvements": [
+        "Argon보다 오래 탐색하고 결과를 검증해 복잡한 코딩·과학 연구 과제를 수행합니다.",
+        "Antigravity에서 여러 에이전트에 역할을 나누는 기능을 미리 사용할 수 있습니다."
+      ],
+      "benchmarks": [
+        {
+          "name": "Multimodal Knowledge Agent",
+          "value": "2위",
+          "context": "차트·표·도면이 담긴 문서를 다루는 평가입니다. 공개 당시 Google이 보고한 순위입니다."
+        }
+      ],
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/",
+      "model": "Gemini 4 Carbon"
+    },
+    {
+      "id": "claude-fable-mythos-5-2",
+      "company": "anthropic",
+      "title": "Claude Fable 5.2 · Mythos 5.2",
+      "kind": "release",
+      "date": "2026-11-09",
+      "summary": "긴 추론과 복잡한 엔지니어링 작업을 위한 Claude가 갱신됐습니다. 두 모델은 같은 기반 모델을 사용하며 보호 조치와 이용 대상이 다릅니다.",
+      "improvements": [
+        "Anthropic 테스트에서 5.1 세대보다 출력 생성 속도가 최대 30% 빨라졌습니다.",
+        "Fable은 일반 이용자용이며, Mythos는 검증 프로그램에 참여한 기관에 제공됩니다."
+      ],
+      "benchmarks": [
+        {
+          "name": "FrontierCode 2.0",
+          "value": "49.1%",
+          "previous": "32.4%",
+          "context": "Fable 5.2와 Fable 5.1을 같은 xhigh 추론 설정에서 비교했습니다."
+        },
+        {
+          "name": "FrontierSWE v2",
+          "value": "69.9%",
+          "previous": "56.3%",
+          "context": "Anthropic 발표에 실린 Fable 5.2와 Fable 5.1의 소프트웨어 엔지니어링 과제 결과입니다."
+        }
+      ],
+      "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+      "model": "Claude Fable 5.2 / Mythos 5.2"
+    },
+    {
+      "id": "gpt-6-cyber",
+      "company": "openai",
+      "title": "GPT-6 Cyber",
+      "kind": "feature",
+      "date": "2026-11-05",
+      "summary": "소프트웨어 보안 검토에 특화한 GPT-6 모델입니다. OpenAI는 승인받은 보안 조직부터 접근 범위를 넓히고 있습니다.",
+      "improvements": [
+        "보안 담당자가 지정한 검토 범위를 따르도록 학습했습니다.",
+        "Daybreak 프로그램을 통해 승인받은 방어 조직에서 사용할 수 있습니다."
+      ],
+      "benchmarks": [],
+      "url": "https://openai.com/index/introducing-gpt-6-cyber/",
+      "model": "GPT-6 Cyber",
+      "change": "add"
+    },
+    {
+      "id": "gpt-6-1-terra",
+      "company": "openai",
+      "title": "GPT-6.1 Terra",
+      "kind": "release",
+      "date": "2026-10-26",
+      "summary": "시각 자료를 읽고 컴퓨터에서 작업하는 데 초점을 맞춘 모델입니다. 도면을 해석하거나 양식을 채우는 업무에서 이전 Terra보다 정확도가 높아졌습니다.",
+      "improvements": [
+        "시각 추론 평가 MMMU-Pro에서 모든 추론 설정에 걸쳐 GPT-5.6 Terra를 앞섰습니다.",
+        "낮은 추론 설정에서도 사실과 다른 답변을 내는 빈도가 줄었습니다."
+      ],
+      "benchmarks": [
+        {
+          "name": "사실 오류율",
+          "value": "16.7%",
+          "previous": "53.6%",
+          "context": "OpenAI 내부 오류 유도 질문에서의 오답 비율입니다. GPT-5.6 Terra와 같은 낮은 추론 설정이며 낮을수록 좋습니다."
+        }
+      ],
+      "url": "https://openai.com/index/introducing-gpt-6-1-terra/",
+      "model": "GPT-6.1 Terra"
+    },
+    {
+      "id": "claude-haiku-5-5",
+      "company": "anthropic",
+      "title": "Claude Haiku 5.5",
+      "kind": "release",
+      "date": "2026-10-07",
+      "summary": "요약·분류처럼 대량으로 반복하는 작업에 맞춘 경량 모델입니다. Haiku 계열에서 처음으로 추론 강도를 조절할 수 있습니다.",
+      "improvements": [
+        "작업의 난도에 맞춰 속도와 추론 강도를 선택합니다.",
+        "코딩 작업에서 Opus와 Sonnet을 보조하거나 브라우저 조작을 맡을 수 있습니다."
+      ],
+      "benchmarks": [
+        {
+          "name": "OSWorld 2.1",
+          "value": "72.4%",
+          "previous": "15.7%",
+          "context": "오프라인 하위 집합의 부분 점수입니다. Haiku 5.5와 Haiku 4.5의 발표 수치를 비교했습니다."
+        }
+      ],
+      "url": "https://www.anthropic.com/claude-haiku-5-5",
+      "model": "Claude Haiku 5.5"
+    },
+    {
+      "id": "claude-sonnet-5-5",
+      "company": "anthropic",
+      "title": "Claude Sonnet 5.5",
+      "kind": "release",
+      "date": "2026-09-28",
+      "summary": "반복적인 개발 작업에 적합한 Sonnet이 업데이트됐습니다. Sonnet 5보다 빠르게 응답하며 긴 코딩 작업의 성공률이 높아졌습니다.",
+      "improvements": [
+        "일반적인 작업에서 같은 결과를 내는 데 필요한 토큰 수를 줄였습니다.",
+        "긴 작업 중 화면을 해석하고 다음 행동을 선택하는 능력을 높였습니다."
+      ],
+      "benchmarks": [
+        {
+          "name": "Terminal-Bench 4.0",
+          "value": "70.6%",
+          "previous": "10.3%",
+          "context": "Anthropic이 발표한 Claude Sonnet 5.5와 Sonnet 5의 코딩 에이전트 평가입니다."
+        }
+      ],
+      "url": "https://www.anthropic.com/claude-sonnet-5-5",
+      "model": "Claude Sonnet 5.5"
+    },
+    {
+      "id": "claude-opus-5-5",
+      "company": "anthropic",
+      "title": "Claude Opus 5.5",
+      "kind": "release",
+      "date": "2026-09-22",
+      "summary": "대규모 코드 변경과 전문 문서 작업을 위한 모델입니다. 기본 설정에서 일반적인 작업의 비용이 Opus 5보다 40% 낮아졌다고 Anthropic은 발표했습니다.",
+      "improvements": [
+        "큰 코드베이스를 수정하면서 기존 동작을 보존하는 능력이 향상됐습니다.",
+        "지시 범위를 벗어나거나 되돌리기 어려운 행동을 할 가능성을 낮췄습니다."
+      ],
+      "benchmarks": [
+        {
+          "name": "FrontierCode v1.1",
+          "value": "54.4%",
+          "previous": "48.0%",
+          "context": "Main 평가 집합에서 비교한 Claude Opus 5.5와 Opus 5의 점수입니다."
+        }
+      ],
+      "url": "https://www.anthropic.com/claude-opus-5-5",
+      "model": "Claude Opus 5.5"
+    },
+    {
+      "id": "gpt-6-sol-luna",
+      "archive": true,
+      "company": "openai",
+      "title": "GPT-6 Sol · Luna",
+      "kind": "release",
+      "date": "2026-09-22",
+      "summary": "Astra에 이어 더 빠르고 저렴한 Sol과 Luna가 출시됐습니다. 문서 작성, 코딩, 컴퓨터 조작에 필요한 추론 성능을 일상 업무로 넓혔습니다.",
+      "improvements": [
+        "GPT-5.6 세대보다 전문 업무와 코딩 능력이 향상됐습니다.",
+        "캐싱과 추론 효율을 개선해 긴 대화와 반복 작업의 비용을 낮췄습니다."
+      ],
+      "benchmarks": [
+        {
+          "name": "Agents’ Last Exam",
+          "value": "56.4%",
+          "context": "GPT-6 Sol을 최대 추론 강도로 실행해 여러 단계의 전문 업무 수행 능력을 측정한 결과입니다."
+        }
+      ],
+      "url": "https://openai.com/index/introducing-gpt-6-sol-and-luna/",
+      "model": "GPT-6 Sol · Luna"
+    },
+    {
+      "id": "gemini-3-8-flash",
+      "archive": true,
+      "company": "google",
+      "title": "Gemini 3.8 Flash · Flash Cyber",
+      "kind": "release",
+      "date": "2026-09-02",
+      "summary": "Google이 범용 모델 3.8 Flash와 보안 방어 조직을 위한 Flash Cyber를 함께 발표했습니다. 두 모델은 같은 기반 모델을 사용합니다.",
+      "improvements": [
+        "3.8 Flash는 3.7 Flash에 비해 여러 단계의 코딩과 전문 분야 추론을 개선했습니다.",
+        "어려운 문제에서는 도구를 여러 차례 사용하고 추가 추론을 수행합니다."
+      ],
+      "benchmarks": [
+        {
+          "name": "HLE-Verified",
+          "value": "54.9%",
+          "context": "과학·인문 등 여러 분야의 고난도 추론 문제에서 범용 모델 Gemini 3.8 Flash가 기록한 점수입니다."
+        }
+      ],
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/3-8-flash-and-3-8-flash-cyber/",
+      "model": "Gemini 3.8 Flash · Flash Cyber"
+    }
+  ],
+  "radarArchiveIds": [
+    "g-genie4",
+    "g-neon",
+    "g-hydrogen",
+    "g-decision1",
+    "g-carbon",
+    "g-omni12",
+    "g-argon",
+    "o-health",
+    "o-62chat",
+    "o-live11",
+    "o-62",
+    "o-cyber",
+    "o-img26",
+    "o-rosalind",
+    "o-terra61",
+    "o-6sol",
+    "a-fable52",
+    "a-haiku55",
+    "a-sonnet55",
+    "a-opus55"
+  ]
+}

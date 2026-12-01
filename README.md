@@ -88,3 +88,7 @@ python tracker/harden.py site/index.html     # 배포 때 자동 실행: CSP 삽
 - 자동으로 추가된 항목의 요약은 공식 페이지의 원문 첫 문장(영어)이고, 가격·벤치마크는 채워지지 않습니다. 필요하면 `data.json`을 직접 고쳐 `status`를 `verified`로 바꾸세요.
 - 벤치마크는 각 회사 발표 수치이며, effort·하니스 조건이 서로 다를 수 있습니다.
 - GitHub 예약 실행은 몇 분에서 수십 분 늦게 돌 수 있고, 60일 동안 저장소 활동이 없으면 일시 중지됩니다.
+
+## Prism 관측소
+
+Prism 화면은 `site/prism/`에서 같은 GitHub Pages 배포로 제공됩니다. 기존 Prism 기사와 벤치마크는 `site/prism/archive.json`에 보관하며, 새 발표와 출처별 수집 상태는 기존 Actions가 갱신한 `site/data.json`에서 읽습니다. 실행 기록은 저장소의 Actions 탭에서 확인할 수 있습니다.
