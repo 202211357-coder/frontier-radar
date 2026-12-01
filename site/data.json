@@ -54,6 +54,10 @@
   "carbon": {
    "title": "Gemini 4 Carbon model page",
    "url": "https://aistudio.google.com/docs/models/gemini-4-carbon"
+  },
+  "g-gemini-4-carbon-1201": {
+   "title": "Gemini 4 Carbon and Gemini 4 Argon standard pricing:",
+   "url": "https://aistudio.google.com/docs/changelog"
   }
  },
  "events": [
@@ -321,6 +325,19 @@
    "status": "verified",
    "src": "opus55",
    "plain": "Opus 5보다 크게 좋아졌는데 가격은 $5/$25에서 $4/$20으로 내렸어요. 기본 설정에서 비용이 40% 줄고 출력은 30% 넘게 빨라졌다고 발표했어요."
+  },
+  {
+   "id": "g-gemini-4-carbon-1201",
+   "date": "2026-12-01",
+   "vendor": "google",
+   "type": "launch",
+   "model": "Gemini 4 Carbon",
+   "title": "Gemini 4 Carbon and Gemini 4 Argon standard pricing:",
+   "summary": "**Gemini 4 Carbon and Gemini 4 Argon standard pricing**: The introductory pricing period for [Gemini 4 Carbon](/docs/models/gemini-4-carbon) (`gemini-4-carbon`) and [Gemini 4 Argon](/docs/models/gemini-4-argon) (`gemini-4-argon`) ended on N",
+   "status": "auto",
+   "src": "g-gemini-4-carbon-1201",
+   "plain": "구글이 새로 낸 최상위 모델이에요. 100만 토큰당 가격은 입력 $4.00, 출력 $20.00이에요.",
+   "plainAuto": true
   }
  ],
  "upcoming": [],
@@ -1007,7 +1024,7 @@
    7.5
   ]
  ],
- "checked": "2026-12-02 00:07 KST",
+ "checked": "2026-12-02 03:07 KST",
  "errors": [],
  "watch": [
   {
@@ -1017,7 +1034,7 @@
    "kind": "dated",
    "url": "https://aistudio.google.com/docs/changelog",
    "ok": true,
-   "items": 369
+   "items": 370
   },
   {
    "id": "claude-rn",
@@ -1026,7 +1043,7 @@
    "kind": "dated",
    "url": "https://platform.claude.com/docs/en/release-notes/overview",
    "ok": true,
-   "items": 406
+   "items": 407
   },
   {
    "id": "openai-rn",
@@ -1075,6 +1092,16 @@
   }
  ],
  "alerts": [
+  {
+   "at": "2026-12-02 03:07 KST",
+   "count": 1,
+   "channels": [
+    "ntfy"
+   ],
+   "items": [
+    "g-gemini-4-carbon-1201"
+   ]
+  },
   {
    "at": "2026-12-01 09:07 KST",
    "count": 1,
