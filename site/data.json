@@ -1024,7 +1024,7 @@
    7.5
   ]
  ],
- "checked": "2026-12-02 03:07 KST",
+ "checked": "2026-12-02 06:07 KST",
  "errors": [],
  "watch": [
   {
@@ -1034,7 +1034,7 @@
    "kind": "dated",
    "url": "https://aistudio.google.com/docs/changelog",
    "ok": true,
-   "items": 370
+   "items": 372
   },
   {
    "id": "claude-rn",
