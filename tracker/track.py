@@ -60,6 +60,9 @@ NAME_RE = re.compile(
 ACTION_RE = re.compile(r"introduc|launch|releas|now available|generally available|\bGA\b|preview|experimental|rolling out|new model"
                        r"|deprecat|retir|sunset|shut ?down|discontinu|routes? to|routing|removal|removed", re.I)
 RETIRE_RE = re.compile(r"deprecat|retir|sunset|shut ?down|discontinu|routes? to|routing|removal|removed", re.I)
+# a launch has to be announced as one: a note that only changes settings of a model (e.g. "update each agent that sets
+# speed on Claude Opus 4.8") is not a new model
+LAUNCH_RE = re.compile(r"introduc|launch|releas|now available|generally available|\bGA\b|preview|experimental|rolling out|new model|available (?:in|on|to)", re.I)
 # specialised variants and product features (decision, research, image, voice, video, world, security, chat tab...):
 # reported briefly as a feature, not as a new model
 FEATURE_RE = re.compile(r"\b(decision|rosalind|research|image|imagen|genie|omni|live|voice|audio|tts|realtime|transcribe|cyber"
@@ -200,7 +203,8 @@ def slug(s: str) -> str:
 def to_event(c):
     found = [m.group(0) for m in NAME_RE.finditer(c["title"] + " " + c["text"])]
     model = next((m for m in found if re.search(r"\d", m)), found[0] if found else c["title"])
-    typ = "retire" if RETIRE_RE.search(c["title"] + " " + c["text"][:300]) else "launch"
+    head = c["title"] + " " + c["text"][:300]
+    typ = "retire" if RETIRE_RE.search(head) else "launch" if LAUNCH_RE.search(head) else "retire" if RETIRE_RE.search(c["text"]) else "other"
     extra = {}
     if FEATURE_RE.search(model):
         extra = {"change": "end" if typ == "retire" else "add"}
@@ -244,6 +248,25 @@ def launched_here(data, ev) -> bool:
     return any(len(a) >= 2 and any(a <= b or b <= a for b in names if b) for a in (parts(n) for n in expand(ev["model"])))
 
 
+def _parts(n: str) -> frozenset:  # name parts, with API ids read as names: claude-opus-5-5 -> {opus, 5.5}
+    n = re.sub(r"(\d)-(\d)", r"\1.\2", n.lower()).replace("claude", "")
+    return frozenset(re.findall(r"[a-z]+|\d+(?:\.\d+)?", n))
+
+
+def superseded(data, ev) -> bool:
+    """A 'launch' of a version older than one already on the site (Opus 4.8 while Opus 5.5 is here) is old news."""
+    def split(n):
+        p = _parts(n)
+        nums = [float(x) for x in p if re.fullmatch(r"[\d.]+", x) and x.count(".") <= 1]
+        return frozenset(x for x in p if not re.fullmatch(r"[\d.]+", x)), (max(nums) if nums else None)
+    have = [split(n) for e in data["events"] if e["vendor"] == ev["vendor"] and e["type"] == "launch" for n in expand(e["model"])]
+    for n in expand(ev["model"]):
+        words, v = split(n)
+        if v is None or len(words) < 1 or not any(w == words and hv is not None and hv > v for w, hv in have):
+            return False
+    return True
+
+
 def merge(data, cands):
     added = []
     known = [(e["vendor"], norm(e["model"]), e["date"]) for e in data["events"]]
@@ -258,7 +281,11 @@ def merge(data, cands):
         ev = to_event(c)
         if dup(ev):
             continue
+        if ev["type"] == "other":  # neither a launch nor a retirement: a settings or docs note
+            continue
         if (ev["type"] == "retire" or ev.get("change") == "end") and not launched_here(data, ev):
+            continue
+        if ev["type"] == "launch" and superseded(data, ev):
             continue
         while ev["id"] in ids:
             ev["id"] += "x"

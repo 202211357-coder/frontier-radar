@@ -54,10 +54,6 @@
   "carbon": {
    "title": "Gemini 4 Carbon model page",
    "url": "https://aistudio.google.com/docs/models/gemini-4-carbon"
-  },
-  "a-claude-opus-4-8-1130": {
-   "title": "In Claude Managed Agents, update each agent that sets speed:",
-   "url": "https://platform.claude.com/docs/en/release-notes/overview"
   }
  },
  "events": [
@@ -325,19 +321,6 @@
    "status": "verified",
    "src": "opus55",
    "plain": "Opus 5보다 크게 좋아졌는데 가격은 $5/$25에서 $4/$20으로 내렸어요. 기본 설정에서 비용이 40% 줄고 출력은 30% 넘게 빨라졌다고 발표했어요."
-  },
-  {
-   "id": "a-claude-opus-4-8-1130",
-   "date": "2026-11-30",
-   "vendor": "anthropic",
-   "type": "launch",
-   "model": "Claude Opus 4.8",
-   "title": "In Claude Managed Agents, update each agent that sets speed:",
-   "summary": "In Claude Managed Agents, update each agent that sets speed: \"fast\" on Claude Opus 4.8 (see Update semantics ). To stay on that model, send a model object that leaves out speed and repeats the settings that you want to keep. The update crea",
-   "status": "auto",
-   "src": "a-claude-opus-4-8-1130",
-   "plain": "Anthropic이 새로 낸 최상위 모델이에요.",
-   "plainAuto": true
   }
  ],
  "upcoming": [],
