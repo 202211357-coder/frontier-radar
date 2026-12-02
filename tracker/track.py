@@ -284,7 +284,7 @@ def superseded(data, ev) -> bool:
     return True
 
 
-KEEP_DAYS = 180   # how long a record stays once it is no longer about the current lineup
+KEEP_DAYS = 90    # how long a record stays once it is no longer about the current lineup
 GRACE_DAYS = 30   # a retirement stays this long after the date it takes effect
 
 
