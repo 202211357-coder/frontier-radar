@@ -62,6 +62,14 @@
   "o-chatgpt-dots-1202": {
    "title": "Bringing dots to more people in ChatGPT",
    "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt"
+  },
+  "g-gemini-4-live-gemini-4-live-translate-1119": {
+   "title": "Introducing Gemini 4 Live & Gemini 4 Live Translate",
+   "url": "https://deepmind.google/blog/introducing-gemini-4-live-and-gemini-4-live-translate/"
+  },
+  "g-gemini-4-live-1202": {
+   "title": "Gemini 4 Live (gemini-4-live):",
+   "url": "https://aistudio.google.com/docs/changelog"
   }
  },
  "events": [
@@ -360,6 +368,40 @@
    "orig": {
     "title": "Bringing dots to more people in ChatGPT",
     "summary": "Bringing dots to more people in ChatGPT. Dots are now available with ChatGPT Plus worldwide. Get a proactive assistant that handles everyday tasks, works across your apps, and helps at home and at work."
+   },
+   "plainAuto": true
+  },
+  {
+   "id": "g-gemini-4-live-gemini-4-live-translate-1119",
+   "date": "2026-11-19",
+   "vendor": "google",
+   "type": "feature",
+   "change": "add",
+   "model": "Gemini 4 Live & Gemini 4 Live Translate",
+   "title": "Gemini 4 Live & Gemini 4 Live Translate 기능 추가",
+   "summary": "구글이 Gemini 4 Live & Gemini 4 Live Translate 기능을 추가했어요.",
+   "status": "auto",
+   "src": "g-gemini-4-live-gemini-4-live-translate-1119",
+   "orig": {
+    "title": "Introducing Gemini 4 Live & Gemini 4 Live Translate",
+    "summary": "Introducing Gemini 4 Live & Gemini 4 Live Translate."
+   },
+   "plainAuto": true
+  },
+  {
+   "id": "g-gemini-4-live-1202",
+   "date": "2026-12-02",
+   "vendor": "google",
+   "type": "feature",
+   "change": "add",
+   "model": "gemini-4-live",
+   "title": "gemini-4-live 기능 추가",
+   "summary": "구글이 gemini-4-live 기능을 추가했어요.",
+   "status": "auto",
+   "src": "g-gemini-4-live-1202",
+   "orig": {
+    "title": "Gemini 4 Live (gemini-4-live)",
+    "summary": "Gemini 4 Live (gemini-4-live): Released Gemini 4 Live (gemini-4-live) on the Gemini Live API. It unifies fast default dialogue and deeper background reasoning on one endpoint. Omit thinking_level (or set MINIMAL) for over 3x faster Time to First Audio than Gemini 3.8 Live. Set thinking_level to LOW, MEDIUM, or HIGH for multi-step reasoning and asynchronous tool use. New capabilities include the extended voice…"
    },
    "plainAuto": true
   }
@@ -1048,7 +1090,7 @@
    7.5
   ]
  ],
- "checked": "2026-12-03 01:16 KST",
+ "checked": "2026-12-03 03:07 KST",
  "errors": [],
  "watch": [
   {
@@ -1058,7 +1100,7 @@
    "kind": "dated",
    "url": "https://aistudio.google.com/docs/changelog",
    "ok": true,
-   "items": 372
+   "items": 374
   },
   {
    "id": "claude-rn",
@@ -1116,6 +1158,17 @@
   }
  ],
  "alerts": [
+  {
+   "at": "2026-12-03 03:07 KST",
+   "count": 2,
+   "channels": [
+    "ntfy"
+   ],
+   "items": [
+    "g-gemini-4-live-gemini-4-live-translate-1119",
+    "g-gemini-4-live-1202"
+   ]
+  },
   {
    "at": "2026-12-03 01:16 KST",
    "count": 1,
