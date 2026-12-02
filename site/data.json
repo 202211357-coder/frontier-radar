@@ -70,6 +70,10 @@
   "g-gemini-4-live-1202": {
    "title": "Gemini 4 Live (gemini-4-live):",
    "url": "https://aistudio.google.com/docs/changelog"
+  },
+  "g-gemini-4-argon-1201": {
+   "title": "Gemini 4 Argon deprecation:",
+   "url": "https://aistudio.google.com/docs/changelog"
   }
  },
  "events": [
@@ -404,9 +408,33 @@
     "summary": "Gemini 4 Live (gemini-4-live): Released Gemini 4 Live (gemini-4-live) on the Gemini Live API. It unifies fast default dialogue and deeper background reasoning on one endpoint. Omit thinking_level (or set MINIMAL) for over 3x faster Time to First Audio than Gemini 3.8 Live. Set thinking_level to LOW, MEDIUM, or HIGH for multi-step reasoning and asynchronous tool use. New capabilities include the extended voice…"
    },
    "plainAuto": true
+  },
+  {
+   "id": "g-gemini-4-argon-1201",
+   "date": "2026-12-01",
+   "vendor": "google",
+   "type": "retire",
+   "model": "Gemini 4 Argon",
+   "title": "Gemini 4 Argon 자동 전환 공지",
+   "summary": "구글이 Gemini 4 Argon 자동 전환(라우팅) 일정을 알렸어요. 적용일은 2026년 12월 15일이에요. 쓰고 있다면 gemini-4-carbon으로 옮기라고 안내해요.",
+   "status": "auto",
+   "src": "g-gemini-4-argon-1201",
+   "orig": {
+    "title": "Gemini 4 Argon deprecation",
+    "summary": "Gemini 4 Argon deprecation: gemini-4-argon is deprecated. Effective December 15, 2026, Gemini 4 Argon will no longer be available to select in Google AI Studio. All API requests to gemini-4-argon will automatically route to gemini-4-carbon at Gemini 4 Carbon rates. Both models share the same API schema and rate limits, so existing integrations keep working. Standard, Batch, Flex, and Priority rates also match ($4.00…"
+   },
+   "plainAuto": true
   }
  ],
- "upcoming": [],
+ "upcoming": [
+  {
+   "date": "2026-12-15",
+   "vendor": "google",
+   "title": "Gemini 4 Argon 변경 적용",
+   "detail": "구글이 Gemini 4 Argon 자동 전환(라우팅) 일정을 알렸어요. 적용일은 2026년 12월 15일이에요. 쓰고 있다면 gemini-4-c",
+   "src": "g-gemini-4-argon-1201"
+  }
+ ],
  "flagships": [
   {
    "vendor": "anthropic",
@@ -1090,7 +1118,7 @@
    7.5
   ]
  ],
- "checked": "2026-12-03 03:07 KST",
+ "checked": "2026-12-03 06:07 KST",
  "errors": [],
  "watch": [
   {
@@ -1100,7 +1128,7 @@
    "kind": "dated",
    "url": "https://aistudio.google.com/docs/changelog",
    "ok": true,
-   "items": 374
+   "items": 375
   },
   {
    "id": "claude-rn",
@@ -1158,6 +1186,16 @@
   }
  ],
  "alerts": [
+  {
+   "at": "2026-12-03 06:07 KST",
+   "count": 1,
+   "channels": [
+    "ntfy"
+   ],
+   "items": [
+    "g-gemini-4-argon-1201"
+   ]
+  },
   {
    "at": "2026-12-03 03:07 KST",
    "count": 2,
