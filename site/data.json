@@ -330,14 +330,17 @@
    "id": "g-gemini-4-carbon-1201",
    "date": "2026-12-01",
    "vendor": "google",
-   "type": "launch",
-   "model": "Gemini 4 Carbon",
-   "title": "Gemini 4 Carbon and Gemini 4 Argon standard pricing:",
-   "summary": "**Gemini 4 Carbon and Gemini 4 Argon standard pricing**: The introductory pricing period for [Gemini 4 Carbon](/docs/models/gemini-4-carbon) (`gemini-4-carbon`) and [Gemini 4 Argon](/docs/models/gemini-4-argon) (`gemini-4-argon`) ended on N",
+   "type": "update",
+   "model": "Gemini 4 Carbon / Argon",
+   "title": "Gemini 4 Carbon·Argon 가격 변경",
+   "summary": "Gemini 4 Carbon과 Argon의 도입 할인 기간이 끝나 정가로 바뀌었어요. 100만 토큰당 입력 $4, 출력 $20이에요.",
    "status": "auto",
    "src": "g-gemini-4-carbon-1201",
-   "plain": "구글이 새로 낸 최상위 모델이에요. 100만 토큰당 가격은 입력 $4.00, 출력 $20.00이에요.",
-   "plainAuto": true
+   "plainAuto": true,
+   "orig": {
+    "title": "Gemini 4 Carbon and Gemini 4 Argon standard pricing",
+    "summary": "The introductory pricing period for Gemini 4 Carbon (gemini-4-carbon) and Gemini 4 Argon (gemini-4-argon) ended on November 30."
+   }
   }
  ],
  "upcoming": [],

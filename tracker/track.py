@@ -28,7 +28,7 @@ from defusedxml import ElementTree as ET  # rejects entity-expansion (billion la
 import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from plain import plain_ko  # noqa: E402  (plain-language Korean summary, no AI service)
+from plain import plain_ko, title_ko  # noqa: E402  (plain-language Korean title and summary, no AI service)
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
@@ -62,7 +62,9 @@ ACTION_RE = re.compile(r"introduc|launch|releas|now available|generally availabl
 RETIRE_RE = re.compile(r"deprecat|retir|sunset|shut ?down|discontinu|routes? to|routing|removal|removed", re.I)
 # a launch has to be announced as one: a note that only changes settings of a model (e.g. "update each agent that sets
 # speed on Claude Opus 4.8") is not a new model
-LAUNCH_RE = re.compile(r"introduc|launch|releas|now available|generally available|\bGA\b|preview|experimental|rolling out|new model|available (?:in|on|to)", re.I)
+# pricing notes ("introductory pricing ended", "standard pricing") are a change, not a launch
+PRICE_RE = re.compile(r"\bpric(?:e|es|ing)\b|\brate limits?\b|\bdiscount", re.I)
+LAUNCH_RE = re.compile(r"\bintroduc(?:e|es|ed|ing)\b|launch|releas|now available|generally available|\bGA\b|preview|experimental|rolling out|new model|available (?:in|on|to)", re.I)
 # specialised variants and product features (decision, research, image, voice, video, world, security, chat tab...):
 # reported briefly as a feature, not as a new model
 FEATURE_RE = re.compile(r"\b(decision|rosalind|research|image|imagen|genie|omni|live|voice|audio|tts|realtime|transcribe|cyber"
@@ -94,6 +96,12 @@ def safe_url(u: str | None) -> str | None:
     host = u.split("/")[2].lower()
     ok = ("openai.com", "anthropic.com", "claude.com", "google.com", "google", "deepmind.google", "blog.google", "googleblog.com")
     return u if any(host == h or host.endswith("." + h) for h in ok) else None
+
+
+def unmark(t: str) -> str:
+    """Markdown from changelog pages read as text: [label](link) -> label, **bold** and `code` -> plain."""
+    t = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", t)
+    return re.sub(r"\*\*|__|`", "", t)
 
 
 def clean(t: str, n: int) -> str:
@@ -203,8 +211,10 @@ def slug(s: str) -> str:
 def to_event(c):
     found = [m.group(0) for m in NAME_RE.finditer(c["title"] + " " + c["text"])]
     model = next((m for m in found if re.search(r"\d", m)), found[0] if found else c["title"])
+    c = {**c, "title": unmark(c["title"]).strip(" :"), "text": unmark(c["text"])}
     head = c["title"] + " " + c["text"][:300]
-    typ = "retire" if RETIRE_RE.search(head) else "launch" if LAUNCH_RE.search(head) else "retire" if RETIRE_RE.search(c["text"]) else "other"
+    typ = ("retire" if RETIRE_RE.search(head) else "update" if PRICE_RE.search(c["title"]) or (PRICE_RE.search(head) and not LAUNCH_RE.search(head))
+           else "launch" if LAUNCH_RE.search(head) else "retire" if RETIRE_RE.search(c["text"]) else "other")
     extra = {}
     if FEATURE_RE.search(model):
         extra = {"change": "end" if typ == "retire" else "add"}
@@ -216,7 +226,14 @@ def to_event(c):
         "summary": clean(c["text"], 240),
         "status": "auto", "src": None, "url": safe_url(c.get("url")),
     }
-    ev = {**ev, "plain": clean(plain_ko(ev, c["text"], NAME_RE), 300), "plainAuto": True}
+    # the page reads in Korean: a headline and summary written from the official text (no AI service);
+    # the English original stays with the record as the official wording
+    full = clean(c["text"], 2000)
+    cut = full if len(full) <= 420 else full[:420].rsplit(" ", 1)[0].rstrip(" ,.;:") + "…"
+    ev["orig"] = {"title": ev["title"], "summary": cut}
+    ev["summary"] = clean(plain_ko(ev, c["text"], NAME_RE), 300)
+    ev["title"] = clean(title_ko(ev, c["text"]), 120)
+    ev["plainAuto"] = True
     return ev
 
 
@@ -267,6 +284,38 @@ def superseded(data, ev) -> bool:
     return True
 
 
+KEEP_DAYS = 180   # how long a record stays once it is no longer about the current lineup
+GRACE_DAYS = 30   # a retirement stays this long after the date it takes effect
+
+
+def prune(data, today: str) -> list[str]:
+    """Let old records go: anything older than KEEP_DAYS, except the launch of a model still in the lineup (nothing newer
+    in its family) and a retirement whose date is still ahead or only just passed. Returns the ids removed."""
+    t = dt.date.fromisoformat(today)
+    old = (t - dt.timedelta(days=KEEP_DAYS)).isoformat()
+    grace = (t - dt.timedelta(days=GRACE_DAYS)).isoformat()
+    due = {}
+    for u in data.get("upcoming", []):
+        if u.get("src"):
+            due[u["src"]] = max(due.get(u["src"], ""), u["date"])
+
+    def keep(e):
+        if e["date"] >= old:
+            return True
+        if e["type"] == "launch":
+            return not superseded(data, e)
+        if e["type"] == "retire" or e.get("change") == "end":
+            return due.get(e["id"], "") >= grace
+        return False
+    gone = [e["id"] for e in data["events"] if not keep(e)]
+    if gone:
+        g = set(gone)
+        data["events"] = [e for e in data["events"] if e["id"] not in g]
+        for k in g:  # a source entry made for that record alone goes with it
+            data["sources"].pop(k, None)
+    return gone
+
+
 def merge(data, cands):
     added = []
     known = [(e["vendor"], norm(e["model"]), e["date"]) for e in data["events"]]
@@ -287,6 +336,12 @@ def merge(data, cands):
             continue
         if ev["type"] == "launch" and superseded(data, ev):
             continue
+        if ev["type"] == "launch" and any(e["vendor"] == ev["vendor"] and e["type"] == "launch" and _parts(n) == _parts(m)
+                                          for e in data["events"] for n in expand(e["model"]) for m in expand(ev["model"])):
+            # a model launched here before is not launched again: this is a change to it
+            ev["type"] = "update"
+            ev["summary"] = clean(plain_ko({**ev, "title": ev["orig"]["title"]}, ev["orig"]["summary"], NAME_RE), 300)
+            ev["title"] = clean(title_ko({**ev, "title": ev["orig"]["title"]}, ev["orig"]["summary"]), 120)
         while ev["id"] in ids:
             ev["id"] += "x"
         if ev["url"]:
@@ -321,14 +376,14 @@ def notify(added, site_url):
     sent = []
     if not added:
         return sent
-    models = [e for e in added if e["type"] != "feature"]
-    feats = [e for e in added if e["type"] == "feature"]
+    models = [e for e in added if e["type"] in ("launch", "retire")]
+    feats = [e for e in added if e["type"] not in ("launch", "retire")]
     names = lambda es: ", ".join(e["model"] for e in es[:3]) + (f" 외 {len(es) - 3}건" if len(es) > 3 else "")
     lines = [f"• [{e['vendor']}] {e['date']} {e['title']}" for e in models[:10]]
     if feats:  # features in one short line, not one entry each
-        lines.append(f"• 기능 {'추가' if all(e.get('change') != 'end' for e in feats) else '변경'}: {names(feats)}")
+        lines.append(f"• 기능·변경: {names(feats)}")
     body = "\n".join(lines)
-    title = f"새 AI 모델 소식: {names(models)}" + (f" (+기능 {len(feats)}건)" if feats else "") if models else f"기능 추가·변경: {names(feats)}"
+    title = f"새 AI 모델 소식: {names(models)}" + (f" (+기능 {len(feats)}건)" if feats else "") if models else f"기능·가격 변경: {names(feats)}"
     quiet = not models
     if os.environ.get("NTFY_TOPIC"):
         server = os.environ.get("NTFY_SERVER", "https://ntfy.sh").rstrip("/")
@@ -400,6 +455,9 @@ def main():
         print(f"  + {e['date']} [{e['vendor']}] {e['type']}: {e['title']}")
 
     today = dt.datetime.now(KST).date().isoformat()
+    gone = prune(data, today)
+    if gone:
+        print(f"  - let go of {len(gone)} old record(s): {', '.join(gone)}")
     data["upcoming"] = sorted([u for u in data["upcoming"] if u["date"] >= today], key=lambda u: u["date"])
     data["updated"] = today
     data["checked"] = dt.datetime.now(KST).strftime("%Y-%m-%d %H:%M KST")

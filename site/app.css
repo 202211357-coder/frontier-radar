@@ -306,6 +306,8 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
 .it.fx .t{font-size:15px}
 .it.fx .s{-webkit-line-clamp:1;line-clamp:1}
 .ic.fxi{display:grid;place-items:center;filter:none;border-radius:14px;background:color-mix(in srgb,var(--v) 12%,transparent);color:var(--v)}
+.it .orig{margin:0 0 8px;font-size:13px;line-height:1.55;color:var(--mute);word-break:break-word}
+.it .orig .tg{margin-right:4px}
 .it.fx .s2{margin:0 0 8px;font-size:14px;color:var(--mute);line-height:1.6;word-break:keep-all}
 .node.fx{transform:scale(.7);opacity:.75}
 /* model collection */

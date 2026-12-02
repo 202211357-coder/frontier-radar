@@ -10,6 +10,8 @@ const extLink = (u, label, cls = '') => { const s = safeUrl(u); return s ? `<a c
 const VC = {google:'vg', openai:'vo', anthropic:'va'}, VS = ['google','openai','anthropic'];
 const TYPE = {launch:'출시', retire:'지원 중단·퇴역', update:'기타 변경', preview:'프리뷰', feature:'기능 추가·변경'};
 // specialised variants and product features (decision, research, image, voice...) are reported briefly, not as models
+// automatically added records are written in Korean from the official text; the English original is kept and shown on opening
+const origLine = e => e.orig ? `<p class="orig"><span class="tg auto" title="공식 문서를 바탕으로 자동 작성">자동 번역·요약</span> 공식 원문 · <span lang="en">${esc(e.orig.title)}${e.orig.summary && e.orig.summary !== e.orig.title ? ` — ${esc(e.orig.summary)}` : ''}</span></p>` : '';
 const typeLabel = e => e.type === 'feature' ? (e.change === 'end' ? '기능 종료' : '기능 추가') : (TYPE[e.type] || e.type);
 const KIND = {dated:'changelog', rss:'RSS 피드', links:'뉴스 목록'};
 const day = s => new Date(s + 'T00:00:00+09:00');
@@ -100,14 +102,14 @@ function item(e, o = {}) {
     <span class="meta">${o.noVendor ? '' : `<span class="vt">${esc(D.vendors[e.vendor].short)}</span>`}${o.noDate ? '' : `<span class="num">${esc(md(e.date))}</span>`}<span class="tg t-feature">${esc(typeLabel(e))}</span></span>
     <b class="t">${esc(short(e.model))}<span class="chev" aria-hidden="true">›</span></b><p class="s">${esc(e.plain || e.summary)}</p></span>
     <span class="side2">${badge(e)}<button type="button" class="star" data-star="${esc(e.id)}" aria-pressed="${on}" aria-label="${on ? '북마크 해제' : '북마크'}">${STAR}</button></span></summary>
-    <div class="ex"><p class="s2">${esc(e.title)}${e.summary ? ` · ${esc(e.summary)}` : ''}</p><div class="acts">${so ? extLink(so.url, '공식 출처 ↗', 'lnk') : ''}${o.coLink ? `<a class="lnk" href="#${e.vendor}">${esc(D.vendors[e.vendor].short)} 페이지 →</a>` : ''}</div></div></details>`;
+    <div class="ex"><p class="s2">${esc(e.title)}${e.summary && e.summary !== (e.plain || e.summary) ? ` · ${esc(e.summary)}` : ''}</p>${origLine(e)}<div class="acts">${so ? extLink(so.url, '공식 출처 ↗', 'lnk') : ''}${o.coLink ? `<a class="lnk" href="#${e.vendor}">${esc(D.vendors[e.vendor].short)} 페이지 →</a>` : ''}</div></div></details>`;
   const km = keyMetric(e);
   const rows = [['가격', e.price], ['컨텍스트', e.context], ['제공', e.availability]].filter(r => r[1]);
   return `<details class="it ${VC[e.vendor]}${o.icon ? ' has-ic' : ''}" data-id="${esc(e.id)}"><summary>${o.icon ? `<span class="ic${e.type === 'retire' ? ' gone' : ''}">${emblem(e.model, e.vendor, '', e.summary)}</span>` : ''}<span class="tx">
     <span class="meta">${o.noVendor ? '' : `<span class="vt">${esc(D.vendors[e.vendor].short)}</span>`}${o.noDate ? '' : `<span class="num">${esc(md(e.date))}</span>`}<span class="tg t-${esc(e.type)}">${esc(typeLabel(e))}</span></span>
     <b class="t">${esc(e.title)}<span class="chev" aria-hidden="true">›</span></b><p class="s">${esc(e.summary)}</p>${km ? `<span class="km">${esc(km.label)} <b class="num">${esc(km.value)}</b></span>` : ''}</span>
     <span class="side2">${badge(e)}<button type="button" class="star" data-star="${esc(e.id)}" aria-pressed="${on}" aria-label="${on ? '북마크 해제' : '북마크'}">${STAR}</button></span></summary>
-    <div class="ex">${e.plain ? `<p class="plain">${esc(e.plain)}${e.plainAuto ? ' <span class="tg auto" title="공식 문서의 내용으로 자동 작성">자동 작성</span>' : ''}</p>` : ''}<div>${stTag(e)} <span class="num" style="color:var(--mute);font-size:13px">${esc(e.date)} · ${esc(ago(e.date))}</span>${km && km.note ? ` <span class="note" style="display:inline">${esc(km.label)}: ${esc(km.note)}</span>` : ''}</div>
+    <div class="ex">${e.plain ? `<p class="plain">${esc(e.plain)}${e.plainAuto && !e.orig ? ' <span class="tg auto" title="공식 문서의 내용으로 자동 작성">자동 작성</span>' : ''}</p>` : ''}${origLine(e)}<div>${stTag(e)} <span class="num" style="color:var(--mute);font-size:13px">${esc(e.date)} · ${esc(ago(e.date))}</span>${km && km.note ? ` <span class="note" style="display:inline">${esc(km.label)}: ${esc(km.note)}</span>` : ''}</div>
     ${rows.length ? `<dl>${rows.map(r => `<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>` : ''}
     <div class="acts">${so ? extLink(so.url, '공식 출처 ↗', 'lnk') : '<span class="note" style="margin:0">이전 점검 기록 (원문 링크 없음)</span>'}${o.coLink ? `<a class="lnk" href="#${e.vendor}">${esc(D.vendors[e.vendor].short)} 페이지 →</a>` : ''}</div></div></details>`;
 }
@@ -148,8 +150,8 @@ function checkedAgo() {
 function spotItems() {
   const evs = D.events.filter(e => want(e) && e.type === 'launch').sort(byDate);
   const recent = evs.filter(e => diff(e.date) >= -30);
-  // flagships lead the spotlight, newest first; smaller launches follow
-  return (recent.length >= 3 ? recent : evs).slice().sort((a, b) => (!!b.flagship - !!a.flagship) || byDate(a, b)).slice(0, 6);
+  // newest first, so a model the tracker just added leads; on the same day a flagship goes first
+  return (recent.length >= 3 ? recent : evs).slice().sort((a, b) => byDate(a, b) || (!!b.flagship - !!a.flagship)).slice(0, 6);
 }
 function renderSpot() {
   const items = spotItems(), box = $('#spot');

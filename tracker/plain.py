@@ -31,7 +31,7 @@ PLACES = [
     (re.compile(r"\bChatGPT\b"), "ChatGPT"), (re.compile(r"\bCodex\b"), "Codex"), (re.compile(r"Gemini app|Gemini 앱"), "Gemini 앱"),
     (re.compile(r"AI Studio"), "AI Studio"), (re.compile(r"Vertex"), "Vertex AI"), (re.compile(r"Antigravity"), "Antigravity"),
     (re.compile(r"Claude Code"), "Claude Code"), (re.compile(r"claude\.ai|Claude apps?"), "Claude 앱"),
-    (re.compile(r"Bedrock|Amazon Web Services|AWS"), "AWS"), (re.compile(r"\bAPI\b"), "API"),
+    (re.compile(r"Bedrock|Amazon Web Services|AWS"), "AWS"), (re.compile(r"Microsoft Foundry|Azure"), "Microsoft Foundry"), (re.compile(r"\bAPI\b"), "API"),
 ]
 PRICE_RES = [
     re.compile(r"\$(\d+(?:\.\d+)?)\s*(?:per|/)\s*(?:1M|million|MTok|M)\b[^$]{0,60}?input[^$]{0,80}?\$(\d+(?:\.\d+)?)\s*(?:per|/)?[^$.]{0,40}?output", re.I),
@@ -39,6 +39,8 @@ PRICE_RES = [
     re.compile(r"\$(\d+(?:\.\d+)?)\s*/\s*\$(\d+(?:\.\d+)?)\s*(?:per|/)\s*(?:1M|million|MTok)", re.I),
 ]
 CTX_RE = re.compile(r"\b(1M|1 million|one million|[\d,]{3,9}|\d+[Kk])[- ](?:token)[- ]context", re.I)
+SUCCEED_RE = re.compile(r"(?:replaces|replacing|successor to|succeeds|upgrade (?:to|from|over)|migrat\w* from)\s+(?:the\s+)?([A-Za-z][\w.\-]*(?: [A-Za-z0-9][\w.\-]*){0,3})", re.I)
+BEST_RE = re.compile(r"\bmost (?:capable|intelligent|powerful|advanced)\b|\bour (?:best|strongest)\b", re.I)
 REPLACE_RE = re.compile(r"(?:migrat\w* to|recommend\w* (?:migrating to|moving to|using|switching to)|in favou?r of|replaced (?:by|with)|routes? to|switch(?:ing)? to)\s+(?:the\s+)?([A-Za-z][\w.\-]*(?: [A-Za-z0-9][\w.\-]*){0,3})")
 
 # Korean particle after a word that ends in a digit or Latin letter (read aloud the Korean way)
@@ -109,8 +111,19 @@ def plain_ko(ev: dict, text: str, name_re: re.Pattern | None = None) -> str:
     for r, p in PLACES:
         if r.search(text) and p not in places:
             places.append(p)
+    if typ == "launch" and BEST_RE.search(blob):
+        out.append("회사는 지금까지 가장 뛰어난 모델이라고 소개했어요.")
+    succ = SUCCEED_RE.search(text) or (REPLACE_RE.search(text) if typ == "launch" else None)
+    if succ and typ == "launch":
+        cand = succ.group(1)
+        if name_re:
+            mm = name_re.search(cand)
+            cand = mm.group(0) if mm else cand
+        cand = cand.strip(" .,")
+        if cand and cand.lower() not in model.lower() and re.search(r"\d", cand):
+            out.append(f"{cand}의 뒤를 이어요.")
     if places:
-        out.append(f"{', '.join(places[:3])}에서 쓸 수 있어요.")
+        out.append(f"{', '.join(places[:4])}에서 쓸 수 있어요.")
     for r in PRICE_RES:
         m = r.search(text)
         if m:
@@ -126,3 +139,19 @@ def plain_ko(ev: dict, text: str, name_re: re.Pattern | None = None) -> str:
 
 def _iso(m: re.Match) -> str:
     return f"{m.group(3)}-{MONTHS.split('|').index(m.group(1)) + 1:02d}-{int(m.group(2)):02d}"
+
+
+def title_ko(ev: dict, text: str) -> str:
+    """A short Korean headline from the record itself, in place of the source's English title or a bare date."""
+    model, typ = ev["model"], ev["type"]
+    blob = f"{ev.get('title', '')} {text}"
+    if typ == "feature":
+        return f"{model} {'제공 종료' if ev.get('change') == 'end' else '기능 추가'}"
+    if typ == "retire":
+        routing = re.search(r"\brout(e|es|ing)\b", blob, re.I)
+        return f"{model} {'자동 전환' if routing else '지원 중단'} 공지"
+    if typ == "update":
+        return f"{model} {'가격 변경' if re.search(r'pric', blob, re.I) else '변경 사항'}"
+    if re.search(r"\b(preview|experimental|beta)\b", blob, re.I):
+        return f"{model} 미리보기 공개"
+    return f"{model} 출시"
