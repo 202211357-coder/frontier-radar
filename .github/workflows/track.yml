@@ -78,13 +78,13 @@ jobs:
         run: sleep 15
       - id: deploy
         continue-on-error: true
-        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
       - name: Wait before retrying the deploy
         if: steps.deploy.outcome == 'failure'
         run: sleep 45
       - id: deploy-retry
         if: steps.deploy.outcome == 'failure'
-        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
 
   # A short, low-priority phone alert when tracking or the site deploy fails (GitHub's failure emails are off).
   # The ntfy topic stays a secret: it is passed in the environment, never written into the command or the log.
