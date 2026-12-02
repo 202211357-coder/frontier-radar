@@ -58,6 +58,10 @@
   "g-gemini-4-carbon-1201": {
    "title": "Gemini 4 Carbon and Gemini 4 Argon standard pricing:",
    "url": "https://aistudio.google.com/docs/changelog"
+  },
+  "o-chatgpt-dots-1202": {
+   "title": "Bringing dots to more people in ChatGPT",
+   "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt"
   }
  },
  "events": [
@@ -341,6 +345,23 @@
     "title": "Gemini 4 Carbon and Gemini 4 Argon standard pricing",
     "summary": "The introductory pricing period for Gemini 4 Carbon (gemini-4-carbon) and Gemini 4 Argon (gemini-4-argon) ended on November 30."
    }
+  },
+  {
+   "id": "o-chatgpt-dots-1202",
+   "date": "2026-12-02",
+   "vendor": "openai",
+   "type": "feature",
+   "change": "add",
+   "model": "ChatGPT dots",
+   "title": "ChatGPT dots 기능 추가",
+   "summary": "OpenAI가 ChatGPT dots 기능을 더 많은 사용자에게 열었어요. 대상 요금제는 Plus예요.",
+   "status": "auto",
+   "src": "o-chatgpt-dots-1202",
+   "orig": {
+    "title": "Bringing dots to more people in ChatGPT",
+    "summary": "Bringing dots to more people in ChatGPT. Dots are now available with ChatGPT Plus worldwide. Get a proactive assistant that handles everyday tasks, works across your apps, and helps at home and at work."
+   },
+   "plainAuto": true
   }
  ],
  "upcoming": [],
@@ -1027,7 +1048,7 @@
    7.5
   ]
  ],
- "checked": "2026-12-03 00:15 KST",
+ "checked": "2026-12-03 01:16 KST",
  "errors": [],
  "watch": [
   {
@@ -1095,6 +1116,16 @@
   }
  ],
  "alerts": [
+  {
+   "at": "2026-12-03 01:16 KST",
+   "count": 1,
+   "channels": [
+    "ntfy"
+   ],
+   "items": [
+    "o-chatgpt-dots-1202"
+   ]
+  },
   {
    "at": "2026-12-02 03:07 KST",
    "count": 1,
