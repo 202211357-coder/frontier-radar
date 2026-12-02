@@ -79,9 +79,17 @@ def plain_ko(ev: dict, text: str, name_re: re.Pattern | None = None) -> str:
     model, typ = ev["model"], ev["type"]
     blob = f"{ev.get('title', '')} {text}"
     out = []
-    if typ == "feature":  # a specialised variant or product feature: one short sentence
-        end = ev.get("change") == "end"
-        return f"{vendor}{ga} {model} {'제공 종료 일정을 알렸어요' if end else '기능을 추가했어요'}."
+    if typ == "feature":  # a specialised variant or product feature: a short sentence, and where it can be used
+        if ev.get("change") == "end":
+            return f"{vendor}{ga} {model} 제공 종료 일정을 알렸어요."
+        wider = re.search(r"\bmore (people|users)\b|\beveryone\b|\ball (users|plans)\b|\bfree users\b|\bexpand", ev.get("orig", {}).get("title") or ev.get("title", ""), re.I)
+        out.append(f"{vendor}{ga} {model} 기능을 {'더 많은 사용자에게 열었어요' if wider else '추가했어요'}.")
+        if re.search(r"\b(mobile|iOS|Android)\b", blob, re.I):
+            out.append("모바일 앱에서도 쓸 수 있어요.")
+        plans = [p for p in ("Free", "Go", "Plus", "Pro", "Business", "Team", "Enterprise", "Edu") if re.search(rf"\b{p}\b", text)]
+        if plans:
+            out.append(f"대상 요금제는 {', '.join(plans)}예요.")
+        return " ".join(out)
     if typ == "retire":
         routing = re.search(r"\brout(e|es|ing)\b", blob, re.I)
         out.append(f"{vendor}{ga} {model} {'자동 전환(라우팅)' if routing else '지원 중단'} 일정을 알렸어요.")

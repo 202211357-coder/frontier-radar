@@ -191,10 +191,25 @@ def _model_in(text: str) -> bool:
     return any(re.search(r"\d", m.group(0)) for m in NAME_RE.finditer(text))
 
 
+# product features announced in the companies' own news (no model name): "Bringing dots to more people in ChatGPT",
+# "Introducing ChatGPT Pulse", "Codex is now available in ...". Customer stories in the same feeds are left out.
+PRODUCT_RE = re.compile(r"\b(ChatGPT|Codex|Sora|Operator|Atlas|Gemini(?: app| CLI| Code Assist| Live)?|NotebookLM|AI Studio|Antigravity|Jules|Flow|"
+                        r"Claude(?: Code| for \w+| app)?|Claude\.ai)\b")
+FEATURE_TITLE_RE = re.compile(r"^(introducing|bringing|meet|announcing|launching|new in)\b|\b(is|are) now (available|live|rolling out)\b"
+                              r"|\brolling out\b|\bcomes? to\b|\bnow (in|on) \w|\bexpands? (to|in)\b", re.I)
+STORY_RE = re.compile(r"^how\b|\b(uses?|using|builds?|built|powers?|helps?|scales?|transforms?|case study|customers?|partners? with|partnership)\b", re.I)
+
+
+def product_news(c) -> bool:
+    t = c["title"]
+    return bool(c["source"] in ("openai-news", "google-ai", "deepmind", "anthropic-news") and PRODUCT_RE.search(t)
+                and FEATURE_TITLE_RE.search(t) and not STORY_RE.search(t))
+
+
 def relevant(c) -> bool:
     if c["source"] in ("openai-news", "google-ai", "deepmind", "anthropic-news"):
         # news feeds carry customer stories that mention models: the title itself must announce something
-        return bool(_model_in(c["title"]) and ACTION_RE.search(c["title"]))
+        return bool(_model_in(c["title"]) and ACTION_RE.search(c["title"])) or product_news(c)
     head = c["title"] + " " + c["text"][:400]
     return bool(_model_in(head) and ACTION_RE.search(head))
 
@@ -208,7 +223,31 @@ def slug(s: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")[:48]
 
 
+def feature_name(title: str) -> str:
+    """What a product announcement is about: 'Bringing dots to more people in ChatGPT' -> 'ChatGPT dots'."""
+    t = unmark(title).strip(" .:")
+    m = re.match(r"(?:introducing|bringing|meet|announcing|launching|new in)\s+(.+?)(?:\s+(?:to|in|on|with|across)\b|[:—–-]|$)", t, re.I)
+    name = (m.group(1) if m else re.split(r"\s+(?:is|are|comes?|expands?|now|rolling)\b", t, maxsplit=1, flags=re.I)[0]).strip(" .,:")
+    name = re.sub(r"^(the|a|an)\s+", "", name, flags=re.I)
+    prod = PRODUCT_RE.search(t)
+    if prod and prod.group(0).lower() not in name.lower():
+        name = f"{prod.group(0)} {name}"
+    return name[:60] or t[:60]
+
+
 def to_event(c):
+    if not _model_in(c["title"]) and product_news(c):  # a product feature, not a model
+        c = {**c, "title": unmark(c["title"]).strip(" :"), "text": unmark(c["text"])}
+        name = feature_name(c["title"])
+        ev = {"id": f"{c['vendor'][0]}-{slug(name)}-{c['date'][5:].replace('-', '')}", "date": c["date"], "vendor": c["vendor"],
+              "type": "feature", "change": "add", "model": clean(name, 80), "title": clean(c["title"], 120), "summary": clean(c["text"], 240),
+              "status": "auto", "src": None, "url": safe_url(c.get("url"))}
+        full = clean(c["text"], 2000)
+        ev["orig"] = {"title": ev["title"], "summary": full if len(full) <= 420 else full[:420].rsplit(" ", 1)[0].rstrip(" ,.;:") + "…"}
+        ev["summary"] = clean(plain_ko(ev, c["title"] + ". " + c["text"], NAME_RE), 300)
+        ev["title"] = clean(title_ko(ev, c["text"]), 120)
+        ev["plainAuto"] = True
+        return ev
     found = [m.group(0) for m in NAME_RE.finditer(c["title"] + " " + c["text"])]
     model = next((m for m in found if re.search(r"\d", m)), found[0] if found else c["title"])
     c = {**c, "title": unmark(c["title"]).strip(" :"), "text": unmark(c["text"])}
