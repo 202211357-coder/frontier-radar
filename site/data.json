@@ -74,6 +74,10 @@
   "g-gemini-4-argon-1201": {
    "title": "Gemini 4 Argon deprecation:",
    "url": "https://aistudio.google.com/docs/changelog"
+  },
+  "g-gemini-mid-1204": {
+   "title": "Introducing mid-conversation instructions in the Gemini API",
+   "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-api-mid-conversation-updates/"
   }
  },
  "events": [
@@ -422,6 +426,23 @@
    "orig": {
     "title": "Gemini 4 Argon deprecation",
     "summary": "Gemini 4 Argon deprecation: gemini-4-argon is deprecated. Effective December 15, 2026, Gemini 4 Argon will no longer be available to select in Google AI Studio. All API requests to gemini-4-argon will automatically route to gemini-4-carbon at Gemini 4 Carbon rates. Both models share the same API schema and rate limits, so existing integrations keep working. Standard, Batch, Flex, and Priority rates also match ($4.00…"
+   },
+   "plainAuto": true
+  },
+  {
+   "id": "g-gemini-mid-1204",
+   "date": "2026-12-04",
+   "vendor": "google",
+   "type": "feature",
+   "change": "add",
+   "model": "Gemini mid",
+   "title": "Gemini mid 기능 추가",
+   "summary": "구글이 Gemini mid 기능을 추가했어요.",
+   "status": "auto",
+   "src": "g-gemini-mid-1204",
+   "orig": {
+    "title": "Introducing mid-conversation instructions in the Gemini API",
+    "summary": "Introducing mid-conversation instructions in the Gemini API. Update system instructions and tools mid-conversation while preserving your prompt cache."
    },
    "plainAuto": true
   }
@@ -1118,7 +1139,7 @@
    7.5
   ]
  ],
- "checked": "2026-12-04 00:18 KST",
+ "checked": "2026-12-04 03:07 KST",
  "errors": [],
  "watch": [
   {
@@ -1128,7 +1149,7 @@
    "kind": "dated",
    "url": "https://aistudio.google.com/docs/changelog",
    "ok": true,
-   "items": 375
+   "items": 376
   },
   {
    "id": "claude-rn",
@@ -1186,6 +1207,16 @@
   }
  ],
  "alerts": [
+  {
+   "at": "2026-12-04 03:07 KST",
+   "count": 1,
+   "channels": [
+    "ntfy"
+   ],
+   "items": [
+    "g-gemini-mid-1204"
+   ]
+  },
   {
    "at": "2026-12-03 06:07 KST",
    "count": 1,
