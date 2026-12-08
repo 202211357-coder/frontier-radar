@@ -78,6 +78,10 @@
   "g-gemini-mid-1204": {
    "title": "Introducing mid-conversation instructions in the Gemini API",
    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-api-mid-conversation-updates/"
+  },
+  "g-gemini-nano-banana-3-1208": {
+   "title": "Gemini Nano Banana 3 (gemini-nano-banana-3) generally available (GA):",
+   "url": "https://aistudio.google.com/docs/changelog"
   }
  },
  "events": [
@@ -443,6 +447,22 @@
    "orig": {
     "title": "Introducing mid-conversation instructions in the Gemini API",
     "summary": "Introducing mid-conversation instructions in the Gemini API. Update system instructions and tools mid-conversation while preserving your prompt cache."
+   },
+   "plainAuto": true
+  },
+  {
+   "id": "g-gemini-nano-banana-3-1208",
+   "date": "2026-12-08",
+   "vendor": "google",
+   "type": "launch",
+   "model": "gemini-nano-banana-3",
+   "title": "gemini-nano-banana-3 출시",
+   "summary": "구글이 새로 낸 빠르고 저렴한 모델이에요. API에서 쓸 수 있어요.",
+   "status": "auto",
+   "src": "g-gemini-nano-banana-3-1208",
+   "orig": {
+    "title": "Gemini Nano Banana 3 (gemini-nano-banana-3) generally available (GA)",
+    "summary": "Gemini Nano Banana 3 (gemini-nano-banana-3) generally available (GA): Released Gemini Nano Banana 3 (gemini-nano-banana-3) on the paid tier (no Free tier) for image generation and editing with the Interactions API and generateContent. Key additions include:"
    },
    "plainAuto": true
   }
@@ -1139,7 +1159,7 @@
    7.5
   ]
  ],
- "checked": "2026-12-09 00:07 KST",
+ "checked": "2026-12-09 03:07 KST",
  "errors": [],
  "watch": [
   {
@@ -1149,7 +1169,7 @@
    "kind": "dated",
    "url": "https://aistudio.google.com/docs/changelog",
    "ok": true,
-   "items": 377
+   "items": 387
   },
   {
    "id": "claude-rn",
@@ -1158,7 +1178,7 @@
    "kind": "dated",
    "url": "https://platform.claude.com/docs/en/release-notes/overview",
    "ok": true,
-   "items": 405
+   "items": 408
   },
   {
    "id": "openai-rn",
@@ -1207,6 +1227,16 @@
   }
  ],
  "alerts": [
+  {
+   "at": "2026-12-09 03:07 KST",
+   "count": 1,
+   "channels": [
+    "ntfy"
+   ],
+   "items": [
+    "g-gemini-nano-banana-3-1208"
+   ]
+  },
   {
    "at": "2026-12-04 03:07 KST",
    "count": 1,
