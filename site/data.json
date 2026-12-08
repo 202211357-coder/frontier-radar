@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08",
+ "updated": "2026-12-09",
  "schedule": "3시간마다 자동 점검",
  "vendors": {
   "google": {
@@ -1139,7 +1139,7 @@
    7.5
   ]
  ],
- "checked": "2026-12-08 21:07 KST",
+ "checked": "2026-12-09 00:07 KST",
  "errors": [],
  "watch": [
   {
@@ -1158,7 +1158,7 @@
    "kind": "dated",
    "url": "https://platform.claude.com/docs/en/release-notes/overview",
    "ok": true,
-   "items": 404
+   "items": 405
   },
   {
    "id": "openai-rn",
