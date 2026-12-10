@@ -82,6 +82,14 @@
   "g-gemini-nano-banana-3-1208": {
    "title": "Gemini Nano Banana 3 (gemini-nano-banana-3) generally available (GA):",
    "url": "https://aistudio.google.com/docs/changelog"
+  },
+  "g-gemini-transcribe-1-1210": {
+   "title": "Gemini Transcribe 1 (gemini-transcribe-1):",
+   "url": "https://aistudio.google.com/docs/changelog"
+  },
+  "g-gemini-transcribe-live-1-1210": {
+   "title": "Gemini Transcribe Live 1 (gemini-transcribe-live-1):",
+   "url": "https://aistudio.google.com/docs/changelog"
   }
  },
  "events": [
@@ -463,6 +471,40 @@
    "orig": {
     "title": "Gemini Nano Banana 3 (gemini-nano-banana-3) generally available (GA)",
     "summary": "Gemini Nano Banana 3 (gemini-nano-banana-3) generally available (GA): Released Gemini Nano Banana 3 (gemini-nano-banana-3) on the paid tier (no Free tier) for image generation and editing with the Interactions API and generateContent. Key additions include:"
+   },
+   "plainAuto": true
+  },
+  {
+   "id": "g-gemini-transcribe-1-1210",
+   "date": "2026-12-10",
+   "vendor": "google",
+   "type": "feature",
+   "change": "add",
+   "model": "gemini-transcribe-1",
+   "title": "gemini-transcribe-1 기능 추가",
+   "summary": "구글이 gemini-transcribe-1 기능을 추가했어요.",
+   "status": "auto",
+   "src": "g-gemini-transcribe-1-1210",
+   "orig": {
+    "title": "Gemini Transcribe 1 (gemini-transcribe-1)",
+    "summary": "Gemini Transcribe 1 (gemini-transcribe-1): Released Gemini Transcribe 1 on the Interactions API and generateContent API as a drop-in upgrade from gemini-3.5-transcribe. Supports up to 8 hours of audio and word-level timestamps, 8-speaker diarization (up to 15 minutes), 1,000-term custom vocabulary, up to 93 languages, and Smart transcription with voice editing (source_text). Paid-tier pricing is 37% lower than…"
+   },
+   "plainAuto": true
+  },
+  {
+   "id": "g-gemini-transcribe-live-1-1210",
+   "date": "2026-12-10",
+   "vendor": "google",
+   "type": "feature",
+   "change": "add",
+   "model": "gemini-transcribe-live-1",
+   "title": "gemini-transcribe-live-1 기능 추가",
+   "summary": "구글이 gemini-transcribe-live-1 기능을 추가했어요.",
+   "status": "auto",
+   "src": "g-gemini-transcribe-live-1-1210",
+   "orig": {
+    "title": "Gemini Transcribe Live 1 (gemini-transcribe-live-1)",
+    "summary": "Gemini Transcribe Live 1 (gemini-transcribe-live-1): Released Gemini Transcribe Live 1 on the Gemini Live API as a drop-in upgrade from gemini-3.5-transcribe-live. Delivers lower turn-taking latency, improved 8 kHz (audio/pcm;rate=8000) and 16 kHz (audio/pcm;rate=16000) telephony and noisy-environment accuracy, 1,000-term custom vocabulary, 88 languages, and Smart transcription with multi-turn voice editing across…"
    },
    "plainAuto": true
   }
@@ -1159,7 +1201,7 @@
    7.5
   ]
  ],
- "checked": "2026-12-11 00:07 KST",
+ "checked": "2026-12-11 03:07 KST",
  "errors": [],
  "watch": [
   {
@@ -1169,7 +1211,7 @@
    "kind": "dated",
    "url": "https://aistudio.google.com/docs/changelog",
    "ok": true,
-   "items": 388
+   "items": 391
   },
   {
    "id": "claude-rn",
@@ -1227,6 +1269,17 @@
   }
  ],
  "alerts": [
+  {
+   "at": "2026-12-11 03:07 KST",
+   "count": 2,
+   "channels": [
+    "ntfy"
+   ],
+   "items": [
+    "g-gemini-transcribe-1-1210",
+    "g-gemini-transcribe-live-1-1210"
+   ]
+  },
   {
    "at": "2026-12-09 03:07 KST",
    "count": 1,
