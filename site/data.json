@@ -90,6 +90,10 @@
   "g-gemini-transcribe-live-1-1210": {
    "title": "Gemini Transcribe Live 1 (gemini-transcribe-live-1):",
    "url": "https://aistudio.google.com/docs/changelog"
+  },
+  "o-gpt-6-3-astra-1211": {
+   "title": "We’re introducing GPT-6.3 Astra in the OpenAI API for demanding work such as coding, analysis, and research.",
+   "url": "https://help.openai.com/en/articles/9624314-model-release-notes"
   }
  },
  "events": [
@@ -505,6 +509,22 @@
    "orig": {
     "title": "Gemini Transcribe Live 1 (gemini-transcribe-live-1)",
     "summary": "Gemini Transcribe Live 1 (gemini-transcribe-live-1): Released Gemini Transcribe Live 1 on the Gemini Live API as a drop-in upgrade from gemini-3.5-transcribe-live. Delivers lower turn-taking latency, improved 8 kHz (audio/pcm;rate=8000) and 16 kHz (audio/pcm;rate=16000) telephony and noisy-environment accuracy, 1,000-term custom vocabulary, 88 languages, and Smart transcription with multi-turn voice editing across…"
+   },
+   "plainAuto": true
+  },
+  {
+   "id": "o-gpt-6-3-astra-1211",
+   "date": "2026-12-11",
+   "vendor": "openai",
+   "type": "launch",
+   "model": "GPT-6.3 Astra",
+   "title": "GPT-6.3 Astra 출시",
+   "summary": "OpenAI가 새로 낸 최상위 모델이에요. API에서 쓸 수 있어요.",
+   "status": "auto",
+   "src": "o-gpt-6-3-astra-1211",
+   "orig": {
+    "title": "We’re introducing GPT-6.3 Astra in the OpenAI API for demanding work such as coding, analysis, and research.",
+    "summary": "We’re introducing GPT-6.3 Astra in the OpenAI API for demanding work such as coding, analysis, and research."
    },
    "plainAuto": true
   }
@@ -1201,7 +1221,7 @@
    7.5
   ]
  ],
- "checked": "2026-12-12 03:07 KST",
+ "checked": "2026-12-12 06:07 KST",
  "errors": [],
  "watch": [
   {
@@ -1229,7 +1249,7 @@
    "kind": "dated",
    "url": "https://help.openai.com/en/articles/9624314-model-release-notes",
    "ok": true,
-   "items": 194
+   "items": 197
   },
   {
    "id": "openai-news",
@@ -1269,6 +1289,16 @@
   }
  ],
  "alerts": [
+  {
+   "at": "2026-12-12 06:07 KST",
+   "count": 1,
+   "channels": [
+    "ntfy"
+   ],
+   "items": [
+    "o-gpt-6-3-astra-1211"
+   ]
+  },
   {
    "at": "2026-12-11 03:07 KST",
    "count": 2,
