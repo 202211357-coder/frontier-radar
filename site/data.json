@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11",
+ "updated": "2026-12-12",
  "schedule": "3시간마다 자동 점검",
  "vendors": {
   "google": {
@@ -1201,7 +1201,7 @@
    7.5
   ]
  ],
- "checked": "2026-12-11 21:07 KST",
+ "checked": "2026-12-12 00:07 KST",
  "errors": [],
  "watch": [
   {
@@ -1211,7 +1211,7 @@
    "kind": "dated",
    "url": "https://aistudio.google.com/docs/changelog",
    "ok": true,
-   "items": 391
+   "items": 392
   },
   {
    "id": "claude-rn",
