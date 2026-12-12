@@ -1221,7 +1221,7 @@
    7.5
   ]
  ],
- "checked": "2026-12-12 06:07 KST",
+ "checked": "2026-12-12 09:07 KST",
  "errors": [],
  "watch": [
   {
@@ -1249,7 +1249,7 @@
    "kind": "dated",
    "url": "https://help.openai.com/en/articles/9624314-model-release-notes",
    "ok": true,
-   "items": 197
+   "items": 200
   },
   {
    "id": "openai-news",
