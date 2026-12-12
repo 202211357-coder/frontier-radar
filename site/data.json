@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12",
+ "updated": "2026-12-13",
  "schedule": "3시간마다 자동 점검",
  "vendors": {
   "google": {
@@ -1221,7 +1221,7 @@
    7.5
   ]
  ],
- "checked": "2026-12-12 21:07 KST",
+ "checked": "2026-12-13 00:07 KST",
  "errors": [],
  "watch": [
   {
