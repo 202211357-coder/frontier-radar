@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15",
+ "updated": "2026-12-16",
  "schedule": "3시간마다 자동 점검",
  "vendors": {
   "google": {
@@ -529,15 +529,7 @@
    "plainAuto": true
   }
  ],
- "upcoming": [
-  {
-   "date": "2026-12-15",
-   "vendor": "google",
-   "title": "Gemini 4 Argon 변경 적용",
-   "detail": "구글이 Gemini 4 Argon 자동 전환(라우팅) 일정을 알렸어요. 적용일은 2026년 12월 15일이에요. 쓰고 있다면 gemini-4-c",
-   "src": "g-gemini-4-argon-1201"
-  }
- ],
+ "upcoming": [],
  "flagships": [
   {
    "vendor": "anthropic",
@@ -1221,7 +1213,7 @@
    7.5
   ]
  ],
- "checked": "2026-12-15 21:07 KST",
+ "checked": "2026-12-16 00:07 KST",
  "errors": [],
  "watch": [
   {
