@@ -1748,7 +1748,7 @@
    7.5
   ]
  ],
- "checked": "2026-12-17 00:07 KST",
+ "checked": "2026-12-17 03:07 KST",
  "errors": [],
  "watch": [
   {
@@ -1767,7 +1767,7 @@
    "kind": "dated",
    "url": "https://platform.claude.com/docs/en/release-notes/overview",
    "ok": true,
-   "items": 431
+   "items": 436
   },
   {
    "id": "openai-rn",
@@ -1812,7 +1812,7 @@
    "kind": "links",
    "url": "https://www.anthropic.com/news",
    "ok": true,
-   "items": 29
+   "items": 30
   }
  ],
  "alerts": [
