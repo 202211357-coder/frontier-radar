@@ -126,6 +126,14 @@
   "terra61": {
    "title": "Introducing GPT-6.1 Terra",
    "url": "https://openai.com/index/introducing-gpt-6-1-terra"
+  },
+  "g-gemini-live-1-1216": {
+   "title": "Gemini Live 1 (gemini-live-1) generally available (GA):",
+   "url": "https://aistudio.google.com/docs/changelog"
+  },
+  "g-gemini-live-duplex-1-1216": {
+   "title": "Gemini Live Duplex 1 (gemini-live-duplex-1):",
+   "url": "https://aistudio.google.com/docs/changelog"
   }
  },
  "events": [
@@ -591,6 +599,40 @@
    "orig": {
     "title": "Gemini 4 Argon deprecation",
     "summary": "Gemini 4 Argon deprecation: gemini-4-argon is deprecated and is no longer available to select in Google AI Studio. Effective December 15, 2026, API requests to gemini-4-argon from existing projects automatically route to gemini-4-carbon at Gemini 4 Carbon rates. New projects cannot call gemini-4-argon. Update your model string to gemini-4-carbon, or use gemini-4-neon for faster responses. Review the Gemini 4 Carbon…"
+   },
+   "plainAuto": true
+  },
+  {
+   "id": "g-gemini-live-1-1216",
+   "date": "2026-12-16",
+   "vendor": "google",
+   "type": "feature",
+   "change": "add",
+   "model": "gemini-live-1",
+   "title": "gemini-live-1 기능 추가",
+   "summary": "구글이 gemini-live-1 기능을 추가했어요. 대상 요금제는 Free예요.",
+   "status": "auto",
+   "src": "g-gemini-live-1-1216",
+   "orig": {
+    "title": "Gemini Live 1 (gemini-live-1) generally available (GA)",
+    "summary": "Gemini Live 1 (gemini-live-1) generally available (GA): Released Gemini Live 1, our production real-time conversational audio and video model on both the Free and Paid tiers. Serves on both the Live Interactions API (WebRTC and WebSocket) and BidiGenerateContent (WebSocket). Delivers stronger multi-step tool completion, smoother spoken narration during background reasoning, consistent voice stability across long…"
+   },
+   "plainAuto": true
+  },
+  {
+   "id": "g-gemini-live-duplex-1-1216",
+   "date": "2026-12-16",
+   "vendor": "google",
+   "type": "feature",
+   "change": "add",
+   "model": "gemini-live-duplex-1",
+   "title": "gemini-live-duplex-1 기능 추가",
+   "summary": "구글이 gemini-live-duplex-1 기능을 추가했어요. 대상 요금제는 Free예요.",
+   "status": "auto",
+   "src": "g-gemini-live-duplex-1-1216",
+   "orig": {
+    "title": "Gemini Live Duplex 1 (gemini-live-duplex-1)",
+    "summary": "Gemini Live Duplex 1 (gemini-live-duplex-1): Released Gemini Live Duplex 1 on v1beta via the Live Interactions API (WebRTC and WebSocket only; available on both the Free and Paid tiers with tiered concurrent-session caps, not for always-on applications). Listens, sees live 1 FPS camera or screen video, thinks asynchronously, and speaks on one continuous full-duplex timeline with natural backchannels and smooth…"
    },
    "plainAuto": true
   }
@@ -1748,7 +1790,7 @@
    7.5
   ]
  ],
- "checked": "2026-12-17 03:07 KST",
+ "checked": "2026-12-17 06:07 KST",
  "errors": [],
  "watch": [
   {
@@ -1758,7 +1800,7 @@
    "kind": "dated",
    "url": "https://aistudio.google.com/docs/changelog",
    "ok": true,
-   "items": 399
+   "items": 402
   },
   {
    "id": "claude-rn",
@@ -1816,6 +1858,17 @@
   }
  ],
  "alerts": [
+  {
+   "at": "2026-12-17 06:07 KST",
+   "count": 2,
+   "channels": [
+    "ntfy"
+   ],
+   "items": [
+    "g-gemini-live-1-1216",
+    "g-gemini-live-duplex-1-1216"
+   ]
+  },
   {
    "at": "2026-12-16 21:07 KST",
    "count": 1,
