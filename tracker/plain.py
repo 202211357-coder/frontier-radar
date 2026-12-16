@@ -73,6 +73,23 @@ def _kdate(m: re.Match) -> str:
     return f"{m.group(3)}년 {MONTHS.split('|').index(m.group(1)) + 1}월 {int(m.group(2))}일"
 
 
+# well-known benchmarks with a percentage score written next to them in an announcement: "78.2% on SWE-bench Verified",
+# "SWE-bench Verified: 78.2%", "Terminal-Bench 2.0 (64.1%)"
+BENCH_NAMES = (r"SWE-bench(?: Verified| Pro| Multilingual)?|Terminal-Bench(?:[ -]\d[\d.]*)?|FrontierCode(?: v?\d[\d.]*)?|CursorBench(?: \d[\d.]*)?"
+               r"|GPQA(?: Diamond)?|Humanity's Last Exam|HLE(?:-Diamond)?|OSWorld(?:[ -]\d[\d.]*)?(?: \(partial\))?|AutomationBench|BrowseComp"
+               r"|τ2?-bench|Tau2?-bench|ARC-AGI(?:-\d)?|AIME \d{4}|MMLU(?:-Pro)?|LiveCodeBench(?: v\d)?|Aider Polyglot")
+BENCH_RES = [re.compile(rf"({BENCH_NAMES})\D{{0,25}}?(\d{{1,3}}(?:\.\d+)?)\s?%"), re.compile(rf"(\d{{1,3}}(?:\.\d+)?)\s?% on (?:the )?({BENCH_NAMES})")]
+
+
+def bench(text: str) -> dict:
+    out = {}
+    for m in BENCH_RES[0].finditer(text):
+        out.setdefault(m.group(1).strip(), float(m.group(2)))
+    for m in BENCH_RES[1].finditer(text):
+        out.setdefault(m.group(2).strip(), float(m.group(1)))
+    return {k: v for k, v in out.items() if 0 < v <= 100}
+
+
 def facts(text: str) -> dict:
     """Price per 1M tokens (input, output) and context window, when the official text states them."""
     out = {}
@@ -85,6 +102,9 @@ def facts(text: str) -> dict:
     if c:
         n = c.group(1).replace(",", "").lower()
         out["ctx"] = "1M" if n in ("1m", "1 million", "one million", "1000000", "1048576") else n.upper() if n.endswith("k") else n
+    b = bench(text)
+    if b:
+        out["bench"] = b
     return out
 
 

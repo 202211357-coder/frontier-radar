@@ -307,6 +307,8 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
 .kr b{font-size:15px;font-weight:700;word-break:keep-all;padding:4px 10px;border-radius:12px;justify-self:start}
 .kr b.win{background:color-mix(in srgb,var(--v) 14%,transparent);color:var(--v)}
 @media(max-width:640px){.kr{grid-template-columns:minmax(0,.9fr) minmax(0,1fr) minmax(0,1fr);gap:6px}.kr b{font-size:13px;padding:3px 6px}}
+.tg.mix{--v:#b7791f;font-size:11px;padding:1px 6px;margin-left:4px;vertical-align:1px}
+h3.bk{margin:14px 0 4px;font-size:13px;color:var(--mute);letter-spacing:.02em}
 /* features: specialised variants and product changes, one short line each */
 .tg.t-feature{--v:#8a6cf0}
 .it.fx>summary{padding-top:9px;padding-bottom:9px}
