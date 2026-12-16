@@ -261,6 +261,13 @@ function scoresOf(o) {
 }
 function benchPanel(A, B) {
   const sa = scoresOf(A), sb = scoresOf(B), na = esc(nm(A.m)), nb = esc(nm(B.m));
+  // where one table measured both, its two numbers win over each model's own figures
+  D.benchTables.forEach((t, ti) => {
+    const ia = t.models.findIndex(x => x[0] === A.m), ib = t.models.findIndex(x => x[0] === B.m); if (ia < 0 || ib < 0) return;
+    t.rows.forEach(r => { const va = r[2][ia], vb = r[2][ib]; if (va == null || vb == null) return; const k = r[0].trim();
+      const ca = sa.get(k), cb = sb.get(k); if (ca && cb && ca.t === cb.t) return;
+      sa.set(k, {v: +va, unit: r[1], t: ti, own: true, label: t.label}); sb.set(k, {v: +vb, unit: r[1], t: ti, own: true, label: t.label}); });
+  });
   const common = [...sa.keys()].filter(k => sb.has(k) && sa.get(k).unit === sb.get(k).unit);
   if (!common.length) {
     const has = (s, n) => s.size ? `${n}: ${[...s.keys()].slice(0, 6).map(esc).join(', ')}${s.size > 6 ? ' 외' : ''}` : `${n}: 아직 기록된 회사 발표 점수가 없어요`;

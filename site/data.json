@@ -102,6 +102,30 @@
   "g-gemini-4-argon-1215": {
    "title": "Gemini 4 Argon deprecation:",
    "url": "https://aistudio.google.com/docs/changelog"
+  },
+  "astra63": {
+   "title": "Introducing GPT-6.3 Astra",
+   "url": "https://openai.com/index/introducing-gpt-6-3-astra"
+  },
+  "hydrogen": {
+   "title": "Introducing Gemini 4 Hydrogen",
+   "url": "https://deepmind.google/blog/introducing-gemini-4-hydrogen/"
+  },
+  "haiku55": {
+   "title": "Introducing Claude Haiku 5.5",
+   "url": "https://www.anthropic.com/news/claude-haiku-5-5"
+  },
+  "sonnet55": {
+   "title": "Introducing Claude Sonnet 5.5",
+   "url": "https://www.anthropic.com/news/claude-sonnet-5-5"
+  },
+  "gpt6sol": {
+   "title": "Introducing GPT-6 Sol and Luna",
+   "url": "https://openai.com/index/introducing-gpt-6-sol-and-luna"
+  },
+  "terra61": {
+   "title": "Introducing GPT-6.1 Terra",
+   "url": "https://openai.com/index/introducing-gpt-6-1-terra"
   }
  },
  "events": [
@@ -796,7 +820,7 @@
    "id": "t-fable",
    "label": "Anthropic 발표 · Fable 5.2",
    "src": "fable52",
-   "note": "표기 없으면 각 모델 최고 effort. 페이지 텍스트에서 열 순서를 재구성. FrontierCode의 Carbon은 Medium effort.",
+   "note": "표기 없으면 각 모델 최고 effort. 페이지 텍스트에서 열 순서를 재구성. FrontierCode의 Carbon은 Medium effort. Mythos 5.2는 같은 표에 따로 적힌 세 항목(Terminal-Bench-Science, CyScenarioBench, CVE Rediscovery)만 넣었어요.",
    "models": [
     [
      "Claude Fable 5.2",
@@ -817,6 +841,10 @@
     [
      "Gemini 4 Carbon",
      "google"
+    ],
+    [
+     "Claude Mythos 5.2",
+     "anthropic"
     ]
    ],
    "rows": [
@@ -828,7 +856,8 @@
       32.4,
       45.5,
       42.8,
-      41.1
+      41.1,
+      null
      ]
     ],
     [
@@ -839,7 +868,8 @@
       56.3,
       62.3,
       65.5,
-      61.2
+      61.2,
+      null
      ]
     ],
     [
@@ -850,7 +880,8 @@
       31.4,
       42.5,
       41.4,
-      53.9
+      53.9,
+      null
      ]
     ],
     [
@@ -861,18 +892,20 @@
       52.6,
       58.7,
       68.1,
-      64.8
+      64.8,
+      75.3
      ]
     ],
     [
-     "OSWorld 2.1 (partial)",
+     "OSWorld 2.1 (offline set, partial)",
      "%",
      [
       89.3,
       83.5,
       87.2,
       79.5,
-      81.5
+      81.5,
+      null
      ]
     ],
     [
@@ -883,6 +916,7 @@
       27.6,
       39.4,
       29.8,
+      null,
       null
      ]
     ],
@@ -894,6 +928,7 @@
       17.9,
       21.3,
       20.8,
+      null,
       null
      ]
     ],
@@ -905,6 +940,7 @@
       65.6,
       67.7,
       57.2,
+      null,
       null
      ]
     ],
@@ -916,7 +952,8 @@
       44.8,
       64.4,
       71.0,
-      72.5
+      72.5,
+      null
      ]
     ],
     [
@@ -927,7 +964,32 @@
       61.5,
       61.2,
       52.0,
-      61.8
+      61.8,
+      null
+     ]
+    ],
+    [
+     "CyScenarioBench",
+     "%",
+     [
+      null,
+      null,
+      null,
+      null,
+      null,
+      76.3
+     ]
+    ],
+    [
+     "CVE Rediscovery",
+     "%",
+     [
+      null,
+      null,
+      null,
+      null,
+      null,
+      89.6
      ]
     ]
    ],
@@ -1104,7 +1166,7 @@
      ]
     ],
     [
-     "FrontierCode v1.1",
+     "FrontierCode 1.1 (Main)",
      "%",
      [
       54.4,
@@ -1203,6 +1265,437 @@
     ]
    ],
    "vendor": "openai"
+  },
+  {
+   "label": "OpenAI 발표 · GPT-6.3 Astra",
+   "vendor": "openai",
+   "src": "astra63",
+   "models": [
+    [
+     "GPT-6.3 Astra",
+     "openai"
+    ],
+    [
+     "Claude Opus 5.5",
+     "anthropic"
+    ],
+    [
+     "Claude Fable 5.2",
+     "anthropic"
+    ],
+    [
+     "Gemini 4 Neon",
+     "google"
+    ]
+   ],
+   "rows": [
+    [
+     "Vals Index v2.3",
+     "%",
+     [
+      71.7,
+      68.6,
+      70.4,
+      69.8
+     ]
+    ],
+    [
+     "AA Intelligence Index v5.0.2",
+     "점",
+     [
+      64.0,
+      59.1,
+      64.8,
+      61.5
+     ]
+    ],
+    [
+     "Terminal-Bench 4.1",
+     "%",
+     [
+      67.3,
+      65.8,
+      65.8,
+      61.2
+     ]
+    ],
+    [
+     "FrontierCode-AA 2.0",
+     "%",
+     [
+      48.4,
+      46.9,
+      48.8,
+      44.4
+     ]
+    ],
+    [
+     "Vals Code Migration v1.1",
+     "%",
+     [
+      89.6,
+      80.5,
+      85.8,
+      75.8
+     ]
+    ],
+    [
+     "Terminal-Bench-Science 0.1",
+     "%",
+     [
+      78.9,
+      63.3,
+      74.6,
+      70.5
+     ]
+    ],
+    [
+     "Harvey Legal Agent Benchmark-AA v1.1",
+     "%",
+     [
+      17.5,
+      4.2,
+      7.2,
+      5.8
+     ]
+    ],
+    [
+     "Julius DeepFinance",
+     "%",
+     [
+      64.7,
+      54.8,
+      62.0,
+      null
+     ]
+    ],
+    [
+     "Data Science (internal)",
+     "%",
+     [
+      51.0,
+      38.9,
+      43.5,
+      45.7
+     ]
+    ]
+   ],
+   "note": "OpenAI 발표 표의 점수 열만 옮겼어요(작업당 비용 열은 뺌)."
+  },
+  {
+   "label": "Google 발표 · Gemini 4 Hydrogen",
+   "vendor": "google",
+   "src": "hydrogen",
+   "models": [
+    [
+     "Gemini 4 Hydrogen",
+     "google"
+    ]
+   ],
+   "rows": [
+    [
+     "Terminal-Bench 4.1",
+     "%",
+     [
+      57.0
+     ]
+    ],
+    [
+     "HLE-Diamond",
+     "%",
+     [
+      58.8
+     ]
+    ],
+    [
+     "Agents' Last Exam v1.1",
+     "%",
+     [
+      71.6
+     ]
+    ],
+    [
+     "Vals Tax Agent Bench",
+     "%",
+     [
+      52.3
+     ]
+    ],
+    [
+     "Vals Legal Research Bench",
+     "%",
+     [
+      55.8
+     ]
+    ],
+    [
+     "Multimodal Knowledge Agent (MKA)",
+     "%",
+     [
+      53.4
+     ]
+    ]
+   ],
+   "note": "발표 본문에 적힌 Hydrogen 점수예요(기본 high 설정)."
+  },
+  {
+   "label": "Anthropic 발표 · Haiku 5.5",
+   "vendor": "anthropic",
+   "src": "haiku55",
+   "models": [
+    [
+     "Claude Haiku 5.5",
+     "anthropic"
+    ],
+    [
+     "Claude Haiku 4.5",
+     "anthropic"
+    ],
+    [
+     "GPT-6 Luna",
+     "openai"
+    ],
+    [
+     "Claude Sonnet 5.5",
+     "anthropic"
+    ]
+   ],
+   "rows": [
+    [
+     "GDPval-AA v2.1",
+     "Elo",
+     [
+      1620,
+      735,
+      1437,
+      1840
+     ]
+    ],
+    [
+     "AA-Briefcase v1.1",
+     "Elo",
+     [
+      1578,
+      614,
+      1336,
+      1824
+     ]
+    ],
+    [
+     "OSWorld 2.1 (offline subset)",
+     "%",
+     [
+      72.4,
+      15.7,
+      48.9,
+      83.9
+     ]
+    ],
+    [
+     "Humanity's Last Exam (도구 없음)",
+     "%",
+     [
+      45.9,
+      10.2,
+      null,
+      56.9
+     ]
+    ],
+    [
+     "Humanity's Last Exam (도구)",
+     "%",
+     [
+      57.4,
+      18.7,
+      null,
+      64.5
+     ]
+    ],
+    [
+     "Terminal-Bench 4.0",
+     "%",
+     [
+      39.2,
+      0.0,
+      16.4,
+      70.6
+     ]
+    ],
+    [
+     "FrontierCode 1.1 (Main)",
+     "%",
+     [
+      46.4,
+      null,
+      42.4,
+      52.1
+     ]
+    ],
+    [
+     "Chartography (도구 없음)",
+     "%",
+     [
+      46.4,
+      6.4,
+      29.1,
+      61.6
+     ]
+    ]
+   ],
+   "note": "Sonnet 5.5는 참고용 열이에요. FrontierCode의 Sonnet 5.5 점수는 xhigh 설정이에요."
+  },
+  {
+   "label": "Anthropic 발표 · Sonnet 5.5",
+   "vendor": "anthropic",
+   "src": "sonnet55",
+   "models": [
+    [
+     "Claude Sonnet 5.5",
+     "anthropic"
+    ],
+    [
+     "Claude Sonnet 5",
+     "anthropic"
+    ],
+    [
+     "Claude Opus 5.5",
+     "anthropic"
+    ],
+    [
+     "GPT-6 Sol",
+     "openai"
+    ]
+   ],
+   "rows": [
+    [
+     "Terminal-Bench 4.0",
+     "%",
+     [
+      70.6,
+      10.3,
+      66.4,
+      null
+     ]
+    ],
+    [
+     "FrontierCode 1.1 (Main)",
+     "%",
+     [
+      52.1,
+      42.4,
+      54.4,
+      49.3
+     ]
+    ],
+    [
+     "CursorBench 4.0",
+     "%",
+     [
+      55.5,
+      34.1,
+      57.8,
+      null
+     ]
+    ],
+    [
+     "GDPval-AA v2.1",
+     "Elo",
+     [
+      1844,
+      1449,
+      1846,
+      1487
+     ]
+    ],
+    [
+     "AA-Briefcase v1.1",
+     "Elo",
+     [
+      1811,
+      1359,
+      1822,
+      1483
+     ]
+    ],
+    [
+     "Humanity's Last Exam (도구)",
+     "%",
+     [
+      64.5,
+      54.9,
+      67.7,
+      null
+     ]
+    ],
+    [
+     "OSWorld 2.1 (partial)",
+     "%",
+     [
+      80.1,
+      57.0,
+      81.8,
+      null
+     ]
+    ],
+    [
+     "Chartography (도구 없음)",
+     "%",
+     [
+      61.6,
+      15.6,
+      64.4,
+      53.6
+     ]
+    ]
+   ],
+   "note": "FrontierCode의 Sonnet 5.5 점수는 xhigh 설정(같은 표의 max 설정은 46.2%)이에요."
+  },
+  {
+   "label": "OpenAI 발표 · GPT-6 Sol·Luna",
+   "vendor": "openai",
+   "src": "gpt6sol",
+   "models": [
+    [
+     "GPT-6 Luna",
+     "openai"
+    ],
+    [
+     "GPT-6 Sol",
+     "openai"
+    ]
+   ],
+   "rows": [
+    [
+     "DeepSWE v1.1",
+     "%",
+     [
+      66.6,
+      68.8
+     ]
+    ]
+   ],
+   "note": "발표 본문에 적힌 점수예요(최대 effort)."
+  },
+  {
+   "label": "OpenAI 발표 · GPT-6.1 Terra",
+   "vendor": "openai",
+   "src": "terra61",
+   "models": [
+    [
+     "GPT-6.1 Terra",
+     "openai"
+    ]
+   ],
+   "rows": [
+    [
+     "Terminal-Bench 4.0",
+     "%",
+     [
+      50.3
+     ]
+    ]
+   ],
+   "note": "발표 본문에 적힌 점수예요(최대 reasoning effort)."
   }
  ],
  "prices": [
