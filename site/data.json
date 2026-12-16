@@ -94,6 +94,10 @@
   "o-gpt-6-3-astra-1211": {
    "title": "We’re introducing GPT-6.3 Astra in the OpenAI API for demanding work such as coding, analysis, and research.",
    "url": "https://help.openai.com/en/articles/9624314-model-release-notes"
+  },
+  "g-gemini-decision-2-1215": {
+   "title": "Gemini Decision 2 (gemini-decision-2):",
+   "url": "https://aistudio.google.com/docs/changelog"
   }
  },
  "events": [
@@ -525,6 +529,23 @@
    "orig": {
     "title": "We’re introducing GPT-6.3 Astra in the OpenAI API for demanding work such as coding, analysis, and research.",
     "summary": "We’re introducing GPT-6.3 Astra in the OpenAI API for demanding work such as coding, analysis, and research."
+   },
+   "plainAuto": true
+  },
+  {
+   "id": "g-gemini-decision-2-1215",
+   "date": "2026-12-15",
+   "vendor": "google",
+   "type": "feature",
+   "change": "add",
+   "model": "Gemini Decision 2",
+   "title": "Gemini Decision 2 기능 추가",
+   "summary": "구글이 Gemini Decision 2 기능을 추가했어요.",
+   "status": "auto",
+   "src": "g-gemini-decision-2-1215",
+   "orig": {
+    "title": "Gemini Decision 2 (gemini-decision-2)",
+    "summary": "Gemini Decision 2 (gemini-decision-2): Released Gemini Decision 2 alongside Gemini Decision 1 on the Decisions API (v1beta). Gemini Decision 2 evaluates text, images, video, audio, and PDFs with zero output tokens, returning yes/no (noul) probabilities across [0, 1] and score confidence that reflects how tightly predictions cluster around score. See Model calibration and migration, Pricing, and Rate limits."
    },
    "plainAuto": true
   }
@@ -1213,7 +1234,7 @@
    7.5
   ]
  ],
- "checked": "2026-12-16 06:07 KST",
+ "checked": "2026-12-16 09:07 KST",
  "errors": [],
  "watch": [
   {
@@ -1223,7 +1244,7 @@
    "kind": "dated",
    "url": "https://aistudio.google.com/docs/changelog",
    "ok": true,
-   "items": 397
+   "items": 398
   },
   {
    "id": "claude-rn",
@@ -1232,7 +1253,7 @@
    "kind": "dated",
    "url": "https://platform.claude.com/docs/en/release-notes/overview",
    "ok": true,
-   "items": 428
+   "items": 431
   },
   {
    "id": "openai-rn",
@@ -1281,6 +1302,16 @@
   }
  ],
  "alerts": [
+  {
+   "at": "2026-12-16 09:07 KST",
+   "count": 1,
+   "channels": [
+    "ntfy"
+   ],
+   "items": [
+    "g-gemini-decision-2-1215"
+   ]
+  },
   {
    "at": "2026-12-12 06:07 KST",
    "count": 1,
