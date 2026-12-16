@@ -98,6 +98,10 @@
   "g-gemini-decision-2-1215": {
    "title": "Gemini Decision 2 (gemini-decision-2):",
    "url": "https://aistudio.google.com/docs/changelog"
+  },
+  "g-gemini-4-argon-1215": {
+   "title": "Gemini 4 Argon deprecation:",
+   "url": "https://aistudio.google.com/docs/changelog"
   }
  },
  "events": [
@@ -546,6 +550,22 @@
    "orig": {
     "title": "Gemini Decision 2 (gemini-decision-2)",
     "summary": "Gemini Decision 2 (gemini-decision-2): Released Gemini Decision 2 alongside Gemini Decision 1 on the Decisions API (v1beta). Gemini Decision 2 evaluates text, images, video, audio, and PDFs with zero output tokens, returning yes/no (noul) probabilities across [0, 1] and score confidence that reflects how tightly predictions cluster around score. See Model calibration and migration, Pricing, and Rate limits."
+   },
+   "plainAuto": true
+  },
+  {
+   "id": "g-gemini-4-argon-1215",
+   "date": "2026-12-15",
+   "vendor": "google",
+   "type": "retire",
+   "model": "Gemini 4 Argon",
+   "title": "Gemini 4 Argon 자동 전환 공지",
+   "summary": "구글이 Gemini 4 Argon 자동 전환(라우팅) 일정을 알렸어요. 쓰고 있다면 gemini-4-carbon으로 옮기라고 안내해요.",
+   "status": "auto",
+   "src": "g-gemini-4-argon-1215",
+   "orig": {
+    "title": "Gemini 4 Argon deprecation",
+    "summary": "Gemini 4 Argon deprecation: gemini-4-argon is deprecated and is no longer available to select in Google AI Studio. Effective December 15, 2026, API requests to gemini-4-argon from existing projects automatically route to gemini-4-carbon at Gemini 4 Carbon rates. New projects cannot call gemini-4-argon. Update your model string to gemini-4-carbon, or use gemini-4-neon for faster responses. Review the Gemini 4 Carbon…"
    },
    "plainAuto": true
   }
@@ -1234,7 +1254,7 @@
    7.5
   ]
  ],
- "checked": "2026-12-16 18:07 KST",
+ "checked": "2026-12-16 21:07 KST",
  "errors": [],
  "watch": [
   {
@@ -1244,7 +1264,7 @@
    "kind": "dated",
    "url": "https://aistudio.google.com/docs/changelog",
    "ok": true,
-   "items": 398
+   "items": 399
   },
   {
    "id": "claude-rn",
@@ -1302,6 +1322,16 @@
   }
  ],
  "alerts": [
+  {
+   "at": "2026-12-16 21:07 KST",
+   "count": 1,
+   "channels": [
+    "ntfy"
+   ],
+   "items": [
+    "g-gemini-4-argon-1215"
+   ]
+  },
   {
    "at": "2026-12-16 09:07 KST",
    "count": 1,
