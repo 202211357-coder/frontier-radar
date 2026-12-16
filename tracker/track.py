@@ -28,7 +28,8 @@ from defusedxml import ElementTree as ET  # rejects entity-expansion (billion la
 import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from plain import facts, plain_ko, title_ko  # noqa: E402  (plain-language Korean title and summary, no AI service)
+import tables  # noqa: E402  (benchmark tables on announcement pages)
+from plain import bench, facts, plain_ko, title_ko  # noqa: E402  (plain-language Korean title and summary, no AI service)
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
@@ -361,6 +362,55 @@ def prune(data, today: str) -> list[str]:
     return gone
 
 
+VENDOR_NAME = {"openai": "OpenAI", "google": "Google", "anthropic": "Anthropic"}
+NEWS_IDS = ("openai-news", "google-ai", "deepmind", "anthropic-news")
+ARTICLE_RE = re.compile(r"^https://(?:openai\.com/(?:index|research)/|www\.anthropic\.com/(?:news|research)/|(?:deepmind\.google|blog\.google)/)")
+
+
+def announcement_tables(data, cands, today: str) -> list[str]:
+    """For a model launched in the last two weeks with no benchmark table here, find its announcement page (the launch's
+    own link, or a post in the companies' news feeds naming it) and read the benchmark tables printed there. Each page
+    is read once (the record remembers it). Returns the labels of the tables added."""
+    added = []
+    since = (dt.date.fromisoformat(today) - dt.timedelta(days=14)).isoformat()
+    for ev in data["events"]:
+        if ev["type"] != "launch" or ev["date"] < since or ev.get("benchFrom"):
+            continue
+        name = expand(ev["model"])[0]
+        if any(any(m[0].lower() == name.lower() for m in t["models"]) for t in data["benchTables"]):
+            continue
+        own = (data["sources"].get(ev.get("src") or "") or {}).get("url") or ""
+        urls = [own] if ARTICLE_RE.match(own) else []
+        key = name.lower().replace("‑", "-")
+        urls += [c["url"] for c in cands if c["source"] in NEWS_IDS and c.get("url") and c["vendor"] == ev["vendor"]
+                 and key in c["title"].lower().replace("‑", "-") and abs((dt.date.fromisoformat(c["date"]) - dt.date.fromisoformat(ev["date"])).days) <= 7]
+        urls = [u for u in dict.fromkeys(urls) if safe_url(u)]
+        if not urls:
+            continue
+        url = urls[0]
+        ev["benchFrom"] = url
+        try:
+            found = tables.parse(get(url).text, name)
+        except Exception as e:  # noqa: BLE001
+            print(f"[warn] tables {url}: {e}", file=sys.stderr)
+            continue
+        if not found:  # no table on the page: the scores its text states, as the launch's own facts
+            text = re.sub(r"\s+", " ", html_text(get(url).text))
+            b = bench(text)
+            if b:
+                ev.setdefault("facts", {}).setdefault("bench", {}).update(b)
+                added.append(f"{name} (본문 점수 {len(b)}개)")
+            continue
+        sk = f"{ev['id']}-tables"
+        data["sources"][sk] = {"title": f"{name} 발표", "url": url}
+        for i, t in enumerate(found):
+            label = f"{VENDOR_NAME.get(ev['vendor'], ev['vendor'])} 발표 · {re.sub(r'^(Claude|Gemini) (?=\D)', '', name)}" + (f" ({i + 1})" if i else "")
+            data["benchTables"].append({"label": label, "vendor": ev["vendor"], "src": sk, "auto": True, **t,
+                                        "note": "발표 페이지의 표를 추적기가 자동으로 옮겼어요. effort 같은 측정 조건은 원문을 확인하세요."})
+            added.append(label)
+    return added
+
+
 def merge(data, cands):
     added = []
     known = [(e["vendor"], norm(e["model"]), e["date"]) for e in data["events"]]
@@ -498,6 +548,9 @@ def main():
         added = merge(data, rel)
     for e in added:
         print(f"  + {e['date']} [{e['vendor']}] {e['type']}: {e['title']}")
+    if not bootstrap:
+        for label in announcement_tables(data, cands, dt.datetime.now(KST).date().isoformat()):
+            print(f"  + benchmark table: {label}")
 
     today = dt.datetime.now(KST).date().isoformat()
     gone = prune(data, today)

@@ -77,12 +77,14 @@ def _kdate(m: re.Match) -> str:
 # "SWE-bench Verified: 78.2%", "Terminal-Bench 2.0 (64.1%)"
 BENCH_NAMES = (r"SWE-bench(?: Verified| Pro| Multilingual)?|Terminal-Bench(?:[ -]\d[\d.]*)?|FrontierCode(?: v?\d[\d.]*)?|CursorBench(?: \d[\d.]*)?"
                r"|GPQA(?: Diamond)?|Humanity's Last Exam|HLE(?:-Diamond)?|OSWorld(?:[ -]\d[\d.]*)?(?: \(partial\))?|AutomationBench|BrowseComp"
-               r"|τ2?-bench|Tau2?-bench|ARC-AGI(?:-\d)?|AIME \d{4}|MMLU(?:-Pro)?|LiveCodeBench(?: v\d)?|Aider Polyglot")
+               r"|τ2?-bench|Tau2?-bench|ARC-AGI(?:-\d)?|AIME \d{4}|MMLU(?:-Pro)?|LiveCodeBench(?: v\d)?|Aider Polyglot"
+               r"|Agents['’] Last Exam(?: v\d[\d.]*)?|Vals [A-Z][A-Za-z]*(?: [A-Z][A-Za-z]*){0,2} Bench|DeepSWE(?: v\d[\d.]*)?|CursorBench(?: \d[\d.]*)?|Chartography")
 BENCH_RES = [re.compile(rf"({BENCH_NAMES})\D{{0,25}}?(\d{{1,3}}(?:\.\d+)?)\s?%"), re.compile(rf"(\d{{1,3}}(?:\.\d+)?)\s?% on (?:the )?({BENCH_NAMES})")]
 
 
 def bench(text: str) -> dict:
     out = {}
+    text = text.replace("’", "'")
     for m in BENCH_RES[0].finditer(text):
         out.setdefault(m.group(1).strip(), float(m.group(2)))
     for m in BENCH_RES[1].finditer(text):
