@@ -474,17 +474,18 @@
    "id": "g-gemini-nano-banana-3-1208",
    "date": "2026-12-08",
    "vendor": "google",
-   "type": "launch",
-   "model": "gemini-nano-banana-3",
-   "title": "gemini-nano-banana-3 출시",
-   "summary": "구글이 새로 낸 빠르고 저렴한 모델이에요. API에서 쓸 수 있어요.",
+   "type": "feature",
+   "model": "Gemini Nano Banana 3",
+   "title": "Gemini Nano Banana 3 기능 추가",
+   "summary": "구글이 이미지 생성·편집용 Gemini Nano Banana 3를 정식 출시했어요. 유료 등급 API에서 쓸 수 있어요.",
    "status": "auto",
    "src": "g-gemini-nano-banana-3-1208",
    "orig": {
     "title": "Gemini Nano Banana 3 (gemini-nano-banana-3) generally available (GA)",
     "summary": "Gemini Nano Banana 3 (gemini-nano-banana-3) generally available (GA): Released Gemini Nano Banana 3 (gemini-nano-banana-3) on the paid tier (no Free tier) for image generation and editing with the Interactions API and generateContent. Key additions include:"
    },
-   "plainAuto": true
+   "plainAuto": true,
+   "change": "add"
   },
   {
    "id": "g-gemini-transcribe-1-1210",

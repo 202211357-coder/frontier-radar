@@ -73,6 +73,21 @@ def _kdate(m: re.Match) -> str:
     return f"{m.group(3)}년 {MONTHS.split('|').index(m.group(1)) + 1}월 {int(m.group(2))}일"
 
 
+def facts(text: str) -> dict:
+    """Price per 1M tokens (input, output) and context window, when the official text states them."""
+    out = {}
+    for r in PRICE_RES:
+        m = r.search(text)
+        if m:
+            out["in"], out["out"] = float(m.group(1)), float(m.group(2))
+            break
+    c = CTX_RE.search(text)
+    if c:
+        n = c.group(1).replace(",", "").lower()
+        out["ctx"] = "1M" if n in ("1m", "1 million", "one million", "1000000", "1048576") else n.upper() if n.endswith("k") else n
+    return out
+
+
 def plain_ko(ev: dict, text: str, name_re: re.Pattern | None = None) -> str:
     """One to three short Korean sentences about an event, from the official text only."""
     vendor, ga = VENDOR.get(ev["vendor"], (ev["vendor"], "가"))

@@ -235,45 +235,62 @@ function renderNews() {
 }
 
 /* ---------- compare: two models, only on tables where the same source measured both ---------- */
-function benchModels() {
-  const seenM = new Map();
-  D.benchTables.forEach(t => t.models.forEach(([m, v]) => { if (!seenM.has(m)) seenM.set(m, v); }));
-  return [...seenM].map(([m, v]) => ({m, v}));
+// the models to compare: every company's current lineup (a new model joins as soon as it is tracked), leaving out a
+// model whose retirement has been announced or has taken effect
+function cmpModels() {
+  return VS.flatMap(v => dexOf(v).filter(x => x.state === 'live').map(x => ({m: x.name, v, x})));
+}
+function cmpInfo(o) { // what is known of a model: the curated tables first, then what the tracker read in its announcement
+  const x = o.x, f = (x.launch && x.launch.facts) || {}, pr = x.price;
+  return {date: x.launch ? x.launch.date : '', pin: pr ? +pr[2] : f.in, pout: pr ? +pr[3] : f.out, ctx: (x.flag && x.flag.ctx) || f.ctx || '',
+    code: window.FMR_EMBLEM ? FMR_EMBLEM.codeOf(x.name) : '', spec: x.spec && SPEC_KO[x.spec] ? SPEC_KO[x.spec] : ''};
 }
 function renderCompare() {
-  const all = benchModels();
-  if (!cmp.a || !all.some(x => x.m === cmp.a)) { // start with the newest model's own table, against another company's model
-    const dateOf = m => (D.events.find(e => short(e.model).toLowerCase().startsWith(m.toLowerCase())) || {date:''}).date;
-    const t = D.benchTables.slice().sort((x, y) => dateOf(y.models[0][0]).localeCompare(dateOf(x.models[0][0])))[0];
-    cmp.a = t.models[0][0]; cmp.b = (t.models.find(x => x[1] !== t.models[0][1]) || t.models[1])[0]; }
-  if (!cmp.b || !all.some(x => x.m === cmp.b)) cmp.b = all.find(x => x.m !== cmp.a).m;
-  const opt = x => ({val:x.m, label:nm(x.m), vendor:x.v});
+  const all = cmpModels();
+  if (all.length < 2) { $('#cmp-cards').innerHTML = ''; $('#cmp-body').innerHTML = '<div class="panel glass empty">비교할 현역 모델이 부족합니다.</div>'; return; }
+  const newest = all.slice().sort((p, q) => ((q.x.launch || {}).date || '').localeCompare((p.x.launch || {}).date || ''));
+  if (!all.some(o => o.m === cmp.a)) cmp.a = newest[0].m; // start with the newest model, against another company's newest
+  const A = all.find(o => o.m === cmp.a);
+  if (!all.some(o => o.m === cmp.b) || cmp.b === cmp.a) cmp.b = (newest.find(o => o.v !== A.v) || newest.find(o => o.m !== cmp.a)).m;
+  const B = all.find(o => o.m === cmp.b);
+  const opt = o => ({val: o.m, label: nm(o.m), vendor: o.v});
   dropA.options(all.map(opt)); dropB.options(all.map(opt)); dropA.set(cmp.a); dropB.set(cmp.b);
-  const card = name => {
-    const v = (all.find(x => x.m === name) || {}).v || 'google', ev = D.events.filter(e => e.vendor === v && short(e.model).toLowerCase().startsWith(name.toLowerCase())).sort(byDate)[0];
-    const pr = (D.prices || []).find(p => p[0] === name);
-    return `<div class="cc glass ${VC[v]}"><span class="cc-art">${emblem(name, v)}</span><div><span class="vt">${esc(D.vendors[v].short)}</span><h3>${esc(name)}</h3><p>${ev ? `${esc(md(ev.date))} ${esc(typeLabel(ev))}` : '출시 기록 없음'}${pr ? ` · <span class="nw">$${esc(pr[2])} / $${esc(pr[3])}</span>` : ''}</p></div></div>`;
-  };
-  $('#cmp-cards').innerHTML = card(cmp.a) + '<span class="vs" aria-hidden="true">vs</span>' + card(cmp.b);
-  const shared = D.benchTables.filter(t => t.models.some(x => x[0] === cmp.a) && t.models.some(x => x[0] === cmp.b));
-  if (cmp.a === cmp.b) { $('#cmp-body').innerHTML = '<div class="panel glass empty">서로 다른 두 모델을 골라 주세요.</div>'; return; }
+  const card = o => { const i = cmpInfo(o); return `<div class="cc glass ${VC[o.v]}"><span class="cc-art">${emblem(o.m, o.v, '', o.x.text)}</span><div><span class="vt">${esc(D.vendors[o.v].short)}</span><h3>${esc(o.m)}</h3><p>${i.date ? `${esc(md(i.date))} 출시` : '출시 기록 없음'}${i.pin != null ? ` · <span class="nw">$${esc(i.pin)} / $${esc(i.pout)}</span>` : ''}</p></div></div>`; };
+  $('#cmp-cards').innerHTML = card(A) + '<span class="vs" aria-hidden="true">vs</span>' + card(B);
+
+  // what both announcements state, side by side; lower price and the newer release are marked
+  const a = cmpInfo(A), b = cmpInfo(B), na = esc(nm(A.m)), nb = esc(nm(B.m));
+  const row = (label, va, vb, win) => `<div class="kr"><span class="cn">${label}</span><b class="${win === 'a' ? 'win ' + VC[A.v] : ''}">${va}</b><b class="${win === 'b' ? 'win ' + VC[B.v] : ''}">${vb}</b></div>`;
+  const low = (p, q) => p == null || q == null || p === q ? '' : p < q ? 'a' : 'b';
+  const money = v => v == null ? '—' : '$' + esc(v);
+  const facts = `<div class="panel glass"><div class="ph"><h2>기본 정보</h2><span class="pill">회사 발표 기준</span></div>
+    <div class="kr kh"><span></span><span class="vt ${VC[A.v]}">${na}</span><span class="vt ${VC[B.v]}">${nb}</span></div>
+    ${row('출시일', a.date ? esc(a.date.replace(/-/g, '.')) : '—', b.date ? esc(b.date.replace(/-/g, '.')) : '—', a.date && b.date && a.date !== b.date ? (a.date > b.date ? 'a' : 'b') : '')}
+    ${row('입력 가격 <small>1M 토큰</small>', money(a.pin), money(b.pin), low(a.pin, b.pin))}
+    ${row('출력 가격 <small>1M 토큰</small>', money(a.pout), money(b.pout), low(a.pout, b.pout))}
+    ${row('컨텍스트', esc(a.ctx || '—'), esc(b.ctx || '—'), '')}
+    ${row('이름의 뜻', esc(a.code || '—'), esc(b.code || '—'), '')}
+    ${row('특화', esc(a.spec || '범용'), esc(b.spec || '범용'), '')}
+    <p class="note">표시된 칸은 더 최근에 나왔거나 더 저렴한 쪽이에요. 가격·컨텍스트는 회사 발표에 적힌 경우에만 보여요.</p></div>`;
+
+  const shared = D.benchTables.filter(t => t.models.some(x => x[0] === A.m) && t.models.some(x => x[0] === B.m));
   if (!shared.length) {
-    const partners = [...new Set(D.benchTables.filter(t => t.models.some(x => x[0] === cmp.a)).flatMap(t => t.models.map(x => x[0])).filter(m => m !== cmp.a))];
-    $('#cmp-body').innerHTML = `<div class="panel glass empty">두 모델이 같은 발표 표에 함께 실린 적이 없어 직접 비교하지 않았어요. 측정 조건이 다른 숫자를 나란히 놓으면 틀린 결론이 나오기 쉬워서예요.<br>${esc(nm(cmp.a))}와 비교할 수 있는 모델: ${partners.map(m => `<button type="button" class="lnk" data-pickb="${esc(m)}">${esc(nm(m))}</button>`).join(' ')}</div>`;
+    const names = new Set(all.map(o => o.m));
+    const partners = [...new Set(D.benchTables.filter(t => t.models.some(x => x[0] === A.m)).flatMap(t => t.models.map(x => x[0])).filter(m => m !== A.m && names.has(m)))];
+    $('#cmp-body').innerHTML = facts + `<div class="panel glass gap empty">두 모델이 같은 발표 표에 함께 실린 적이 없어 벤치마크는 나란히 놓지 않았어요. 측정 조건이 다른 숫자를 나란히 놓으면 틀린 결론이 나오기 쉬워서예요.${partners.length ? `<br>${na}와 벤치마크까지 비교할 수 있는 현역 모델: ${partners.map(m => `<button type="button" class="lnk" data-pickb="${esc(m)}">${esc(nm(m))}</button>`).join(' ')}` : ''}</div>`;
     return;
   }
   let wins = [0, 0];
   const panels = shared.map(t => {
-    const ia = t.models.findIndex(x => x[0] === cmp.a), ib = t.models.findIndex(x => x[0] === cmp.b), so = src(t.src);
+    const ia = t.models.findIndex(x => x[0] === A.m), ib = t.models.findIndex(x => x[0] === B.m), so = src(t.src);
     const rows = t.rows.filter(r => r[2][ia] != null && r[2][ib] != null).map(r => {
-      const a = +r[2][ia], b = +r[2][ib], mx = Math.max(a, b), lo = r[1] === 'Elo' ? Math.min(a, b) * .9 : 0, sc = v => ((v - lo) / ((mx - lo) || 1)) * 100;
-      if (a > b) wins[0]++; else if (b > a) wins[1]++;
-      const va = VC[t.models[ia][1]], vb = VC[t.models[ib][1]];
-      return `<div class="cr"><span class="cn">${esc(r[0])}</span><div class="cb ${va}${a >= b ? ' win' : ''}" data-n="${esc(nm(cmp.a))}"><span class="t"><span class="f" data-w="${sc(a)}"></span></span><b class="num">${esc(a)}${r[1] === '%' ? '%' : ''}</b></div><div class="cb ${vb}${b >= a ? ' win' : ''}" data-n="${esc(nm(cmp.b))}"><span class="t"><span class="f" data-w="${sc(b)}"></span></span><b class="num">${esc(b)}${r[1] === '%' ? '%' : ''}</b></div><span class="cd num">${a === b ? '같음' : (a > b ? nm(cmp.a) : nm(cmp.b)) + ' +' + Math.abs(a - b).toFixed(1) + (r[1] === '%' ? 'pt' : '')}</span></div>`;
+      const va = +r[2][ia], vb = +r[2][ib], mx = Math.max(va, vb), lo = r[1] === 'Elo' ? Math.min(va, vb) * .9 : 0, sc = v => ((v - lo) / ((mx - lo) || 1)) * 100;
+      if (va > vb) wins[0]++; else if (vb > va) wins[1]++;
+      return `<div class="cr"><span class="cn">${esc(r[0])}</span><div class="cb ${VC[A.v]}${va >= vb ? ' win' : ''}" data-n="${na}"><span class="t"><span class="f" data-w="${sc(va)}"></span></span><b class="num">${esc(va)}${r[1] === '%' ? '%' : ''}</b></div><div class="cb ${VC[B.v]}${vb >= va ? ' win' : ''}" data-n="${nb}"><span class="t"><span class="f" data-w="${sc(vb)}"></span></span><b class="num">${esc(vb)}${r[1] === '%' ? '%' : ''}</b></div><span class="cd num">${va === vb ? '같음' : (va > vb ? na : nb) + ' +' + Math.abs(va - vb).toFixed(1) + (r[1] === '%' ? 'pt' : '')}</span></div>`;
     }).join('');
-    return `<div class="panel glass gap"><div class="ph"><h2>${esc(t.label)}</h2><span class="pill">${esc(nm(cmp.a))} · ${esc(nm(cmp.b))}</span></div><div class="crh"><span></span><span class="vt ${VC[t.models[ia][1]]}">${esc(nm(cmp.a))}</span><span class="vt ${VC[t.models[ib][1]]}">${esc(nm(cmp.b))}</span><span></span></div>${rows}<p class="note">${esc(t.note)} ${so ? '출처: ' + extLink(so.url, esc(so.title)) : ''}</p></div>`;
+    return `<div class="panel glass gap"><div class="ph"><h2>${esc(t.label)}</h2><span class="pill">${na} · ${nb}</span></div><div class="crh"><span></span><span class="vt ${VC[A.v]}">${na}</span><span class="vt ${VC[B.v]}">${nb}</span><span></span></div>${rows}<p class="note">${esc(t.note)} ${so ? '출처: ' + extLink(so.url, esc(so.title)) : ''}</p></div>`;
   }).join('');
-  $('#cmp-body').innerHTML = `<p class="cmp-sum">같은 표에서 함께 측정된 벤치마크 ${wins[0] + wins[1]}개 중 <b>${esc(nm(cmp.a))} ${wins[0]}개</b>, <b>${esc(nm(cmp.b))} ${wins[1]}개</b>에서 앞섰어요. 모두 회사가 직접 발표한 수치예요.</p>` + panels;
+  $('#cmp-body').innerHTML = facts + `<p class="cmp-sum">같은 표에서 함께 측정된 벤치마크 ${wins[0] + wins[1]}개 중 <b>${na} ${wins[0]}개</b>, <b>${nb} ${wins[1]}개</b>에서 앞섰어요. 모두 회사가 직접 발표한 수치예요.</p>` + panels;
   grow('#cmp-body .f');
 }
 

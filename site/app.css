@@ -300,6 +300,13 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
 /* people who ask the system for less transparency get solid panels */
 @media(prefers-reduced-transparency:reduce){.glass{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--solid)}.glass::after{display:none}}
 
+.kr{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.kr:last-of-type{border-bottom:0}
+.kr.kh{padding-top:2px}
+.kr .cn{font-size:14px;color:var(--mute)}.kr .cn small{font-size:11px}
+.kr b{font-size:15px;font-weight:700;word-break:keep-all;padding:4px 10px;border-radius:12px;justify-self:start}
+.kr b.win{background:color-mix(in srgb,var(--v) 14%,transparent);color:var(--v)}
+@media(max-width:640px){.kr{grid-template-columns:minmax(0,.9fr) minmax(0,1fr) minmax(0,1fr);gap:6px}.kr b{font-size:13px;padding:3px 6px}}
 /* features: specialised variants and product changes, one short line each */
 .tg.t-feature{--v:#8a6cf0}
 .it.fx>summary{padding-top:9px;padding-bottom:9px}

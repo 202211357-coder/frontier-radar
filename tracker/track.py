@@ -28,7 +28,7 @@ from defusedxml import ElementTree as ET  # rejects entity-expansion (billion la
 import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from plain import plain_ko, title_ko  # noqa: E402  (plain-language Korean title and summary, no AI service)
+from plain import facts, plain_ko, title_ko  # noqa: E402  (plain-language Korean title and summary, no AI service)
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
@@ -68,7 +68,9 @@ LAUNCH_RE = re.compile(r"\bintroduc(?:e|es|ed|ing)\b|launch|releas|now available
 # specialised variants and product features (decision, research, image, voice, video, world, security, chat tab...):
 # reported briefly as a feature, not as a new model
 FEATURE_RE = re.compile(r"\b(decision|rosalind|research|image|imagen|genie|omni|live|voice|audio|tts|realtime|transcribe|cyber"
-                        r"|chat|codex|embedding|robotics|veo|health\w*|configs?|fast mode)\b|gpt-image", re.I)
+                        r"|chat|codex|embedding|robotics|veo|health\w*|configs?|fast mode|banana|lyria|flow)\b|gpt-image", re.I)
+# a model made for images, video, speech or embeddings is a specialised one, whatever its name
+MEDIA_RE = re.compile(r"\b(?:for|supports?) (?:image|video|music|speech|audio) (?:generation|editing)|\bimage generation and editing\b|\btext-to-(?:speech|image|video)\b", re.I)
 
 
 MAX_BYTES = 8 * 1024 * 1024  # an official page or feed is far smaller; anything bigger is refused
@@ -255,7 +257,7 @@ def to_event(c):
     typ = ("retire" if RETIRE_RE.search(head) else "update" if PRICE_RE.search(c["title"]) or (PRICE_RE.search(head) and not LAUNCH_RE.search(head))
            else "launch" if LAUNCH_RE.search(head) else "retire" if RETIRE_RE.search(c["text"]) else "other")
     extra = {}
-    if FEATURE_RE.search(model):
+    if FEATURE_RE.search(model) or (typ == "launch" and MEDIA_RE.search(head)):
         extra = {"change": "end" if typ == "retire" else "add"}
         typ = "feature"
     ev = {
@@ -273,6 +275,10 @@ def to_event(c):
     ev["summary"] = clean(plain_ko(ev, c["text"], NAME_RE), 300)
     ev["title"] = clean(title_ko(ev, c["text"]), 120)
     ev["plainAuto"] = True
+    if typ == "launch":  # price and context as data, for the comparison page
+        f = facts(c["title"] + " " + c["text"])
+        if f:
+            ev["facts"] = f
     return ev
 
 
