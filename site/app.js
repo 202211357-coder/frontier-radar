@@ -11,7 +11,13 @@ const VC = {google:'vg', openai:'vo', anthropic:'va'}, VS = ['google','openai','
 const TYPE = {launch:'출시', retire:'지원 중단·퇴역', update:'기타 변경', preview:'프리뷰', feature:'기능 추가·변경'};
 // specialised variants and product features (decision, research, image, voice...) are reported briefly, not as models
 // automatically added records are written in Korean from the official text; the English original is kept and shown on opening
-const origLine = e => e.orig ? `<p class="orig"><span class="tg auto" title="공식 문서의 사실을 규칙으로 한국어로 옮겼어요. 제목은 알려진 형식일 때만 한국어로 바꾸고, 나머지는 원문 그대로예요.">자동 요약</span> 공식 원문(영어) · <span lang="en">${esc(e.orig.title)}${e.orig.summary && e.orig.summary !== e.orig.title ? ` — ${esc(e.orig.summary)}` : ''}</span></p>` : '';
+const origLine = e => {
+  if (!e.orig) return '';
+  const en = `${esc(e.orig.title)}${e.orig.summary && e.orig.summary !== e.orig.title ? ` — ${esc(e.orig.summary)}` : ''}`;
+  const k = e.ko && e.ko.body;
+  return k ? `<p class="kob"><span class="tg auto" title="공식 원문을 Google 번역으로 옮겼어요. 정확한 표현은 원문을 확인하세요.">번역</span> ${esc(k)}</p><details class="orig"><summary>공식 원문 보기(영어)</summary><p lang="en">${en}</p></details>`
+    : `<p class="orig"><span class="tg auto" title="공식 문서의 사실을 규칙으로 한국어로 옮겼어요.">자동 요약</span> 공식 원문(영어) · <span lang="en">${en}</span></p>`;
+};
 const typeLabel = e => e.type === 'feature' ? (e.change === 'end' ? '기능 종료' : '기능 추가') : (TYPE[e.type] || e.type);
 const KIND = {dated:'changelog', rss:'RSS 피드', links:'뉴스 목록'};
 const day = s => new Date(s + 'T00:00:00+09:00');

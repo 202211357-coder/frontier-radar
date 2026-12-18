@@ -29,7 +29,8 @@ import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import tables  # noqa: E402  (benchmark tables on announcement pages)
-from plain import bench, facts, plain_ko, title_ko  # noqa: E402  (plain-language Korean title and summary, no AI service)
+import translate  # noqa: E402  (Korean for the news text)
+from plain import bench, facts, head_ko, plain_ko, title_ko  # noqa: E402  (plain-language Korean title and summary, no AI service)
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
@@ -189,6 +190,8 @@ def collect_notes(src):
                                                    or SKIP_NEWS_RE.search(cur["title"] + " " + body[-1])):
                 cur = None
                 return
+            if src["id"] == "claude-changelog":  # the last line is the entry's tags ("Beta Claude Claude Tag +4"), not prose
+                body = body[:-1] or body
             out.append({"key": key_of(src["id"], cur["date"], cur["title"]), "vendor": src["vendor"], "source": src["id"],
                         "date": cur["date"], "title": cur["title"][:160], "text": (cur["title"] + ". " + " ".join(body))[:1500],
                         "url": src["url"], "app": src.get("product", "")})
@@ -568,6 +571,33 @@ def write_feed(data, site_url):
         encoding="utf-8")
 
 
+def translate_new(data, limit: int = 40) -> int:
+    """Korean for records that keep an English original: the headline (when no rule said it already) and the body.
+    A record the service could not translate is tried again on a later run. Returns how many were translated."""
+    done = 0
+    for e in sorted(data["events"], key=lambda x: x["date"], reverse=True):
+        if done >= limit:
+            break
+        o = e.get("orig")
+        if not o or e.get("ko"):
+            continue
+        time.sleep(0.4)  # gently: one request at a time
+        body = translate.ko(o.get("summary") or o.get("title") or "")
+        if not body:
+            continue
+        k = {"body": body}
+        if e.get("app") and not head_ko(e["model"]):  # a headline the rules could not say: its translation
+            t = translate.ko(o["title"])
+            if t:
+                k["title"] = t.rstrip(".")
+                e["title"] = clean(f"{e['app']} {'기능 종료' if e.get('change') == 'end' else '업데이트'} · {k['title']}", 120)
+                if e["model"] in e.get("summary", ""):
+                    e["summary"] = clean(e["summary"].replace(f"“{e['model']}”", f"“{k['title']}”"), 300)
+        e["ko"] = k
+        done += 1
+    return done
+
+
 def compose(added):
     """The alert: a Korean headline, then each item's Korean title and summary (the same text the site shows).
     Model launches and retirements first; features and changes after them, at most five, the rest counted."""
@@ -578,7 +608,8 @@ def compose(added):
     # an app headline is already quoted in its summary: the line says only whose update it is
     # the Korean title, then the summary unless it only repeats the headline
     item = lambda e: f"• {who(e)} · {e['date'][5:].replace('-', '.')} · {e['title']}" + (
-        "" if e.get("app") and e["model"] in e.get("summary", "") else f"\n  {short(e.get('summary', ''), 160)}")
+        "" if e.get("app") and (e["model"] in e.get("summary", "") or (e.get("ko") or {}).get("title", "\0") in e.get("summary", ""))
+        else f"\n  {short(e.get('summary', ''), 160)}")
     lines = [item(e) for e in models[:10]] + [item(e) for e in feats[:5]]
     if len(feats) > 5:
         lines.append(f"• 기능·변경 {len(feats) - 5}건 더 있어요. 사이트에서 확인하세요.")
@@ -669,6 +700,10 @@ def main():
         cutoff = (dt.datetime.now(KST).date() - dt.timedelta(days=14)).isoformat()
         rel = [c for c in rel if c["date"] >= cutoff]  # an old page section that just appeared is not news
         added = merge(data, rel)
+    if not bootstrap and not args.dry_run:
+        n = translate_new(data)
+        if n:
+            print(f"  ~ translated {n} record(s) into Korean")
     for e in added:
         print(f"  + {e['date']} [{e['vendor']}] {e['type']}: {e['title']}")
     if not bootstrap:
