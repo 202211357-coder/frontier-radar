@@ -330,6 +330,30 @@
   "o-use-reminders-contacts-home-and-alarms-o-1217": {
    "title": "Use Reminders, Contacts, Home and Alarms on iPhone",
    "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+  },
+  "g-gemini-helium-1208": {
+   "title": "Introducing Gemini Helium",
+   "url": "https://deepmind.google/blog/introducing-gemini-helium/"
+  },
+  "a-your-library-is-now-available-1214": {
+   "title": "Your library is now available",
+   "url": "https://claude.com/changelog"
+  },
+  "g-gemini-4-hydrogen-1218": {
+   "title": "Gemini Helium (gemini-helium) generally available (GA):",
+   "url": "https://aistudio.google.com/docs/changelog"
+  },
+  "o-gpt-live-1-2-1218": {
+   "title": "Introducing GPT-Live-1.2 with full-duplex video",
+   "url": "https://openai.com/index/introducing-gpt-live-1-2"
+  },
+  "o-live-1-2-video-and-screen-sharing-in-cha-1218": {
+   "title": "Live 1.2, video, and screen sharing in ChatGPT Voice",
+   "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+  },
+  "a-have-claude-find-verification-codes-on-t-1218": {
+   "title": "Have Claude find verification codes on Team plans",
+   "url": "https://claude.com/changelog"
   }
  },
  "events": [
@@ -1875,6 +1899,152 @@
    "ko": {
     "body": "iPhone의 ChatGPT Plus 및 Pro 사용자는 ChatGPT에게 연락처를 조회하고 내일 전화하도록 알림을 생성하거나 거실 조명을 끄거나 알람을 설정하도록 요청할 수 있습니다. 알람 플러그인 설정에서 ChatGPT에 설정한 알람을 관리할 수 있습니다. 시계 앱에는 표시되지 않습니다. 시작하려면 dot 또는 ChatGPT에 연결을 요청하거나…"
    }
+  },
+  {
+   "id": "g-gemini-helium-1208",
+   "date": "2026-12-08",
+   "vendor": "google",
+   "type": "feature",
+   "change": "add",
+   "model": "Gemini Helium",
+   "title": "Gemini Helium 기능 추가",
+   "summary": "Google이 Gemini Helium 기능을 추가했어요.",
+   "status": "auto",
+   "src": "g-gemini-helium-1208",
+   "orig": {
+    "title": "Introducing Gemini Helium",
+    "summary": "Introducing Gemini Helium."
+   },
+   "plainAuto": true,
+   "ko": {
+    "body": "Gemini Helium을 소개합니다."
+   }
+  },
+  {
+   "id": "a-your-library-is-now-available-1214",
+   "date": "2026-12-14",
+   "vendor": "anthropic",
+   "type": "feature",
+   "change": "add",
+   "app": "Claude",
+   "model": "Your library is now available",
+   "title": "Claude 업데이트 · Your library 사용 가능",
+   "summary": "Anthropic이 Claude 변경 기록에 올린 소식이에요. 대상 요금제는 Free, Pro, Max예요.",
+   "status": "auto",
+   "src": "a-your-library-is-now-available-1214",
+   "orig": {
+    "title": "Your library is now available",
+    "summary": "Your library is now available. Your library now keeps chats and artifacts together on Free, Pro, Max, and Ultra plans, on the web and Claude Desktop."
+   },
+   "plainAuto": true,
+   "ko": {
+    "body": "Your library는 이제 Free, Pro, Max 및 Ultra 요금제, 웹 및 Claude Desktop에서 채팅과 아티팩트를 함께 유지합니다."
+   }
+  },
+  {
+   "id": "g-gemini-4-hydrogen-1218",
+   "date": "2026-12-18",
+   "vendor": "google",
+   "type": "update",
+   "model": "gemini-4-hydrogen",
+   "title": "gemini-4-hydrogen 변경 사항",
+   "summary": "Google이 gemini-4-hydrogen 관련 변경을 알렸어요. AI Studio, API에서 쓸 수 있어요.",
+   "status": "auto",
+   "src": "g-gemini-4-hydrogen-1218",
+   "orig": {
+    "title": "Gemini Helium (gemini-helium) generally available (GA)",
+    "summary": "Gemini Helium (gemini-helium) generally available (GA): Released Gemini Helium (gemini-helium) on both the free and paid tiers in Google AI Studio and the Gemini API (across both the Interactions API and generateContent). Succeeding gemini-4-hydrogen, Helium delivers best-in-class intelligence with speed and efficiency for high-volume workloads, parallel subagents, computer use, coding, and complex everyday tasks…"
+   },
+   "plainAuto": true,
+   "facts": {
+    "ctx": "1M"
+   },
+   "ko": {
+    "body": "Google AI Studio 및 Gemini API(상호 작용 API 및 generateContent 모두에서)의 무료 및 유료 계층 모두에서 Gemini Helium(gemini-helium)를 출시했습니다. gemini-4-hydrogen의 뒤를 이어 Helium은 대용량 워크로드, 병렬 하위 에이전트, 컴퓨터 사용, 코딩 및 복잡한 일상 작업을 위한 속도와 효율성으로 동급 최고의 인텔리전스를 제공합니다."
+   }
+  },
+  {
+   "id": "o-gpt-live-1-2-1218",
+   "date": "2026-12-18",
+   "vendor": "openai",
+   "type": "feature",
+   "change": "add",
+   "model": "GPT-Live-1.2",
+   "title": "GPT-Live-1.2 기능 추가",
+   "summary": "OpenAI가 GPT-Live-1.2 기능을 추가했어요.",
+   "status": "auto",
+   "src": "o-gpt-live-1-2-1218",
+   "orig": {
+    "title": "Introducing GPT-Live-1.2 with full-duplex video",
+    "summary": "Introducing GPT-Live-1.2 with full-duplex video. GPT-Live-1.2 brings full-duplex video to ChatGPT and the OpenAI API. It can see what you share while listening and responding to you in real time."
+   },
+   "plainAuto": true,
+   "ko": {
+    "body": "GPT-Live-1.2는 ChatGPT 및 OpenAI API에 전이중 비디오를 제공합니다. 실시간으로 듣고 응답하면서 공유하는 내용을 볼 수 있습니다."
+   }
+  },
+  {
+   "id": "o-live-1-2-video-and-screen-sharing-in-cha-1218",
+   "date": "2026-12-18",
+   "vendor": "openai",
+   "type": "feature",
+   "change": "add",
+   "app": "ChatGPT",
+   "model": "Live 1.2, video, and screen sharing in ChatGPT Voice",
+   "title": "ChatGPT 업데이트 · ChatGPT Voice에 Live 1.2, video, and screen sharing 추가",
+   "summary": "OpenAI가 ChatGPT 변경 기록에 올린 소식이에요. 대상 요금제는 Free, Go, Plus, Pro, Business예요.",
+   "status": "auto",
+   "src": "o-live-1-2-video-and-screen-sharing-in-cha-1218",
+   "orig": {
+    "title": "Live 1.2, video, and screen sharing in ChatGPT Voice",
+    "summary": "Live 1.2, video, and screen sharing in ChatGPT Voice. We’re rolling out Live 1.2 in ChatGPT Voice. On Free and Go, you can use it for audio-only conversations in ChatGPT on the web, on desktop, and in the iOS and Android apps. On Plus and all Pro plans, Live 1.2 also powers audio in Work. On Plus and Pro, you can share your camera or screen while you talk in Chat or Work. Sharing is available only in the ChatGPT…"
+   },
+   "plainAuto": true,
+   "ko": {
+    "body": "ChatGPT Voice에서 Live 1.2를 출시할 예정입니다. Free and Go에서는 웹의 ChatGPT, 데스크톱의 ChatGPT, iOS and Android 앱의 and에서 오디오 전용 대화에 사용할 수 있습니다. Plus and의 모든 Pro 계획에서 Live 1.2는 작업 시 오디오도 지원합니다. Plus and Pro에서는 채팅이나 직장에서 대화하는 동안 카메라나 screen을 공유할 수 있습니다. Sharing은 ChatGPT에서만 사용 가능합니다…"
+   }
+  },
+  {
+   "id": "a-have-claude-find-verification-codes-on-t-1218",
+   "date": "2026-12-18",
+   "vendor": "anthropic",
+   "type": "feature",
+   "change": "add",
+   "app": "Claude",
+   "model": "Have Claude find verification codes on Team plans",
+   "title": "Claude 업데이트 · Claude가 Team 요금제에서 인증 코드를 찾도록 하세요",
+   "summary": "Anthropic이 Claude에 새 기능을 내놨어요: “Claude가 Team 요금제에서 인증 코드를 찾도록 하세요”. 대상 요금제는 Team예요.",
+   "status": "auto",
+   "src": "a-have-claude-find-verification-codes-on-t-1218",
+   "orig": {
+    "title": "Have Claude find verification codes on Team plans",
+    "summary": "Have Claude find verification codes on Team plans. On Team plans, Claude can now find a two-step verification code during a browser task and fill it once you give your OK."
+   },
+   "plainAuto": true,
+   "ko": {
+    "body": "Team 플랜에서 Claude는 이제 브라우저 작업 중에 2단계 인증 코드를 찾아 OK를 입력하면 이를 입력할 수 있습니다.",
+    "title": "Claude가 Team 요금제에서 인증 코드를 찾도록 하세요"
+   }
+  },
+  {
+   "id": "o-chatgpt-live-video-1218",
+   "date": "2026-12-18",
+   "vendor": "openai",
+   "type": "feature",
+   "change": "add",
+   "model": "ChatGPT Live Video",
+   "title": "ChatGPT Live Video 기능 추가",
+   "summary": "OpenAI가 ChatGPT Live Video 기능을 추가했어요. 모바일 앱에서도 쓸 수 있어요.",
+   "status": "auto",
+   "src": null,
+   "orig": {
+    "title": "Meet Live Video in ChatGPT Voice",
+    "summary": "Meet Live Video in ChatGPT Voice. ChatGPT can now see, listen, and speak all at the same time.  With live video in ChatGPT Voice, powered by GPT-Live-1.2, you can show ChatGPT what’s around you, ask questions, and tell it when to chime in.  Start a voice conversation in the ChatGPT app on iOS or Android, then tap the live video icon in the top right.  Try Live Video in ChatGPT Voice: https://chatgpt.com/voice"
+   },
+   "plainAuto": true,
+   "ko": {
+    "body": "ChatGPT는 이제 동시에 보고, 듣고, 말할 수 있습니다. GPT-Live-1.2가 제공하는 ChatGPT Voice의 라이브 비디오를 사용하면 ChatGPT에게 주변에 무엇이 있는지 보여주고, 질문하고, 언제 전화해야 할지 알려줄 수 있습니다. iOS 또는 Android의 ChatGPT 앱에서 음성 대화를 시작한 다음 오른쪽 상단에 있는 라이브 비디오 아이콘을 탭하세요. ChatGPT Voice에서 라이브 비디오를 사용해 보세요: https://chatgpt.com/voice"
+   }
   }
  ],
  "upcoming": [],
@@ -3030,7 +3200,7 @@
    7.5
   ]
  ],
- "checked": "2026-12-19 00:50 KST",
+ "checked": "2026-12-19 02:53 KST",
  "errors": [],
  "watch": [
   {
@@ -3040,7 +3210,7 @@
    "kind": "dated",
    "url": "https://aistudio.google.com/docs/changelog",
    "ok": true,
-   "items": 402
+   "items": 404
   },
   {
    "id": "claude-rn",
@@ -3049,7 +3219,7 @@
    "kind": "dated",
    "url": "https://platform.claude.com/docs/en/release-notes/overview",
    "ok": true,
-   "items": 442
+   "items": 443
   },
   {
    "id": "openai-rn",
@@ -3143,6 +3313,22 @@
   }
  ],
  "alerts": [
+  {
+   "at": "2026-12-19 02:53 KST",
+   "count": 7,
+   "channels": [
+    "ntfy"
+   ],
+   "items": [
+    "g-gemini-helium-1208",
+    "a-your-library-is-now-available-1214",
+    "g-gemini-4-hydrogen-1218",
+    "o-gpt-live-1-2-1218",
+    "o-live-1-2-video-and-screen-sharing-in-cha-1218",
+    "a-have-claude-find-verification-codes-on-t-1218",
+    "o-chatgpt-live-video-1218"
+   ]
+  },
   {
    "at": "2026-12-19 00:46 KST",
    "count": 1,
