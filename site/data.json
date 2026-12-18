@@ -370,6 +370,26 @@
   "a-more-voice-and-dictation-languages-1217": {
    "title": "More voice and dictation languages",
    "url": "https://claude.com/changelog"
+  },
+  "a-security-center-is-now-generally-availab-1209": {
+   "title": "Security Center is now generally available",
+   "url": "https://claude.com/changelog"
+  },
+  "a-give-claude-tasks-in-voice-mode-1211": {
+   "title": "Give Claude tasks in voice mode",
+   "url": "https://claude.com/changelog"
+  },
+  "a-claude-can-now-translate-conversations-o-1217": {
+   "title": "Claude can now translate conversations out loud",
+   "url": "https://claude.com/changelog"
+  },
+  "a-auto-mode-changes-on-february-16-2027-1218": {
+   "title": "Auto mode changes on February 16, 2027",
+   "url": "https://claude.com/changelog"
+  },
+  "a-you-can-now-enter-pins-and-api-keys-in-a-1218": {
+   "title": "You can now enter PINs and API keys in a secure form",
+   "url": "https://claude.com/changelog"
   }
  },
  "events": [
@@ -2148,6 +2168,115 @@
     "body": "이제 음성 모드와 받아쓰기가 모든 플랜의 베타 버전에서 더 많은 언어로 작동합니다.",
     "title": "더 많은 음성 및 받아쓰기 언어"
    }
+  },
+  {
+   "id": "a-security-center-is-now-generally-availab-1209",
+   "date": "2026-12-09",
+   "vendor": "anthropic",
+   "type": "feature",
+   "change": "add",
+   "app": "Claude",
+   "model": "Security Center is now generally available",
+   "title": "Claude 업데이트 · Security Center 정식 출시",
+   "summary": "Anthropic이 Claude 변경 기록에 올린 소식이에요.",
+   "status": "auto",
+   "src": "a-security-center-is-now-generally-availab-1209",
+   "orig": {
+    "title": "Security Center is now generally available",
+    "summary": "Security Center is now generally available. Security Center is now generally available, so Claude Enterprise Owners and members they choose can review chat, Cowork, and Claude Code security settings. Generally available Security and compliance Admin controls +4 Products Claude Claude Code Claude Cowork Claude Duet"
+   },
+   "plainAuto": true,
+   "ko": {
+    "body": "이제 Security Center가 정식 출시되었으므로 Claude Enterprise Owners와 그들이 선택한 회원은 채팅, Cowork 및 Claude Code 보안 설정을 검토할 수 있습니다."
+   }
+  },
+  {
+   "id": "a-give-claude-tasks-in-voice-mode-1211",
+   "date": "2026-12-11",
+   "vendor": "anthropic",
+   "type": "feature",
+   "change": "add",
+   "app": "Claude",
+   "model": "Give Claude tasks in voice mode",
+   "title": "Claude 업데이트 · 음성 모드에서 Claude 작업 제공",
+   "summary": "Anthropic이 Claude에 새 기능을 내놨어요: “음성 모드에서 Claude 작업 제공”.",
+   "status": "auto",
+   "src": "a-give-claude-tasks-in-voice-mode-1211",
+   "orig": {
+    "title": "Give Claude tasks in voice mode",
+    "summary": "Give Claude tasks in voice mode. In voice mode, you can now ask Claude to make or update documents, presentations, and spreadsheets, and keep talking while it works."
+   },
+   "plainAuto": true,
+   "ko": {
+    "body": "이제 음성 모드에서 Claude에게 문서, 프리젠테이션, 스프레드시트를 만들거나 업데이트하도록 요청하고 작동하는 동안 계속 대화할 수 있습니다.",
+    "title": "음성 모드에서 Claude 작업 제공"
+   }
+  },
+  {
+   "id": "a-claude-can-now-translate-conversations-o-1217",
+   "date": "2026-12-17",
+   "vendor": "anthropic",
+   "type": "feature",
+   "change": "add",
+   "app": "Claude",
+   "model": "Claude can now translate conversations out loud",
+   "title": "Claude 업데이트 · Claude는 이제 대화를 소리내어 번역할 수 있습니다",
+   "summary": "Anthropic이 Claude에 새 기능을 내놨어요: “Claude는 이제 대화를 소리내어 번역할 수 있습니다”.",
+   "status": "auto",
+   "src": "a-claude-can-now-translate-conversations-o-1217",
+   "orig": {
+    "title": "Claude can now translate conversations out loud",
+    "summary": "Claude can now translate conversations out loud. With live translation, now in beta, you and someone who speaks another language can share one phone, and Claude translates out loud for both of you."
+   },
+   "plainAuto": true,
+   "ko": {
+    "body": "현재 베타 버전인 실시간 번역을 통해 귀하와 다른 언어를 사용하는 사람이 하나의 전화기를 공유할 수 있으며 Claude는 두 사람 모두를 위해 큰 소리로 번역합니다.",
+    "title": "Claude는 이제 대화를 소리내어 번역할 수 있습니다"
+   }
+  },
+  {
+   "id": "a-auto-mode-changes-on-february-16-2027-1218",
+   "date": "2026-12-18",
+   "vendor": "anthropic",
+   "type": "feature",
+   "change": "add",
+   "app": "Claude",
+   "model": "Auto mode changes on February 16, 2027",
+   "title": "Claude 업데이트 · 2027년 2월 16일 자동 모드 변경",
+   "summary": "Anthropic이 Claude에 새 기능을 내놨어요: “2027년 2월 16일 자동 모드 변경”.",
+   "status": "auto",
+   "src": "a-auto-mode-changes-on-february-16-2027-1218",
+   "orig": {
+    "title": "Auto mode changes on February 16, 2027",
+    "summary": "Auto mode changes on February 16, 2027. Update your Claude products and check any gateway you use before February 16, 2027, to keep using auto mode."
+   },
+   "plainAuto": true,
+   "ko": {
+    "body": "자동 모드를 계속 사용하려면 Claude 제품을 업데이트하고 2027년 2월 16일 이전에 사용하는 게이트웨이를 확인하세요.",
+    "title": "2027년 2월 16일 자동 모드 변경"
+   }
+  },
+  {
+   "id": "a-you-can-now-enter-pins-and-api-keys-in-a-1218",
+   "date": "2026-12-18",
+   "vendor": "anthropic",
+   "type": "feature",
+   "change": "add",
+   "app": "Claude",
+   "model": "You can now enter PINs and API keys in a secure form",
+   "title": "Claude 업데이트 · 이제 PINs 및 API 키를 안전한 형식으로 입력할 수 있습니다",
+   "summary": "Anthropic이 Claude에 새 기능을 내놨어요: “이제 PINs 및 API 키를 안전한 형식으로 입력할 수 있습니다”.",
+   "status": "auto",
+   "src": "a-you-can-now-enter-pins-and-api-keys-in-a-1218",
+   "orig": {
+    "title": "You can now enter PINs and API keys in a secure form",
+    "summary": "You can now enter PINs and API keys in a secure form. During a browser task, you can now enter PINs and API keys in a secure form instead of the chat."
+   },
+   "plainAuto": true,
+   "ko": {
+    "body": "이제 브라우저 작업 중에 채팅 대신 보안 형식으로 PINs 및 API 키를 입력할 수 있습니다.",
+    "title": "이제 PINs 및 API 키를 안전한 형식으로 입력할 수 있습니다"
+   }
   }
  ],
  "upcoming": [],
@@ -3303,7 +3432,7 @@
    7.5
   ]
  ],
- "checked": "2026-12-19 03:07 KST",
+ "checked": "2026-12-19 06:07 KST",
  "errors": [],
  "watch": [
   {
@@ -3322,7 +3451,7 @@
    "kind": "dated",
    "url": "https://platform.claude.com/docs/en/release-notes/overview",
    "ok": true,
-   "items": 443
+   "items": 444
   },
   {
    "id": "openai-rn",
@@ -3376,7 +3505,7 @@
    "kind": "notes",
    "url": "https://claude.com/changelog",
    "ok": true,
-   "items": 49
+   "items": 51
   },
   {
    "id": "openai-yt",
@@ -3416,6 +3545,20 @@
   }
  ],
  "alerts": [
+  {
+   "at": "2026-12-19 06:07 KST",
+   "count": 5,
+   "channels": [
+    "ntfy"
+   ],
+   "items": [
+    "a-security-center-is-now-generally-availab-1209",
+    "a-give-claude-tasks-in-voice-mode-1211",
+    "a-claude-can-now-translate-conversations-o-1217",
+    "a-auto-mode-changes-on-february-16-2027-1218",
+    "a-you-can-now-enter-pins-and-api-keys-in-a-1218"
+   ]
+  },
   {
    "at": "2026-12-19 03:07 KST",
    "count": 4,
