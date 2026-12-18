@@ -11,7 +11,7 @@ const VC = {google:'vg', openai:'vo', anthropic:'va'}, VS = ['google','openai','
 const TYPE = {launch:'출시', retire:'지원 중단·퇴역', update:'기타 변경', preview:'프리뷰', feature:'기능 추가·변경'};
 // specialised variants and product features (decision, research, image, voice...) are reported briefly, not as models
 // automatically added records are written in Korean from the official text; the English original is kept and shown on opening
-const origLine = e => e.orig ? `<p class="orig"><span class="tg auto" title="공식 문서를 바탕으로 자동 작성">자동 번역·요약</span> 공식 원문 · <span lang="en">${esc(e.orig.title)}${e.orig.summary && e.orig.summary !== e.orig.title ? ` — ${esc(e.orig.summary)}` : ''}</span></p>` : '';
+const origLine = e => e.orig ? `<p class="orig"><span class="tg auto" title="공식 문서의 사실을 규칙으로 한국어로 옮겼어요. 제목은 알려진 형식일 때만 한국어로 바꾸고, 나머지는 원문 그대로예요.">자동 요약</span> 공식 원문(영어) · <span lang="en">${esc(e.orig.title)}${e.orig.summary && e.orig.summary !== e.orig.title ? ` — ${esc(e.orig.summary)}` : ''}</span></p>` : '';
 const typeLabel = e => e.type === 'feature' ? (e.change === 'end' ? '기능 종료' : '기능 추가') : (TYPE[e.type] || e.type);
 const KIND = {dated:'changelog', rss:'RSS 피드', links:'뉴스 목록'};
 const day = s => new Date(s + 'T00:00:00+09:00');
@@ -105,7 +105,7 @@ function item(e, o = {}) {
     <span class="meta">${o.noVendor ? '' : `<span class="vt">${esc(D.vendors[e.vendor].short)}</span>`}${o.noDate ? '' : `<span class="num">${esc(md(e.date))}</span>`}<span class="tg t-feature">${esc(typeLabel(e))}</span></span>
     <b class="t">${esc(e.app ? e.title : short(e.model))}<span class="chev" aria-hidden="true">›</span></b><p class="s">${esc(e.plain || e.summary)}</p></span>
     <span class="side2">${badge(e)}<button type="button" class="star" data-star="${esc(e.id)}" aria-pressed="${on}" aria-label="${on ? '북마크 해제' : '북마크'}">${STAR}</button></span></summary>
-    <div class="ex"><p class="s2">${esc(e.title)}${e.summary && e.summary !== (e.plain || e.summary) ? ` · ${esc(e.summary)}` : ''}</p>${origLine(e)}<div class="acts">${so ? extLink(so.url, '공식 출처 ↗', 'lnk') : ''}${o.coLink ? `<a class="lnk" href="#${e.vendor}">${esc(D.vendors[e.vendor].short)} 페이지 →</a>` : ''}</div></div></details>`;
+    <div class="ex">${e.app ? '' : `<p class="s2">${esc(e.title)}${e.summary && e.summary !== (e.plain || e.summary) ? ` · ${esc(e.summary)}` : ''}</p>`}${origLine(e)}<div class="acts">${so ? extLink(so.url, '공식 출처 ↗', 'lnk') : ''}${o.coLink ? `<a class="lnk" href="#${e.vendor}">${esc(D.vendors[e.vendor].short)} 페이지 →</a>` : ''}</div></div></details>`;
   const km = keyMetric(e);
   const rows = [['가격', e.price], ['컨텍스트', e.context], ['제공', e.availability]].filter(r => r[1]);
   return `<details class="it ${VC[e.vendor]}${o.icon ? ' has-ic' : ''}" data-id="${esc(e.id)}"><summary>${o.icon ? `<span class="ic${e.type === 'retire' ? ' gone' : ''}">${emblem(e.model, e.vendor, '', e.summary)}</span>` : ''}<span class="tx">

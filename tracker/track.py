@@ -576,7 +576,9 @@ def compose(added):
     who = lambda e: VENDOR_NAME.get(e["vendor"], e["vendor"])
     short = lambda t, n: t if len(t) <= n else t[:n].rsplit(" ", 1)[0] + "…"
     # an app headline is already quoted in its summary: the line says only whose update it is
-    item = lambda e: f"• {who(e)} · {e['date'][5:].replace('-', '.')} · {e['app'] + ' 업데이트' if e.get('app') else e['title']}\n  {short(e.get('summary', ''), 160)}"
+    # the Korean title, then the summary unless it only repeats the headline
+    item = lambda e: f"• {who(e)} · {e['date'][5:].replace('-', '.')} · {e['title']}" + (
+        "" if e.get("app") and e["model"] in e.get("summary", "") else f"\n  {short(e.get('summary', ''), 160)}")
     lines = [item(e) for e in models[:10]] + [item(e) for e in feats[:5]]
     if len(feats) > 5:
         lines.append(f"• 기능·변경 {len(feats) - 5}건 더 있어요. 사이트에서 확인하세요.")

@@ -116,8 +116,11 @@ def plain_ko(ev: dict, text: str, name_re: re.Pattern | None = None) -> str:
     model, typ = ev["model"], ev["type"]
     blob = f"{ev.get('title', '')} {text}"
     out = []
-    if typ == "feature" and ev.get("app"):  # a headline from an app's release notes, quoted as written
-        out.append(f"{vendor}{ga} {ev['app']}{'에서 기능을 종료한다고 알렸어요' if ev.get('change') == 'end' else '에 새 기능을 내놨어요'}: “{model}”.")
+    if typ == "feature" and ev.get("app"):  # a headline from an app's release notes: in Korean when its shape is known
+        k = head_ko(model)
+        # a translated headline is the title already: the summary adds only what else the note states
+        out.append(f"{vendor}{ga} {ev['app']} 변경 기록에 올린 소식이에요." if k else
+                   f"{vendor}{ga} {ev['app']}{'에서 기능을 종료한다고 알렸어요' if ev.get('change') == 'end' else '에 새 기능을 내놨어요'}: “{model}”.")
         # plan names only where they read as plans ("Plus, Pro, and Business users", "on Max plans"), not "Go to Settings"
         plan_ctx = r"(?=(?:,|\s+and\b|\s+or\b|\s+users\b|\s+plans?\b|\s+tiers?\b|\s+subscribers\b|\s+accounts?\b|\s*\.|\s*$))"
         plans = [p for p in ("Free", "Go", "Plus", "Pro", "Max", "Business", "Team", "Enterprise", "Edu") if re.search(rf"\b{p}\b{plan_ctx}", text)]
@@ -202,7 +205,7 @@ def title_ko(ev: dict, text: str) -> str:
     model, typ = ev["model"], ev["type"]
     blob = f"{ev.get('title', '')} {text}"
     if typ == "feature" and ev.get("app"):
-        return f"{ev['app']} {'기능 종료' if ev.get('change') == 'end' else '업데이트'} · {model}"
+        return f"{ev['app']} {'기능 종료' if ev.get('change') == 'end' else '업데이트'} · {head_ko(model) or model}"
     if typ == "feature":
         return f"{model} {'제공 종료' if ev.get('change') == 'end' else '기능 추가'}"
     if typ == "retire":
@@ -213,3 +216,49 @@ def title_ko(ev: dict, text: str) -> str:
     if re.search(r"\b(preview|experimental|beta)\b", blob, re.I):
         return f"{model} 미리보기 공개"
     return f"{model} 출시"
+
+
+# ---------------------------------------------------------------- release-note headlines
+# The usual shapes of an app headline, said in Korean. Names (products, features, plans) stay as written; a headline
+# in no known shape stays in English, so nothing is guessed.
+_X = r"(?P<x>.+?)"
+HEAD_RULES = [
+    (rf"^{_X} (?:is|are) (?:now )?out of (?:research )?preview$", "{x} 미리보기 종료, 정식 제공"),
+    (rf"^{_X} (?:is|are) (?:now )?generally available (?:in|on|for) (?P<y>.+)$", "{y}에서 {x} 정식 출시"),
+    (rf"^{_X} (?:is |are )?(?:now )?generally available$", "{x} 정식 출시"),
+    (rf"^{_X} (?:is|are) (?:now )?(?:available )?in (?:public |research )?(?:beta|preview)(?: (?:in|on|for) (?P<y>.+))?$", "{x} 베타 공개"),
+    (rf"^{_X} (?:is |are )?now available on (?P<y>\w+) plans?$", "{y} 요금제에서 {x} 사용 가능"),
+    (rf"^{_X} (?:is|are) now available (?:in|on|for) (?P<y>.+)$", "{y}에서 {x} 사용 가능"),
+    (rf"^{_X} (?:is|are) now available$", "{x} 사용 가능"),
+    (rf"^{_X} (?:is|are) now in one place$", "{x} 한곳으로 통합"),
+    (rf"^{_X} (?:is|are) (?:now )?(?:retired|retiring|being retired|deprecated)(?: (?:in|from) (?P<y>.+))?$", "{x} 종료"),
+    (rf"^(?:Retiring|Sunsetting) {_X}$", "{x} 종료"),
+    (r"^(?:Introducing|Meet|Announcing) (?P<x>.+)$", "{x} 공개"),
+    (rf"^{_X} now supports (?P<y>.+)$", "{x}, {y} 지원"),
+    (r"^(?:Updated|Improved) (?P<x>.+?) in (?P<y>.+)$", "{y}의 {x} 개선"),
+    (rf"^(?:Updated|Improved) {_X}$", "{x} 개선"),
+    (r"^New (?P<x>.+)$", "새 {x}"),
+    (r"^Connect (?P<x>(?:(?!\b(?:and|in|to)\b)[^,])+)$", "{x} 연결"),
+    (r"^Bringing (?P<x>.+?) (?:into|to) (?P<y>.+)$", "{y}에 {x} 추가"),
+    (rf"^{_X} (?:is|are) (?:now )?built into (?P<y>.+)$", "{y}에 {x} 통합"),
+    (rf"^{_X} (?:is|are) back$", "{x} 복귀"),
+    (rf"^{_X} adds (?P<y>.+)$", "{x}에 {y} 추가"),
+    (rf"^{_X} now works with (?P<y>.+)$", "{x}, {y} 지원"),
+    (rf"^{_X} now in (?P<y>(?:ChatGPT|Claude|Codex|Gemini)[\w ()3P-]*)$", "{y}에 {x} 추가"),
+    (rf"^Use (?P<x>.+?) on (?P<y>.+)$", "{y}에서 {x} 사용"),
+    (rf"^Your (?P<x>.+?) on (?P<y>.+)$", "{y}에서 {x} 사용"),
+    (rf"^{_X} in (?P<y>.+?) for (?P<z>Mac|Windows|iOS|Android|Linux)$", "{z}용 {y}에 {x} 추가"),
+    # "Real Estate Agent in ChatGPT", not "Connect your lab results ... in ChatGPT" (a headline that opens with a verb)
+    (r"^(?!(?:Connect|Use|Ask|Move|Find|Email|Shop|Accept|Sign|Dictate|Send|Get|Try|Turn|Set|Share|Create|Make|Build|Plan|Book|Learn)\b)(?P<x>.+?) in (?P<y>(?:ChatGPT|Claude|Codex|Gemini)[\w ]*)$", "{y}에 {x} 추가"),
+]
+
+
+def head_ko(head: str):
+    """The headline in Korean when it has a known shape, else None."""
+    h = re.sub(r"^The ", "", re.sub(r"\s+", " ", head).strip().rstrip("."))
+    for pat, out in HEAD_RULES:
+        m = re.match(pat, h, re.I)
+        if m:
+            g = {k: (v or "").strip() for k, v in m.groupdict().items()}
+            return re.sub(r"\s+", " ", out.format(**{k: g.get(k, "") for k in ("x", "y", "z")})).strip(" ,")
+    return None
