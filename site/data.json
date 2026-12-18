@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18",
+ "updated": "2026-12-19",
  "schedule": "3시간마다 자동 점검",
  "vendors": {
   "google": {
@@ -134,6 +134,214 @@
   "g-gemini-live-duplex-1-1216": {
    "title": "Gemini Live Duplex 1 (gemini-live-duplex-1):",
    "url": "https://aistudio.google.com/docs/changelog"
+  },
+  "a-the-plugins-page-is-now-available-on-ent-1207": {
+   "title": "The Plugins page is now available on Enterprise plans",
+   "url": "https://claude.com/changelog"
+  },
+  "a-bringing-quickbooks-financial-platform-i-1207": {
+   "title": "Bringing QuickBooks Financial Platform into Claude",
+   "url": "https://claude.com/changelog"
+  },
+  "a-new-look-is-now-available-in-claude-code-1207": {
+   "title": "New Look is now available in Claude Code for VS Code",
+   "url": "https://claude.com/changelog"
+  },
+  "o-email-your-dot-1208": {
+   "title": "Email your dot",
+   "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+  },
+  "o-real-estate-agent-in-chatgpt-1208": {
+   "title": "Real Estate Agent in ChatGPT",
+   "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+  },
+  "a-claude-tag-in-slack-is-now-generally-ava-1208": {
+   "title": "Claude Tag in Slack is now generally available",
+   "url": "https://claude.com/changelog"
+  },
+  "a-workload-authorization-grant-is-now-avai-1208": {
+   "title": "Workload Authorization Grant is now available in beta",
+   "url": "https://claude.com/changelog"
+  },
+  "a-centralized-management-is-now-generally--1208": {
+   "title": "Centralized management is now generally available",
+   "url": "https://claude.com/changelog"
+  },
+  "a-intuit-quickbooks-in-claude-is-now-avail-1208": {
+   "title": "Intuit QuickBooks in Claude is now available",
+   "url": "https://claude.com/changelog"
+  },
+  "a-updates-to-our-usage-policy-and-cyber-sa-1208": {
+   "title": "Updates to our Usage Policy and cyber safeguards for cryptanalysis",
+   "url": "https://claude.com/changelog"
+  },
+  "a-cowork-usage-tags-are-now-in-beta-on-thi-1208": {
+   "title": "Cowork usage tags are now in beta on third-party clouds",
+   "url": "https://claude.com/changelog"
+  },
+  "o-connect-your-lab-results-and-find-health-1209": {
+   "title": "Connect your lab results and find healthcare appointments in ChatGPT",
+   "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+  },
+  "a-unified-claude-now-works-with-your-own-e-1209": {
+   "title": "Unified Claude now works with your own encryption keys",
+   "url": "https://claude.com/changelog"
+  },
+  "a-explore-is-now-in-beta-1209": {
+   "title": "Explore is now in beta",
+   "url": "https://claude.com/changelog"
+  },
+  "a-compliance-api-now-shows-microsoft-purvi-1209": {
+   "title": "Compliance API now shows Microsoft Purview sensitivity labels in beta",
+   "url": "https://claude.com/changelog"
+  },
+  "o-shop-your-chatgpt-images-designs-and-mer-1210": {
+   "title": "Shop your ChatGPT Images Designs and Merchandise",
+   "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+  },
+  "a-accept-artifact-invites-with-your-existi-1210": {
+   "title": "Accept artifact invites with your existing Claude account",
+   "url": "https://claude.com/changelog"
+  },
+  "a-claude-duet-is-out-of-research-preview-1210": {
+   "title": "Claude Duet is out of research preview",
+   "url": "https://claude.com/changelog"
+  },
+  "a-sharepoint-lists-and-onenote-now-in-clau-1210": {
+   "title": "SharePoint lists and OneNote now in Claude Desktop on third-party (3P)",
+   "url": "https://claude.com/changelog"
+  },
+  "a-claude-desktop-adds-new-aws-and-google-c-1210": {
+   "title": "Claude Desktop adds new AWS and Google Cloud providers",
+   "url": "https://claude.com/changelog"
+  },
+  "a-admin-api-for-project-tags-is-now-availa-1210": {
+   "title": "Admin API for project tags is now available",
+   "url": "https://claude.com/changelog"
+  },
+  "o-how-to-use-voice-with-video-1211": {
+   "title": "How to use Voice with video",
+   "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+  },
+  "a-claude-status-page-uptime-now-measured-b-1211": {
+   "title": "Claude status page uptime now measured by successful requests",
+   "url": "https://claude.com/changelog"
+  },
+  "a-request-full-microsoft-365-files-1211": {
+   "title": "Request full Microsoft 365 files",
+   "url": "https://claude.com/changelog"
+  },
+  "a-also-shipped-this-week-december-7-11-1212": {
+   "title": "Also shipped this week: December 7–11",
+   "url": "https://claude.com/changelog"
+  },
+  "a-ask-about-your-vs-code-terminal-1213": {
+   "title": "Ask about your VS Code terminal",
+   "url": "https://claude.com/changelog"
+  },
+  "o-chat-and-work-are-now-in-one-place-1214": {
+   "title": "Chat and Work are now in one place",
+   "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+  },
+  "o-skydive-in-chatgpt-for-mac-1214": {
+   "title": "Skydive in ChatGPT for Mac",
+   "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+  },
+  "a-claude-design-is-now-built-into-claude-1214": {
+   "title": "Claude Design is now built into Claude",
+   "url": "https://claude.com/changelog"
+  },
+  "a-move-chats-into-projects-1214": {
+   "title": "Move chats into projects",
+   "url": "https://claude.com/changelog"
+  },
+  "a-ask-claude-for-a-home-screen-widget-1214": {
+   "title": "Ask Claude for a Home Screen widget",
+   "url": "https://claude.com/changelog"
+  },
+  "a-claude-docs-links-can-now-open-without-a-1214": {
+   "title": "Claude Docs links can now open without an account",
+   "url": "https://claude.com/changelog"
+  },
+  "o-email-your-dot-on-chatgpt-plus-1215": {
+   "title": "Email your dot on ChatGPT Plus",
+   "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+  },
+  "o-updated-voices-in-read-aloud-1215": {
+   "title": "Updated voices in Read Aloud",
+   "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+  },
+  "a-design-and-slides-are-now-generally-avai-1215": {
+   "title": "Design and Slides are now generally available in Claude Desktop on 3P",
+   "url": "https://claude.com/changelog"
+  },
+  "a-voice-conversations-in-claude-code-1215": {
+   "title": "Voice conversations in Claude Code",
+   "url": "https://claude.com/changelog"
+  },
+  "a-claude-profiles-now-available-on-max-pla-1215": {
+   "title": "Claude profiles now available on Max plans",
+   "url": "https://claude.com/changelog"
+  },
+  "a-buddy-is-back-1215": {
+   "title": "/buddy is back",
+   "url": "https://claude.com/changelog"
+  },
+  "a-salesforce-in-claude-is-now-generally-av-1215": {
+   "title": "Salesforce in Claude is now generally available",
+   "url": "https://claude.com/changelog"
+  },
+  "a-ssh-sessions-in-claude-desktop-are-now-g-1215": {
+   "title": "SSH sessions in Claude Desktop are now generally available",
+   "url": "https://claude.com/changelog"
+  },
+  "a-mcp-events-are-now-in-beta-in-claude-cod-1215": {
+   "title": "MCP events are now in beta in Claude Code",
+   "url": "https://claude.com/changelog"
+  },
+  "a-sign-in-to-plugins-with-your-claude-acco-1216": {
+   "title": "Sign in to plugins with your Claude account",
+   "url": "https://claude.com/changelog"
+  },
+  "a-connect-multiple-google-accounts-1216": {
+   "title": "Connect multiple Google accounts",
+   "url": "https://claude.com/changelog"
+  },
+  "a-claude-for-powerpoint-now-builds-slides--1216": {
+   "title": "Claude for PowerPoint now builds slides in parallel",
+   "url": "https://claude.com/changelog"
+  },
+  "a-claude-for-word-now-lists-its-redlines-i-1216": {
+   "title": "Claude for Word now lists its redlines in one place",
+   "url": "https://claude.com/changelog"
+  },
+  "a-you-can-now-send-and-save-files-with-man-1216": {
+   "title": "You can now send and save files with managed MCP servers",
+   "url": "https://claude.com/changelog"
+  },
+  "o-your-dot-on-apple-watch-1217": {
+   "title": "Your dot on Apple Watch",
+   "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+  },
+  "a-claude-sheets-is-now-generally-available-1217": {
+   "title": "Claude Sheets is now generally available",
+   "url": "https://claude.com/changelog"
+  },
+  "a-claude-whiteboards-is-now-generally-avai-1217": {
+   "title": "Claude Whiteboards is now generally available",
+   "url": "https://claude.com/changelog"
+  },
+  "a-claude-motion-is-now-generally-available-1217": {
+   "title": "Claude Motion is now generally available",
+   "url": "https://claude.com/changelog"
+  },
+  "a-claude-data-certified-queries-and-live-s-1217": {
+   "title": "Claude Data certified queries and live sharing now generally available",
+   "url": "https://claude.com/changelog"
+  },
+  "a-dictate-with-quick-write-1217": {
+   "title": "Dictate with quick write",
+   "url": "https://claude.com/changelog"
   }
  },
  "events": [
@@ -181,19 +389,6 @@
    "plain": "Gemini 4 가운데 빠르고 저렴한 일상용 모델이에요. Antigravity 에이전트의 기본 모델로 쓰여요."
   },
   {
-   "id": "g-decision1",
-   "date": "2026-11-11",
-   "vendor": "google",
-   "type": "feature",
-   "model": "Gemini Decision 1",
-   "title": "Gemini Decision 1 + Decisions API",
-   "summary": "의사결정 특화 모델과 전용 API 공개.",
-   "status": "verified",
-   "src": "gemCL",
-   "plain": "의사결정 지원에 특화된 Gemini 모델과, 이를 쓰는 전용 Decisions API가 공개됐어요.",
-   "change": "add"
-  },
-  {
    "id": "g-carbon",
    "date": "2026-11-10",
    "vendor": "google",
@@ -207,19 +402,6 @@
    "status": "verified",
    "src": "carbon",
    "plain": "Gemini 4에서 가장 깊게 생각하는 모델이에요. 여러 파일에 걸친 코딩 작업과 문서 근거 확인에 강하고, 11월 30일까지는 할인가로 쓸 수 있어요."
-  },
-  {
-   "id": "g-omni12",
-   "date": "2026-11-05",
-   "vendor": "google",
-   "type": "feature",
-   "model": "Gemini Omni 1.2 Flash",
-   "title": "Gemini Omni 1.2 Flash GA",
-   "summary": "비디오 출력 $12/1M. omni-1.1-flash는 12-03부터 1.2로 라우팅.",
-   "status": "verified",
-   "src": "gemCL",
-   "plain": "영상을 만들어 내는 Gemini Omni의 새 버전이에요. 이전 1.1 Flash는 12월 3일부터 자동으로 1.2로 넘어가요.",
-   "change": "add"
   },
   {
    "id": "g-argon",
@@ -286,43 +468,6 @@
    "status": "verified",
    "src": "gpt62",
    "plain": "Astra는 어려운 전문 작업용 최상위 모델, Sol은 일상 업무용 실속 모델이에요. OpenAI는 둘 다 이전 세대보다 적은 출력 토큰으로 더 나은 결과를 낸다고 발표했어요."
-  },
-  {
-   "id": "o-cyber",
-   "date": "2026-11-05",
-   "vendor": "openai",
-   "type": "feature",
-   "model": "GPT-6 Cyber",
-   "title": "GPT-6 Cyber",
-   "summary": "보안 특화 모델. gpt-5.5-cyber-preview는 2027-02-01 종료 공지.",
-   "status": "record",
-   "src": null,
-   "change": "add"
-  },
-  {
-   "id": "o-img26",
-   "date": "2026-11-04",
-   "vendor": "openai",
-   "type": "feature",
-   "model": "GPT Image 2.6",
-   "title": "GPT Image 2.6",
-   "summary": "이미지 생성 모델 업데이트.",
-   "status": "record",
-   "src": null,
-   "change": "add"
-  },
-  {
-   "id": "o-rosalind",
-   "date": "2026-10-30",
-   "vendor": "openai",
-   "type": "feature",
-   "model": "GPT-6 Rosalind Research",
-   "title": "GPT-6 Rosalind Research (제한 공개)",
-   "summary": "승인된 연구 고객 한정, Work·Codex·API(gpt-6-rosalind). Chat 탭 미제공.",
-   "status": "verified",
-   "src": "oaiRN",
-   "plain": "생명과학 연구를 돕는 연구용 GPT-6 모델이에요. 승인된 연구 기관만 쓸 수 있어요.",
-   "change": "add"
   },
   {
    "id": "o-terra61",
@@ -633,6 +778,959 @@
    "orig": {
     "title": "Gemini Live Duplex 1 (gemini-live-duplex-1)",
     "summary": "Gemini Live Duplex 1 (gemini-live-duplex-1): Released Gemini Live Duplex 1 on v1beta via the Live Interactions API (WebRTC and WebSocket only; available on both the Free and Paid tiers with tiered concurrent-session caps, not for always-on applications). Listens, sees live 1 FPS camera or screen video, thinks asynchronously, and speaks on one continuous full-duplex timeline with natural backchannels and smooth…"
+   },
+   "plainAuto": true
+  },
+  {
+   "id": "a-the-plugins-page-is-now-available-on-ent-1207",
+   "date": "2026-12-07",
+   "vendor": "anthropic",
+   "type": "feature",
+   "change": "add",
+   "app": "Claude",
+   "model": "The Plugins page is now available on Enterprise plans",
+   "title": "Claude 업데이트 · The Plugins page is now available on Enterprise plans",
+   "summary": "Anthropic이 Claude에 새 기능을 내놨어요: “The Plugins page is now available on Enterprise plans”. 대상 요금제는 Enterprise예요.",
+   "status": "auto",
+   "src": "a-the-plugins-page-is-now-available-on-ent-1207",
+   "orig": {
+    "title": "The Plugins page is now available on Enterprise plans",
+    "summary": "The Plugins page is now available on Enterprise plans. Enterprise plans now get one Plugins page for everything you add to Claude, with your own plugins listed first. Plugins Admin controls Claude +1"
+   },
+   "plainAuto": true
+  },
+  {
+   "id": "a-bringing-quickbooks-financial-platform-i-1207",
+   "date": "2026-12-07",
+   "vendor": "anthropic",
+   "type": "feature",
+   "change": "add",
+   "app": "Claude",
+   "model": "Bringing QuickBooks Financial Platform into Claude",
+   "title": "Claude 업데이트 · Bringing QuickBooks Financial Platform into Claude",
+   "summary": "Anthropic이 Claude에 새 기능을 내놨어요: “Bringing QuickBooks Financial Platform into Claude”.",
+   "status": "auto",
+   "src": "a-bringing-quickbooks-financial-platform-i-1207",
+   "orig": {
+    "title": "Bringing QuickBooks Financial Platform into Claude",
+    "summary": "Bringing QuickBooks Financial Platform into Claude. Switch to the new Intuit QuickBooks plugin to catch up on your books in Claude, since the older QuickBooks connector stops working in January 2027. Plugins Claude Individual +2"
+   },
+   "plainAuto": true
+  },
+  {
+   "id": "a-new-look-is-now-available-in-claude-code-1207",
+   "date": "2026-12-07",
+   "vendor": "anthropic",
+   "type": "feature",
+   "change": "add",
+   "app": "Claude",
+   "model": "New Look is now available in Claude Code for VS Code",
+   "title": "Claude 업데이트 · New Look is now available in Claude Code for VS Code",
+   "summary": "Anthropic이 Claude에 새 기능을 내놨어요: “New Look is now available in Claude Code for VS Code”.",
+   "status": "auto",
+   "src": "a-new-look-is-now-available-in-claude-code-1207",
+   "orig": {
+    "title": "New Look is now available in Claude Code for VS Code",
+    "summary": "New Look is now available in Claude Code for VS Code. The Claude Code extension for VS Code now has a redesigned chat panel and sessions list, on by default for new installs. Claude Code IDE Engineering +4"
+   },
+   "plainAuto": true
+  },
+  {
+   "id": "o-email-your-dot-1208",
+   "date": "2026-12-08",
+   "vendor": "openai",
+   "type": "feature",
+   "change": "add",
+   "app": "ChatGPT",
+   "model": "Email your dot",
+   "title": "ChatGPT 업데이트 · Email your dot",
+   "summary": "OpenAI가 ChatGPT에 새 기능을 내놨어요: “Email your dot”. 대상 요금제는 Pro, Business, Enterprise예요.",
+   "status": "auto",
+   "src": "o-email-your-dot-1208",
+   "orig": {
+    "title": "Email your dot",
+    "summary": "Email your dot. You can now give your dot its own email address and send it tasks from your inbox. Forward a thread or attachment, or CC your dot on a conversation and tell it how to help. Your dot can email you back and send updates. You don’t need to connect your inbox to ChatGPT. For example, forward a contractor’s invoice and ask your dot how it compares against the quote, or CC your dot on a scheduling thread…"
+   },
+   "plainAuto": true
+  },
+  {
+   "id": "o-real-estate-agent-in-chatgpt-1208",
+   "date": "2026-12-08",
+   "vendor": "openai",
+   "type": "feature",
+   "change": "add",
+   "app": "ChatGPT",
+   "model": "Real Estate Agent in ChatGPT",
+   "title": "ChatGPT 업데이트 · Real Estate Agent in ChatGPT",
+   "summary": "OpenAI가 ChatGPT에 새 기능을 내놨어요: “Real Estate Agent in ChatGPT”. 대상 요금제는 Free, Go, Plus, Pro예요.",
+   "status": "auto",
+   "src": "o-real-estate-agent-in-chatgpt-1208",
+   "orig": {
+    "title": "Real Estate Agent in ChatGPT",
+    "summary": "Real Estate Agent in ChatGPT. The Real Estate Agent plugin helps residential real estate agents prepare listing and marketing materials, compare properties, organize deal deadlines, and draft client follow-ups. Find Real Estate Agent in Plugins in ChatGPT , or browse the Real Estate collection for related tools. Available on web and desktop for ChatGPT Free, Go, Plus, Pro, and ChatGPT Business Standard and Premium…"
+   },
+   "plainAuto": true
+  },
+  {
+   "id": "a-claude-tag-in-slack-is-now-generally-ava-1208",
+   "date": "2026-12-08",
+   "vendor": "anthropic",
+   "type": "feature",
+   "change": "add",
+   "app": "Claude",
+   "model": "Claude Tag in Slack is now generally available",
+   "title": "Claude 업데이트 · Claude Tag in Slack is now generally available",
+   "summary": "Anthropic이 Claude에 새 기능을 내놨어요: “Claude Tag in Slack is now generally available”. 대상 요금제는 Team, Enterprise예요.",
+   "status": "auto",
+   "src": "a-claude-tag-in-slack-is-now-generally-ava-1208",
+   "orig": {
+    "title": "Claude Tag in Slack is now generally available",
+    "summary": "Claude Tag in Slack is now generally available. Claude Tag in Slack is now generally available on Team and Enterprise plans, so people can tag Claude in a channel it's been added to and hand it work. Generally available Claude Claude Tag +3"
+   },
+   "plainAuto": true
+  },
+  {
+   "id": "a-workload-authorization-grant-is-now-avai-1208",
+   "date": "2026-12-08",
+   "vendor": "anthropic",
+   "type": "feature",
+   "change": "add",
+   "app": "Claude",
+   "model": "Workload Authorization Grant is now available in beta",
+   "title": "Claude 업데이트 · Workload Authorization Grant is now available in beta",
+   "summary": "Anthropic이 Claude에 새 기능을 내놨어요: “Workload Authorization Grant is now available in beta”. 아직 베타예요.",
+   "status": "auto",
+   "src": "a-workload-authorization-grant-is-now-avai-1208",
+   "orig": {
+    "title": "Workload Authorization Grant is now available in beta",
+    "summary": "Workload Authorization Grant is now available in beta. Give each agent in Claude Tag its own short-lived credential for your systems, in place of a shared API key. Beta Claude Claude Tag +4"
+   },
+   "plainAuto": true
+  },
+  {
+   "id": "a-centralized-management-is-now-generally--1208",
+   "date": "2026-12-08",
+   "vendor": "anthropic",
+   "type": "feature",
+   "change": "add",
+   "app": "Claude",
+   "model": "Centralized management is now generally available",
+   "title": "Claude 업데이트 · Centralized management is now generally available",
+   "summary": "Anthropic이 Claude에 새 기능을 내놨어요: “Centralized management is now generally available”.",
+   "status": "auto",
+   "src": "a-centralized-management-is-now-generally--1208",
+   "orig": {
+    "title": "Centralized management is now generally available",
+    "summary": "Centralized management is now generally available. Centralized management is out of beta and now generally available, with support for more than one identity provider per company. Generally available Admin controls Claude +4"
+   },
+   "plainAuto": true
+  },
+  {
+   "id": "a-intuit-quickbooks-in-claude-is-now-avail-1208",
+   "date": "2026-12-08",
+   "vendor": "anthropic",
+   "type": "feature",
+   "change": "add",
+   "app": "Claude",
+   "model": "Intuit QuickBooks in Claude is now available",
+   "title": "Claude 업데이트 · Intuit QuickBooks in Claude is now available",
+   "summary": "Anthropic이 Claude에 새 기능을 내놨어요: “Intuit QuickBooks in Claude is now available”.",
+   "status": "auto",
+   "src": "a-intuit-quickbooks-in-claude-is-now-avail-1208",
+   "orig": {
+    "title": "Intuit QuickBooks in Claude is now available",
+    "summary": "Intuit QuickBooks in Claude is now available. You can now add Intuit QuickBooks in Claude, a plugin for categorizing transactions, reconciling accounts, and managing bills in QuickBooks. Generally available Plugins Claude +3"
+   },
+   "plainAuto": true
+  },
+  {
+   "id": "a-updates-to-our-usage-policy-and-cyber-sa-1208",
+   "date": "2026-12-08",
+   "vendor": "anthropic",
+   "type": "feature",
+   "change": "add",
+   "app": "Claude",
+   "model": "Updates to our Usage Policy and cyber safeguards for cryptanalysis",
+   "title": "Claude 업데이트 · Updates to our Usage Policy and cyber safeguards for cryptanalysis",
+   "summary": "Anthropic이 Claude에 새 기능을 내놨어요: “Updates to our Usage Policy and cyber safeguards for cryptanalysis”.",
+   "status": "auto",
+   "src": "a-updates-to-our-usage-policy-and-cyber-sa-1208",
+   "orig": {
+    "title": "Updates to our Usage Policy and cyber safeguards for cryptanalysis",
+    "summary": "Updates to our Usage Policy and cyber safeguards for cryptanalysis. We're expanding our cyber safeguards and updating our Usage Policy to prevent new or improved ways to break widely used cryptography. Safeguards Claude Claude Platform +4"
+   },
+   "plainAuto": true
+  },
+  {
+   "id": "a-cowork-usage-tags-are-now-in-beta-on-thi-1208",
+   "date": "2026-12-08",
+   "vendor": "anthropic",
+   "type": "feature",
+   "change": "add",
+   "app": "Claude",
+   "model": "Cowork usage tags are now in beta on third-party clouds",
+   "title": "Claude 업데이트 · Cowork usage tags are now in beta on third-party clouds",
+   "summary": "Anthropic이 Claude에 새 기능을 내놨어요: “Cowork usage tags are now in beta on third-party clouds”. 아직 베타예요.",
+   "status": "auto",
+   "src": "a-cowork-usage-tags-are-now-in-beta-on-thi-1208",
+   "orig": {
+    "title": "Cowork usage tags are now in beta on third-party clouds",
+    "summary": "Cowork usage tags are now in beta on third-party clouds. Admins running Claude Desktop on a third-party cloud can now see usage by Cowork project tag, such as client, in beta. Beta Usage and billing Claude +2 Products Claude Claude Code Claude Cowork Claude Duet Claude Tag"
+   },
+   "plainAuto": true
+  },
+  {
+   "id": "o-connect-your-lab-results-and-find-health-1209",
+   "date": "2026-12-09",
+   "vendor": "openai",
+   "type": "feature",
+   "change": "add",
+   "app": "ChatGPT",
+   "model": "Connect your lab results and find healthcare appointments in ChatGPT",
+   "title": "ChatGPT 업데이트 · Connect your lab results and find healthcare appointments in ChatGPT",
+   "summary": "OpenAI가 ChatGPT에 새 기능을 내놨어요: “Connect your lab results and find healthcare appointments in ChatGPT”. 대상 요금제는 Free, Go, Plus, Pro예요.",
+   "status": "auto",
+   "src": "o-connect-your-lab-results-and-find-health-1209",
+   "orig": {
+    "title": "Connect your lab results and find healthcare appointments in ChatGPT",
+    "summary": "Connect your lab results and find healthcare appointments in ChatGPT. You can now connect your lab results from Labcorp and Quest Diagnostics to Health in ChatGPT to see how they’ve changed over time or prepare questions for your next doctor’s visit. Open Health in ChatGPT to connect your lab results. Learn more about Health in ChatGPT . We are also making it easier to find available doctor appointments through…"
+   },
+   "plainAuto": true
+  },
+  {
+   "id": "a-unified-claude-now-works-with-your-own-e-1209",
+   "date": "2026-12-09",
+   "vendor": "anthropic",
+   "type": "feature",
+   "change": "add",
+   "app": "Claude",
+   "model": "Unified Claude now works with your own encryption keys",
+   "title": "Claude 업데이트 · Unified Claude now works with your own encryption keys",
+   "summary": "Anthropic이 Claude에 새 기능을 내놨어요: “Unified Claude now works with your own encryption keys”.",
+   "status": "auto",
+   "src": "a-unified-claude-now-works-with-your-own-e-1209",
+   "orig": {
+    "title": "Unified Claude now works with your own encryption keys",
+    "summary": "Unified Claude now works with your own encryption keys. Unified Claude now works with customer-managed encryption keys (CMEK). Generally available Security and compliance Claude +3"
+   },
+   "plainAuto": true
+  },
+  {
+   "id": "a-explore-is-now-in-beta-1209",
+   "date": "2026-12-09",
+   "vendor": "anthropic",
+   "type": "feature",
+   "change": "add",
+   "app": "Claude",
+   "model": "Explore is now in beta",
+   "title": "Claude 업데이트 · Explore is now in beta",
+   "summary": "Anthropic이 Claude에 새 기능을 내놨어요: “Explore is now in beta”. 아직 베타예요.",
+   "status": "auto",
+   "src": "a-explore-is-now-in-beta-1209",
+   "orig": {
+    "title": "Explore is now in beta",
+    "summary": "Explore is now in beta. Find and build on artifacts your coworkers share with the new Explore page, now in beta on web and desktop. Beta Artifacts Claude +2"
+   },
+   "plainAuto": true
+  },
+  {
+   "id": "a-compliance-api-now-shows-microsoft-purvi-1209",
+   "date": "2026-12-09",
+   "vendor": "anthropic",
+   "type": "feature",
+   "change": "add",
+   "app": "Claude",
+   "model": "Compliance API now shows Microsoft Purview sensitivity labels in beta",
+   "title": "Claude 업데이트 · Compliance API now shows Microsoft Purview sensitivity labels in beta",
+   "summary": "Anthropic이 Claude에 새 기능을 내놨어요: “Compliance API now shows Microsoft Purview sensitivity labels in beta”. 아직 베타예요.",
+   "status": "auto",
+   "src": "a-compliance-api-now-shows-microsoft-purvi-1209",
+   "orig": {
+    "title": "Compliance API now shows Microsoft Purview sensitivity labels in beta",
+    "summary": "Compliance API now shows Microsoft Purview sensitivity labels in beta. In beta, eligible Claude Enterprise organizations can now get the Microsoft Purview sensitivity labels of uploaded files through the Compliance API. Beta Security and compliance Claude +3"
+   },
+   "plainAuto": true
+  },
+  {
+   "id": "o-shop-your-chatgpt-images-designs-and-mer-1210",
+   "date": "2026-12-10",
+   "vendor": "openai",
+   "type": "feature",
+   "change": "add",
+   "app": "ChatGPT",
+   "model": "Shop your ChatGPT Images Designs and Merchandise",
+   "title": "ChatGPT 업데이트 · Shop your ChatGPT Images Designs and Merchandise",
+   "summary": "OpenAI가 ChatGPT에 새 기능을 내놨어요: “Shop your ChatGPT Images Designs and Merchandise”.",
+   "status": "auto",
+   "src": "o-shop-your-chatgpt-images-designs-and-mer-1210",
+   "orig": {
+    "title": "Shop your ChatGPT Images Designs and Merchandise",
+    "summary": "Shop your ChatGPT Images Designs and Merchandise. Now you can order custom gifts with designs you create using ChatGPT Images. Here’s how: Create a new image on Instant by describing an idea or uploading a photo. On mobile, tap the shopping bag in the bottom-left corner of the image ChatGPT creates. On the web, hover over the image and click Shop . Don’t see the option? Ask “How can I order this?” in the same chat…"
+   },
+   "plainAuto": true
+  },
+  {
+   "id": "a-accept-artifact-invites-with-your-existi-1210",
+   "date": "2026-12-10",
+   "vendor": "anthropic",
+   "type": "feature",
+   "change": "add",
+   "app": "Claude",
+   "model": "Accept artifact invites with your existing Claude account",
+   "title": "Claude 업데이트 · Accept artifact invites with your existing Claude account",
+   "summary": "Anthropic이 Claude에 새 기능을 내놨어요: “Accept artifact invites with your existing Claude account”.",
+   "status": "auto",
+   "src": "a-accept-artifact-invites-with-your-existi-1210",
+   "orig": {
+    "title": "Accept artifact invites with your existing Claude account",
+    "summary": "Accept artifact invites with your existing Claude account. You can now accept an artifact invite with your existing Claude account, even if it was sent to an email address you don't use with Claude. Artifacts Claude Individual +2"
+   },
+   "plainAuto": true
+  },
+  {
+   "id": "a-claude-duet-is-out-of-research-preview-1210",
+   "date": "2026-12-10",
+   "vendor": "anthropic",
+   "type": "feature",
+   "change": "add",
+   "app": "Claude",
+   "model": "Claude Duet is out of research preview",
+   "title": "Claude 업데이트 · Claude Duet is out of research preview",
+   "summary": "Anthropic이 Claude에 새 기능을 내놨어요: “Claude Duet is out of research preview”. 대상 요금제는 Pro, Max, Team예요.",
+   "status": "auto",
+   "src": "a-claude-duet-is-out-of-research-preview-1210",
+   "orig": {
+    "title": "Claude Duet is out of research preview",
+    "summary": "Claude Duet is out of research preview. Claude Duet, our proactive agent that checks connected tools like your email and calendar and picks up tasks without waiting to be asked, is out of research preview. Available on Pro, Max, Ultra, and Team plans. Claude Claude Duet Individual +1"
+   },
+   "plainAuto": true
+  },
+  {
+   "id": "a-sharepoint-lists-and-onenote-now-in-clau-1210",
+   "date": "2026-12-10",
+   "vendor": "anthropic",
+   "type": "feature",
+   "change": "add",
+   "app": "Claude",
+   "model": "SharePoint lists and OneNote now in Claude Desktop on third-party (3P)",
+   "title": "Claude 업데이트 · SharePoint lists and OneNote now in Claude Desktop on third-party (3P)",
+   "summary": "Anthropic이 Claude에 새 기능을 내놨어요: “SharePoint lists and OneNote now in Claude Desktop on third-party (3P)”.",
+   "status": "auto",
+   "src": "a-sharepoint-lists-and-onenote-now-in-clau-1210",
+   "orig": {
+    "title": "SharePoint lists and OneNote now in Claude Desktop on third-party (3P)",
+    "summary": "SharePoint lists and OneNote now in Claude Desktop on third-party (3P). For organizations that route Claude Desktop through their own inference provider, the built-in Microsoft 365 connector now works with SharePoint lists and HTML pages, OneNote, and sharing links, as its permission settings allow. Plugins Claude Desktop +1 Products Claude Claude Code Claude Cowork Claude Duet Claude Tag"
+   },
+   "plainAuto": true
+  },
+  {
+   "id": "a-claude-desktop-adds-new-aws-and-google-c-1210",
+   "date": "2026-12-10",
+   "vendor": "anthropic",
+   "type": "feature",
+   "change": "add",
+   "app": "Claude",
+   "model": "Claude Desktop adds new AWS and Google Cloud providers",
+   "title": "Claude 업데이트 · Claude Desktop adds new AWS and Google Cloud providers",
+   "summary": "Anthropic이 Claude에 새 기능을 내놨어요: “Claude Desktop adds new AWS and Google Cloud providers”.",
+   "status": "auto",
+   "src": "a-claude-desktop-adds-new-aws-and-google-c-1210",
+   "orig": {
+    "title": "Claude Desktop adds new AWS and Google Cloud providers",
+    "summary": "Claude Desktop adds new AWS and Google Cloud providers. Organizations that run Claude Desktop on third-party (3P) can now choose Claude Platform on AWS or Claude Models on Google Cloud (Anthropic managed) as their inference provider. Claude Desktop IT and admins"
+   },
+   "plainAuto": true
+  },
+  {
+   "id": "a-admin-api-for-project-tags-is-now-availa-1210",
+   "date": "2026-12-10",
+   "vendor": "anthropic",
+   "type": "feature",
+   "change": "add",
+   "app": "Claude",
+   "model": "Admin API for project tags is now available",
+   "title": "Claude 업데이트 · Admin API for project tags is now available",
+   "summary": "Anthropic이 Claude에 새 기능을 내놨어요: “Admin API for project tags is now available”.",
+   "status": "auto",
+   "src": "a-admin-api-for-project-tags-is-now-availa-1210",
+   "orig": {
+    "title": "Admin API for project tags is now available",
+    "summary": "Admin API for project tags is now available. Claude Enterprise organizations can now set project tags from their own systems, in beta, so usage and cost reports group by the codes they already track. Beta Admin controls Claude +2"
+   },
+   "plainAuto": true
+  },
+  {
+   "id": "o-how-to-use-voice-with-video-1211",
+   "date": "2026-12-11",
+   "vendor": "openai",
+   "type": "feature",
+   "change": "add",
+   "app": "ChatGPT",
+   "model": "How to use Voice with video",
+   "title": "ChatGPT 업데이트 · How to use Voice with video",
+   "summary": "OpenAI가 ChatGPT에 새 기능을 내놨어요: “How to use Voice with video”.",
+   "status": "auto",
+   "src": "o-how-to-use-voice-with-video-1211",
+   "orig": {
+    "title": "How to use Voice with video",
+    "summary": "How to use Voice with video. Eligible subscribers can still share live video or their screen in the ChatGPT app for iOS and Android. Tap Voice (the waveform icon) to start a conversation. Tap the plus (+) button, then More . Choose Live video to share what your camera sees, or Share screen to show what’s on your screen. If you’re using an older version of the ChatGPT app on iOS or Android, you may be prompted to…"
+   },
+   "plainAuto": true
+  },
+  {
+   "id": "a-claude-status-page-uptime-now-measured-b-1211",
+   "date": "2026-12-11",
+   "vendor": "anthropic",
+   "type": "feature",
+   "change": "add",
+   "app": "Claude",
+   "model": "Claude status page uptime now measured by successful requests",
+   "title": "Claude 업데이트 · Claude status page uptime now measured by successful requests",
+   "summary": "Anthropic이 Claude에 새 기능을 내놨어요: “Claude status page uptime now measured by successful requests”.",
+   "status": "auto",
+   "src": "a-claude-status-page-uptime-now-measured-b-1211",
+   "orig": {
+    "title": "Claude status page uptime now measured by successful requests",
+    "summary": "Claude status page uptime now measured by successful requests. Uptime on the Claude status page is now calculated from the share of requests that succeed, reported separately for each Claude API model class, claude.ai, and Claude Code. Claude Claude Platform Claude Code +4"
+   },
+   "plainAuto": true
+  },
+  {
+   "id": "a-request-full-microsoft-365-files-1211",
+   "date": "2026-12-11",
+   "vendor": "anthropic",
+   "type": "feature",
+   "change": "add",
+   "app": "Claude",
+   "model": "Request full Microsoft 365 files",
+   "title": "Claude 업데이트 · Request full Microsoft 365 files",
+   "summary": "Anthropic이 Claude에 새 기능을 내놨어요: “Request full Microsoft 365 files”.",
+   "status": "auto",
+   "src": "a-request-full-microsoft-365-files-1211",
+   "orig": {
+    "title": "Request full Microsoft 365 files",
+    "summary": "Request full Microsoft 365 files. In Claude apps that can save files, Claude can now ask for the full file from Microsoft 365, not just its text. Generally available Plugins Claude +3"
+   },
+   "plainAuto": true
+  },
+  {
+   "id": "a-also-shipped-this-week-december-7-11-1212",
+   "date": "2026-12-12",
+   "vendor": "anthropic",
+   "type": "feature",
+   "change": "add",
+   "app": "Claude",
+   "model": "Also shipped this week: December 7–11",
+   "title": "Claude 업데이트 · Also shipped this week: December 7–11",
+   "summary": "Anthropic이 Claude에 새 기능을 내놨어요: “Also shipped this week: December 7–11”.",
+   "status": "auto",
+   "src": "a-also-shipped-this-week-december-7-11-1212",
+   "orig": {
+    "title": "Also shipped this week: December 7–11",
+    "summary": "Also shipped this week: December 7–11. Developers can now pick up where they left off in Claude Code, and admins get new controls for Claude Code and Claude Desktop on third-party (3P). Claude Individual Team +1"
+   },
+   "plainAuto": true
+  },
+  {
+   "id": "a-ask-about-your-vs-code-terminal-1213",
+   "date": "2026-12-13",
+   "vendor": "anthropic",
+   "type": "feature",
+   "change": "add",
+   "app": "Claude",
+   "model": "Ask about your VS Code terminal",
+   "title": "Claude 업데이트 · Ask about your VS Code terminal",
+   "summary": "Anthropic이 Claude에 새 기능을 내놨어요: “Ask about your VS Code terminal”.",
+   "status": "auto",
+   "src": "a-ask-about-your-vs-code-terminal-1213",
+   "orig": {
+    "title": "Ask about your VS Code terminal",
+    "summary": "Ask about your VS Code terminal. You can now ask Claude why a build failed in VS Code without copying the terminal output into your prompt. Claude Code IDE Engineering +3"
+   },
+   "plainAuto": true
+  },
+  {
+   "id": "o-chat-and-work-are-now-in-one-place-1214",
+   "date": "2026-12-14",
+   "vendor": "openai",
+   "type": "feature",
+   "change": "add",
+   "app": "ChatGPT",
+   "model": "Chat and Work are now in one place",
+   "title": "ChatGPT 업데이트 · Chat and Work are now in one place",
+   "summary": "OpenAI가 ChatGPT에 새 기능을 내놨어요: “Chat and Work are now in one place”. 대상 요금제는 Plus, Pro, Business예요.",
+   "status": "auto",
+   "src": "o-chat-and-work-are-now-in-one-place-1214",
+   "orig": {
+    "title": "Chat and Work are now in one place",
+    "summary": "Chat and Work are now in one place. We're simplifying the ChatGPT experience so you no longer have to switch between Chat and Work tabs to get things done. From a quick question to your most ambitious project, you can now do it all in one conversation. As part of this update, we’re removing the separate Chat and Work tabs. For more complex tasks, ChatGPT can automatically switch from Instant to higher reasoning…"
+   },
+   "plainAuto": true
+  },
+  {
+   "id": "o-skydive-in-chatgpt-for-mac-1214",
+   "date": "2026-12-14",
+   "vendor": "openai",
+   "type": "feature",
+   "change": "add",
+   "app": "ChatGPT",
+   "model": "Skydive in ChatGPT for Mac",
+   "title": "ChatGPT 업데이트 · Skydive in ChatGPT for Mac",
+   "summary": "OpenAI가 ChatGPT에 새 기능을 내놨어요: “Skydive in ChatGPT for Mac”. 대상 요금제는 Pro, Business예요.",
+   "status": "auto",
+   "src": "o-skydive-in-chatgpt-for-mac-1214",
+   "orig": {
+    "title": "Skydive in ChatGPT for Mac",
+    "summary": "Skydive in ChatGPT for Mac. With Skydive, you can ask ChatGPT to show you how to do something on your Mac or do it for you. For example, while you’re working on a presentation, you can ask “How do I change this chart?” and Skydive can point to the right controls. Then say “Make it a bar chart and move the legend to the right” and watch Skydive make the changes. To get started, select Skydive at the bottom of the…"
+   },
+   "plainAuto": true
+  },
+  {
+   "id": "a-claude-design-is-now-built-into-claude-1214",
+   "date": "2026-12-14",
+   "vendor": "anthropic",
+   "type": "feature",
+   "change": "add",
+   "app": "Claude",
+   "model": "Claude Design is now built into Claude",
+   "title": "Claude 업데이트 · Claude Design is now built into Claude",
+   "summary": "Anthropic이 Claude에 새 기능을 내놨어요: “Claude Design is now built into Claude”.",
+   "status": "auto",
+   "src": "a-claude-design-is-now-built-into-claude-1214",
+   "orig": {
+    "title": "Claude Design is now built into Claude",
+    "summary": "Claude Design is now built into Claude. You can now go from an idea to a design in the same Claude conversation, so we closed the separate site at claude.ai/design on December 14, 2026. Artifacts Design Claude +3"
+   },
+   "plainAuto": true
+  },
+  {
+   "id": "a-move-chats-into-projects-1214",
+   "date": "2026-12-14",
+   "vendor": "anthropic",
+   "type": "feature",
+   "change": "add",
+   "app": "Claude",
+   "model": "Move chats into projects",
+   "title": "Claude 업데이트 · Move chats into projects",
+   "summary": "Anthropic이 Claude에 새 기능을 내놨어요: “Move chats into projects”. 대상 요금제는 Pro, Max예요.",
+   "status": "auto",
+   "src": "a-move-chats-into-projects-1214",
+   "orig": {
+    "title": "Move chats into projects",
+    "summary": "Move chats into projects. You can now move your own chats into your private projects, in beta on Pro, Max, and Ultra plans. Beta Projects Claude +1"
+   },
+   "plainAuto": true
+  },
+  {
+   "id": "a-ask-claude-for-a-home-screen-widget-1214",
+   "date": "2026-12-14",
+   "vendor": "anthropic",
+   "type": "feature",
+   "change": "add",
+   "app": "Claude",
+   "model": "Ask Claude for a Home Screen widget",
+   "title": "Claude 업데이트 · Ask Claude for a Home Screen widget",
+   "summary": "Anthropic이 Claude에 새 기능을 내놨어요: “Ask Claude for a Home Screen widget”. 대상 요금제는 Pro, Max예요.",
+   "status": "auto",
+   "src": "a-ask-claude-for-a-home-screen-widget-1214",
+   "orig": {
+    "title": "Ask Claude for a Home Screen widget",
+    "summary": "Ask Claude for a Home Screen widget. In the Claude app for iPhone, iPad, and Android, you can now ask Claude for a personal Home Screen widget, in beta on Pro, Max, and Ultra plans. Beta Claude Mobile +1"
+   },
+   "plainAuto": true
+  },
+  {
+   "id": "a-claude-docs-links-can-now-open-without-a-1214",
+   "date": "2026-12-14",
+   "vendor": "anthropic",
+   "type": "feature",
+   "change": "add",
+   "app": "Claude",
+   "model": "Claude Docs links can now open without an account",
+   "title": "Claude 업데이트 · Claude Docs links can now open without an account",
+   "summary": "Anthropic이 Claude에 새 기능을 내놨어요: “Claude Docs links can now open without an account”.",
+   "status": "auto",
+   "src": "a-claude-docs-links-can-now-open-without-a-1214",
+   "orig": {
+    "title": "Claude Docs links can now open without an account",
+    "summary": "Claude Docs links can now open without an account. Most new Claude Docs you share by link can now open for people who don't have a Claude account. Artifacts Claude Enterprise +2"
+   },
+   "plainAuto": true
+  },
+  {
+   "id": "o-email-your-dot-on-chatgpt-plus-1215",
+   "date": "2026-12-15",
+   "vendor": "openai",
+   "type": "feature",
+   "change": "add",
+   "app": "ChatGPT",
+   "model": "Email your dot on ChatGPT Plus",
+   "title": "ChatGPT 업데이트 · Email your dot on ChatGPT Plus",
+   "summary": "OpenAI가 ChatGPT에 새 기능을 내놨어요: “Email your dot on ChatGPT Plus”. 대상 요금제는 Plus, Pro, Business, Enterprise예요.",
+   "status": "auto",
+   "src": "o-email-your-dot-on-chatgpt-plus-1215",
+   "orig": {
+    "title": "Email your dot on ChatGPT Plus",
+    "summary": "Email your dot on ChatGPT Plus. We’re rolling out email for dots on ChatGPT Plus. Once you have access, you can claim an email address for your dot and send it tasks from your inbox, forward a thread or attachment, or CC your dot on a conversation and tell it how to help. Your dot can email you back and send updates. You don’t need to connect your inbox to ChatGPT. For example, forward a contractor’s invoice and ask…"
+   },
+   "plainAuto": true
+  },
+  {
+   "id": "o-updated-voices-in-read-aloud-1215",
+   "date": "2026-12-15",
+   "vendor": "openai",
+   "type": "feature",
+   "change": "add",
+   "app": "ChatGPT",
+   "model": "Updated voices in Read Aloud",
+   "title": "ChatGPT 업데이트 · Updated voices in Read Aloud",
+   "summary": "OpenAI가 ChatGPT에 새 기능을 내놨어요: “Updated voices in Read Aloud”.",
+   "status": "auto",
+   "src": "o-updated-voices-in-read-aloud-1215",
+   "orig": {
+    "title": "Updated voices in Read Aloud",
+    "summary": "Updated voices in Read Aloud. We’re rolling out improved voices in Read Aloud in ChatGPT. If you prefer the older voices, you can switch back to the older model for the next 21 days: Open ChatGPT on the web (this setting is unavailable on mobile apps.) Go to Settings → Voice → Read Aloud → Model . Select Legacy . This setting is only available on the web, but your choice applies across all your devices. You can…"
+   },
+   "plainAuto": true
+  },
+  {
+   "id": "a-design-and-slides-are-now-generally-avai-1215",
+   "date": "2026-12-15",
+   "vendor": "anthropic",
+   "type": "feature",
+   "change": "add",
+   "app": "Claude",
+   "model": "Design and Slides are now generally available in Claude Desktop on 3P",
+   "title": "Claude 업데이트 · Design and Slides are now generally available in Claude Desktop on 3P",
+   "summary": "Anthropic이 Claude에 새 기능을 내놨어요: “Design and Slides are now generally available in Claude Desktop on 3P”.",
+   "status": "auto",
+   "src": "a-design-and-slides-are-now-generally-avai-1215",
+   "orig": {
+    "title": "Design and Slides are now generally available in Claude Desktop on 3P",
+    "summary": "Design and Slides are now generally available in Claude Desktop on 3P. Design and Slides, for making designs and slide decks with Claude, are now generally available in Claude Desktop on third-party (3P). Generally available Design Claude +2"
+   },
+   "plainAuto": true
+  },
+  {
+   "id": "a-voice-conversations-in-claude-code-1215",
+   "date": "2026-12-15",
+   "vendor": "anthropic",
+   "type": "feature",
+   "change": "add",
+   "app": "Claude",
+   "model": "Voice conversations in Claude Code",
+   "title": "Claude 업데이트 · Voice conversations in Claude Code",
+   "summary": "Anthropic이 Claude에 새 기능을 내놨어요: “Voice conversations in Claude Code”. 대상 요금제는 Pro, Max, Team예요.",
+   "status": "auto",
+   "src": "a-voice-conversations-in-claude-code-1215",
+   "orig": {
+    "title": "Voice conversations in Claude Code",
+    "summary": "Voice conversations in Claude Code. You can now have a voice conversation with Claude in Claude Code on web and desktop, in beta on Pro, Max, Ultra, and Team plans. Beta Voice Claude Code +2"
+   },
+   "plainAuto": true
+  },
+  {
+   "id": "a-claude-profiles-now-available-on-max-pla-1215",
+   "date": "2026-12-15",
+   "vendor": "anthropic",
+   "type": "feature",
+   "change": "add",
+   "app": "Claude",
+   "model": "Claude profiles now available on Max plans",
+   "title": "Claude 업데이트 · Claude profiles now available on Max plans",
+   "summary": "Anthropic이 Claude에 새 기능을 내놨어요: “Claude profiles now available on Max plans”. 대상 요금제는 Max예요.",
+   "status": "auto",
+   "src": "a-claude-profiles-now-available-on-max-pla-1215",
+   "orig": {
+    "title": "Claude profiles now available on Max plans",
+    "summary": "Claude profiles now available on Max plans. Claude profiles and usernames, in beta, now come with Max plans as well as Ultra, so Max subscribers can set up their own profile. Beta Artifacts Claude +1"
+   },
+   "plainAuto": true
+  },
+  {
+   "id": "a-buddy-is-back-1215",
+   "date": "2026-12-15",
+   "vendor": "anthropic",
+   "type": "feature",
+   "change": "add",
+   "app": "Claude",
+   "model": "/buddy is back",
+   "title": "Claude 업데이트 · /buddy is back",
+   "summary": "Anthropic이 Claude에 새 기능을 내놨어요: “/buddy is back”. 대상 요금제는 Pro, Max예요.",
+   "status": "auto",
+   "src": "a-buddy-is-back-1215",
+   "orig": {
+    "title": "/buddy is back",
+    "summary": "/buddy is back. Now hatching on Pro, Max, and Ultra accounts through Jan 3. Generally available Claude Code Desktop +4 Products Claude Claude Code Claude Cowork Claude Duet Claude Tag"
+   },
+   "plainAuto": true
+  },
+  {
+   "id": "a-salesforce-in-claude-is-now-generally-av-1215",
+   "date": "2026-12-15",
+   "vendor": "anthropic",
+   "type": "feature",
+   "change": "add",
+   "app": "Claude",
+   "model": "Salesforce in Claude is now generally available",
+   "title": "Claude 업데이트 · Salesforce in Claude is now generally available",
+   "summary": "Anthropic이 Claude에 새 기능을 내놨어요: “Salesforce in Claude is now generally available”. 대상 요금제는 Team, Enterprise예요.",
+   "status": "auto",
+   "src": "a-salesforce-in-claude-is-now-generally-av-1215",
+   "orig": {
+    "title": "Salesforce in Claude is now generally available",
+    "summary": "Salesforce in Claude is now generally available. Salesforce in Claude is now generally available on Team and Enterprise plans, with new skills for Marketing, Revenue Cloud, and B2B Commerce. Generally available Plugins Claude +3"
+   },
+   "plainAuto": true
+  },
+  {
+   "id": "a-ssh-sessions-in-claude-desktop-are-now-g-1215",
+   "date": "2026-12-15",
+   "vendor": "anthropic",
+   "type": "feature",
+   "change": "add",
+   "app": "Claude",
+   "model": "SSH sessions in Claude Desktop are now generally available",
+   "title": "Claude 업데이트 · SSH sessions in Claude Desktop are now generally available",
+   "summary": "Anthropic이 Claude에 새 기능을 내놨어요: “SSH sessions in Claude Desktop are now generally available”.",
+   "status": "auto",
+   "src": "a-ssh-sessions-in-claude-desktop-are-now-g-1215",
+   "orig": {
+    "title": "SSH sessions in Claude Desktop are now generally available",
+    "summary": "SSH sessions in Claude Desktop are now generally available. SSH sessions in Claude Desktop's Code tab are now generally available, so you can run Claude Code on a remote machine you manage. Generally available Claude Code Desktop +4"
+   },
+   "plainAuto": true
+  },
+  {
+   "id": "a-mcp-events-are-now-in-beta-in-claude-cod-1215",
+   "date": "2026-12-15",
+   "vendor": "anthropic",
+   "type": "feature",
+   "change": "add",
+   "app": "Claude",
+   "model": "MCP events are now in beta in Claude Code",
+   "title": "Claude 업데이트 · MCP events are now in beta in Claude Code",
+   "summary": "Anthropic이 Claude에 새 기능을 내놨어요: “MCP events are now in beta in Claude Code”. 아직 베타예요.",
+   "status": "auto",
+   "src": "a-mcp-events-are-now-in-beta-in-claude-cod-1215",
+   "orig": {
+    "title": "MCP events are now in beta in Claude Code",
+    "summary": "MCP events are now in beta in Claude Code. We’re testing a way for Claude Code to react to events from MCP servers, and we’d like your feedback. Beta Plugins Claude Code +2"
+   },
+   "plainAuto": true
+  },
+  {
+   "id": "a-sign-in-to-plugins-with-your-claude-acco-1216",
+   "date": "2026-12-16",
+   "vendor": "anthropic",
+   "type": "feature",
+   "change": "add",
+   "app": "Claude",
+   "model": "Sign in to plugins with your Claude account",
+   "title": "Claude 업데이트 · Sign in to plugins with your Claude account",
+   "summary": "Anthropic이 Claude에 새 기능을 내놨어요: “Sign in to plugins with your Claude account”.",
+   "status": "auto",
+   "src": "a-sign-in-to-plugins-with-your-claude-acco-1216",
+   "orig": {
+    "title": "Sign in to plugins with your Claude account",
+    "summary": "Sign in to plugins with your Claude account. Now in beta: sign up for or sign in to supported plugins with your Claude account, so you have one less login to manage. Beta Plugins Claude +3"
+   },
+   "plainAuto": true
+  },
+  {
+   "id": "a-connect-multiple-google-accounts-1216",
+   "date": "2026-12-16",
+   "vendor": "anthropic",
+   "type": "feature",
+   "change": "add",
+   "app": "Claude",
+   "model": "Connect multiple Google accounts",
+   "title": "Claude 업데이트 · Connect multiple Google accounts",
+   "summary": "Anthropic이 Claude에 새 기능을 내놨어요: “Connect multiple Google accounts”.",
+   "status": "auto",
+   "src": "a-connect-multiple-google-accounts-1216",
+   "orig": {
+    "title": "Connect multiple Google accounts",
+    "summary": "Connect multiple Google accounts. You can now connect more than one Gmail, Google Calendar, or Google Drive account, so you can search all your inboxes or find a time that works across your calendars in a single chat. Beta Claude Individual"
+   },
+   "plainAuto": true
+  },
+  {
+   "id": "a-claude-for-powerpoint-now-builds-slides--1216",
+   "date": "2026-12-16",
+   "vendor": "anthropic",
+   "type": "feature",
+   "change": "add",
+   "app": "Claude",
+   "model": "Claude for PowerPoint now builds slides in parallel",
+   "title": "Claude 업데이트 · Claude for PowerPoint now builds slides in parallel",
+   "summary": "Anthropic이 Claude에 새 기능을 내놨어요: “Claude for PowerPoint now builds slides in parallel”.",
+   "status": "auto",
+   "src": "a-claude-for-powerpoint-now-builds-slides--1216",
+   "orig": {
+    "title": "Claude for PowerPoint now builds slides in parallel",
+    "summary": "Claude for PowerPoint now builds slides in parallel. Claude for PowerPoint now builds several slides at once, so you can get a full deck back sooner. Generally available Claude Claude for Microsoft 365 +3"
+   },
+   "plainAuto": true
+  },
+  {
+   "id": "a-claude-for-word-now-lists-its-redlines-i-1216",
+   "date": "2026-12-16",
+   "vendor": "anthropic",
+   "type": "feature",
+   "change": "add",
+   "app": "Claude",
+   "model": "Claude for Word now lists its redlines in one place",
+   "title": "Claude 업데이트 · Claude for Word now lists its redlines in one place",
+   "summary": "Anthropic이 Claude에 새 기능을 내놨어요: “Claude for Word now lists its redlines in one place”.",
+   "status": "auto",
+   "src": "a-claude-for-word-now-lists-its-redlines-i-1216",
+   "orig": {
+    "title": "Claude for Word now lists its redlines in one place",
+    "summary": "Claude for Word now lists its redlines in one place. Claude for Word now lists its edits to a counterparty's markup as tracked changes in one place, so you can accept or reject each one. Claude Claude for Microsoft 365 Legal +3"
+   },
+   "plainAuto": true
+  },
+  {
+   "id": "a-you-can-now-send-and-save-files-with-man-1216",
+   "date": "2026-12-16",
+   "vendor": "anthropic",
+   "type": "feature",
+   "change": "add",
+   "app": "Claude",
+   "model": "You can now send and save files with managed MCP servers",
+   "title": "Claude 업데이트 · You can now send and save files with managed MCP servers",
+   "summary": "Anthropic이 Claude에 새 기능을 내놨어요: “You can now send and save files with managed MCP servers”.",
+   "status": "auto",
+   "src": "a-you-can-now-send-and-save-files-with-man-1216",
+   "orig": {
+    "title": "You can now send and save files with managed MCP servers",
+    "summary": "You can now send and save files with managed MCP servers. In Claude Desktop on third-party (3P), you can now send files to the HTTP servers among your managed Model Context Protocol (MCP) servers and save the files they return. Claude Desktop IT and admins"
+   },
+   "plainAuto": true
+  },
+  {
+   "id": "o-your-dot-on-apple-watch-1217",
+   "date": "2026-12-17",
+   "vendor": "openai",
+   "type": "feature",
+   "change": "add",
+   "app": "ChatGPT",
+   "model": "Your dot on Apple Watch",
+   "title": "ChatGPT 업데이트 · Your dot on Apple Watch",
+   "summary": "OpenAI가 ChatGPT에 새 기능을 내놨어요: “Your dot on Apple Watch”. 대상 요금제는 Plus, Pro, Business, Enterprise, Edu예요.",
+   "status": "auto",
+   "src": "o-your-dot-on-apple-watch-1217",
+   "orig": {
+    "title": "Your dot on Apple Watch",
+    "summary": "Your dot on Apple Watch. You can now see messages from your dot, type or dictate a reply, or start an in-app voice call with your dot in the new ChatGPT app on Apple Watch. You can also add shortcuts for chat, dictation, and voice calls to your watch face. Once you sign in with your iPhone, your watch can connect over Wi-Fi or cellular on its own. You can leave your phone at home and talk to your dot through ChatGPT…"
+   },
+   "plainAuto": true
+  },
+  {
+   "id": "a-claude-sheets-is-now-generally-available-1217",
+   "date": "2026-12-17",
+   "vendor": "anthropic",
+   "type": "feature",
+   "change": "add",
+   "app": "Claude",
+   "model": "Claude Sheets is now generally available",
+   "title": "Claude 업데이트 · Claude Sheets is now generally available",
+   "summary": "Anthropic이 Claude에 새 기능을 내놨어요: “Claude Sheets is now generally available”.",
+   "status": "auto",
+   "src": "a-claude-sheets-is-now-generally-available-1217",
+   "orig": {
+    "title": "Claude Sheets is now generally available",
+    "summary": "Claude Sheets is now generally available. Ask for a tracker, budget, or financial model, and Claude builds a working sheet that you, your team, and Claude can edit together. Generally available Artifacts Claude +3"
+   },
+   "plainAuto": true
+  },
+  {
+   "id": "a-claude-whiteboards-is-now-generally-avai-1217",
+   "date": "2026-12-17",
+   "vendor": "anthropic",
+   "type": "feature",
+   "change": "add",
+   "app": "Claude",
+   "model": "Claude Whiteboards is now generally available",
+   "title": "Claude 업데이트 · Claude Whiteboards is now generally available",
+   "summary": "Anthropic이 Claude에 새 기능을 내놨어요: “Claude Whiteboards is now generally available”.",
+   "status": "auto",
+   "src": "a-claude-whiteboards-is-now-generally-avai-1217",
+   "orig": {
+    "title": "Claude Whiteboards is now generally available",
+    "summary": "Claude Whiteboards is now generally available. Claude Whiteboards, where your team brainstorms with Claude on a shared board, is now generally available. Generally available Artifacts Claude +3"
+   },
+   "plainAuto": true
+  },
+  {
+   "id": "a-claude-motion-is-now-generally-available-1217",
+   "date": "2026-12-17",
+   "vendor": "anthropic",
+   "type": "feature",
+   "change": "add",
+   "app": "Claude",
+   "model": "Claude Motion is now generally available",
+   "title": "Claude 업데이트 · Claude Motion is now generally available",
+   "summary": "Anthropic이 Claude에 새 기능을 내놨어요: “Claude Motion is now generally available”. 대상 요금제는 Team, Enterprise예요.",
+   "status": "auto",
+   "src": "a-claude-motion-is-now-generally-available-1217",
+   "orig": {
+    "title": "Claude Motion is now generally available",
+    "summary": "Claude Motion is now generally available. Claude Motion is now generally available on Team and Enterprise plans: animate your charts, text, shapes, and images, then change any word, number, or timing. Generally available Artifacts Claude +2"
+   },
+   "plainAuto": true
+  },
+  {
+   "id": "a-claude-data-certified-queries-and-live-s-1217",
+   "date": "2026-12-17",
+   "vendor": "anthropic",
+   "type": "feature",
+   "change": "add",
+   "app": "Claude",
+   "model": "Claude Data certified queries and live sharing now generally available",
+   "title": "Claude 업데이트 · Claude Data certified queries and live sharing now generally available",
+   "summary": "Anthropic이 Claude에 새 기능을 내놨어요: “Claude Data certified queries and live sharing now generally available”.",
+   "status": "auto",
+   "src": "a-claude-data-certified-queries-and-live-s-1217",
+   "orig": {
+    "title": "Claude Data certified queries and live sharing now generally available",
+    "summary": "Claude Data certified queries and live sharing now generally available. Certified queries and live sharing in Claude Data are now out of beta. Generally available Artifacts Claude +3"
+   },
+   "plainAuto": true
+  },
+  {
+   "id": "a-dictate-with-quick-write-1217",
+   "date": "2026-12-17",
+   "vendor": "anthropic",
+   "type": "feature",
+   "change": "add",
+   "app": "Claude",
+   "model": "Dictate with quick write",
+   "title": "Claude 업데이트 · Dictate with quick write",
+   "summary": "Anthropic이 Claude에 새 기능을 내놨어요: “Dictate with quick write”.",
+   "status": "auto",
+   "src": "a-dictate-with-quick-write-1217",
+   "orig": {
+    "title": "Dictate with quick write",
+    "summary": "Dictate with quick write. Quick write, now rolling out in beta, lets you dictate with Claude in other apps on macOS, Windows, and Linux (X11), and what you say is typed where your cursor is. Beta Voice Claude +2"
+   },
+   "plainAuto": true
+  },
+  {
+   "id": "a-claude-conjectures-1217",
+   "date": "2026-12-17",
+   "vendor": "anthropic",
+   "type": "feature",
+   "change": "add",
+   "model": "Claude Conjectures",
+   "title": "Claude Conjectures 기능 추가",
+   "summary": "Anthropic이 Claude Conjectures 기능을 추가했어요.",
+   "status": "auto",
+   "src": null,
+   "orig": {
+    "title": "Introducing Claude Conjectures",
+    "summary": "Introducing Claude Conjectures. Our molecular biology team has worked with Claude to produce tens of thousands of candidate discoveries. Today, we’re sharing the first several hundred in an open catalog, Claude Conjectures, and providing up to $100 million in grants for scientists to test them.  The conjectures are supported by strong evidence, but they haven’t been confirmed by experiment. Some won’t hold up and…"
    },
    "plainAuto": true
   }
@@ -1790,7 +2888,7 @@
    7.5
   ]
  ],
- "checked": "2026-12-18 21:07 KST",
+ "checked": "2026-12-19 00:00 KST",
  "errors": [],
  "watch": [
   {
@@ -1848,6 +2946,51 @@
    "items": 60
   },
   {
+   "id": "chatgpt-rn",
+   "vendor": "openai",
+   "name": "ChatGPT 릴리스 노트",
+   "kind": "notes",
+   "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+   "ok": true,
+   "items": 120
+  },
+  {
+   "id": "claude-changelog",
+   "vendor": "anthropic",
+   "name": "Claude 변경 기록",
+   "kind": "notes",
+   "url": "https://claude.com/changelog",
+   "ok": true,
+   "items": 52
+  },
+  {
+   "id": "openai-yt",
+   "vendor": "openai",
+   "name": "OpenAI YouTube",
+   "kind": "atom",
+   "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCXZCJLdBC09xxGZ6gcdrc6A",
+   "ok": true,
+   "items": 15
+  },
+  {
+   "id": "anthropic-yt",
+   "vendor": "anthropic",
+   "name": "Anthropic YouTube",
+   "kind": "atom",
+   "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCrDwWp7EBBv4NwvScIpBDOA",
+   "ok": true,
+   "items": 15
+  },
+  {
+   "id": "deepmind-yt",
+   "vendor": "google",
+   "name": "Google DeepMind YouTube",
+   "kind": "atom",
+   "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCP7jMXSY2xbc3KCAE0MHQ-A",
+   "ok": true,
+   "items": 15
+  },
+  {
    "id": "anthropic-news",
    "vendor": "anthropic",
    "name": "Anthropic News",
@@ -1858,6 +3001,35 @@
   }
  ],
  "alerts": [
+  {
+   "at": "2026-12-19 00:00 KST",
+   "count": 53,
+   "channels": [
+    "ntfy"
+   ],
+   "items": [
+    "a-the-plugins-page-is-now-available-on-ent-1207",
+    "a-bringing-quickbooks-financial-platform-i-1207",
+    "a-new-look-is-now-available-in-claude-code-1207",
+    "o-email-your-dot-1208",
+    "o-real-estate-agent-in-chatgpt-1208",
+    "a-claude-tag-in-slack-is-now-generally-ava-1208",
+    "a-workload-authorization-grant-is-now-avai-1208",
+    "a-centralized-management-is-now-generally--1208",
+    "a-intuit-quickbooks-in-claude-is-now-avail-1208",
+    "a-updates-to-our-usage-policy-and-cyber-sa-1208",
+    "a-cowork-usage-tags-are-now-in-beta-on-thi-1208",
+    "o-connect-your-lab-results-and-find-health-1209",
+    "a-unified-claude-now-works-with-your-own-e-1209",
+    "a-explore-is-now-in-beta-1209",
+    "a-compliance-api-now-shows-microsoft-purvi-1209",
+    "o-shop-your-chatgpt-images-designs-and-mer-1210",
+    "a-accept-artifact-invites-with-your-existi-1210",
+    "a-claude-duet-is-out-of-research-preview-1210",
+    "a-sharepoint-lists-and-onenote-now-in-clau-1210",
+    "a-claude-desktop-adds-new-aws-and-google-c-1210"
+   ]
+  },
   {
    "at": "2026-12-17 06:07 KST",
    "count": 2,
