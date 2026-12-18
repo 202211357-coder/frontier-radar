@@ -116,6 +116,17 @@ def plain_ko(ev: dict, text: str, name_re: re.Pattern | None = None) -> str:
     model, typ = ev["model"], ev["type"]
     blob = f"{ev.get('title', '')} {text}"
     out = []
+    if typ == "feature" and ev.get("app"):  # a headline from an app's release notes, quoted as written
+        out.append(f"{vendor}{ga} {ev['app']}{'에서 기능을 종료한다고 알렸어요' if ev.get('change') == 'end' else '에 새 기능을 내놨어요'}: “{model}”.")
+        # plan names only where they read as plans ("Plus, Pro, and Business users", "on Max plans"), not "Go to Settings"
+        plan_ctx = r"(?=(?:,|\s+and\b|\s+or\b|\s+users\b|\s+plans?\b|\s+tiers?\b|\s+subscribers\b|\s+accounts?\b|\s*\.|\s*$))"
+        plans = [p for p in ("Free", "Go", "Plus", "Pro", "Max", "Business", "Team", "Enterprise", "Edu") if re.search(rf"\b{p}\b{plan_ctx}", text)]
+        if plans:
+            out.append(f"대상 요금제는 {', '.join(plans)}예요.")
+        head = ev.get("orig", {}).get("title") or model
+        if re.search(r"\b(beta|research preview)\b", head, re.I) and not re.search(r"\bout of\b", head, re.I):
+            out.append("아직 베타예요.")
+        return " ".join(out)
     if typ == "feature":  # a specialised variant or product feature: a short sentence, and where it can be used
         if ev.get("change") == "end":
             return f"{vendor}{ga} {model} 제공 종료 일정을 알렸어요."
@@ -190,6 +201,8 @@ def title_ko(ev: dict, text: str) -> str:
     """A short Korean headline from the record itself, in place of the source's English title or a bare date."""
     model, typ = ev["model"], ev["type"]
     blob = f"{ev.get('title', '')} {text}"
+    if typ == "feature" and ev.get("app"):
+        return f"{ev['app']} {'기능 종료' if ev.get('change') == 'end' else '업데이트'} · {model}"
     if typ == "feature":
         return f"{model} {'제공 종료' if ev.get('change') == 'end' else '기능 추가'}"
     if typ == "retire":

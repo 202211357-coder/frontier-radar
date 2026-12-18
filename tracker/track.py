@@ -47,6 +47,15 @@ SOURCES = [
     {"id": "openai-news", "name": "OpenAI News RSS", "vendor": "openai", "kind": "rss", "url": "https://openai.com/news/rss.xml"},
     {"id": "google-ai", "name": "Google AI 블로그 RSS", "vendor": "google", "kind": "rss", "url": "https://blog.google/technology/ai/rss/"},
     {"id": "deepmind", "name": "Google DeepMind 블로그 RSS", "vendor": "google", "kind": "rss", "url": "https://deepmind.google/blog/rss.xml"},
+    # what changes in the apps: one entry per headline (Duet, Explore, Skydive, usage limits...)
+    {"id": "chatgpt-rn", "name": "ChatGPT 릴리스 노트", "vendor": "openai", "kind": "notes", "style": "headings", "product": "ChatGPT",
+     "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"},
+    {"id": "claude-changelog", "name": "Claude 변경 기록", "vendor": "anthropic", "kind": "notes", "style": "dated-titles", "product": "Claude",
+     "url": "https://claude.com/changelog", "pages": 4},
+    # the companies' official YouTube channels
+    {"id": "openai-yt", "name": "OpenAI YouTube", "vendor": "openai", "kind": "atom", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCXZCJLdBC09xxGZ6gcdrc6A"},
+    {"id": "anthropic-yt", "name": "Anthropic YouTube", "vendor": "anthropic", "kind": "atom", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCrDwWp7EBBv4NwvScIpBDOA"},
+    {"id": "deepmind-yt", "name": "Google DeepMind YouTube", "vendor": "google", "kind": "atom", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCP7jMXSY2xbc3KCAE0MHQ-A"},
     # Anthropic has no news feed: watch article links on the news index
     {"id": "anthropic-news", "name": "Anthropic News", "vendor": "anthropic", "kind": "links", "url": "https://www.anthropic.com/news", "base": "https://www.anthropic.com"},
 ]
@@ -154,6 +163,73 @@ def collect_dated(src):
     return out
 
 
+SHORT_MONTHS = "Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec"
+NOTE_DATE_RE = re.compile(rf"^((?:{MONTHS})|(?:{SHORT_MONTHS}))\.? (\d{{1,2}}), (20\d\d)\s*(.*)$")
+# Claude changelog tags: an entry for the apps names a Claude product; one only for the developer platform does not
+CLAUDE_APP_TAG = re.compile(r"\bClaude\b(?! Platform| Managed| API)|Claude Code|Claude Duet|Claude Science|Claude Tag|Artifacts|Voice|Claude Individual")
+
+
+def collect_notes(src):
+    """Product release notes: one candidate per headline, with the lines under it."""
+    lines = []
+    for n in range(1, src.get("pages", 1) + 1):  # a paged changelog: about two weeks over its first pages
+        page = html_text(get(src["url"] + (f"?page={n}" if n > 1 else "")).text)
+        lines += [x for x in (re.sub(r"\s+", " ", y).strip() for y in page.split("\n")) if x]
+    out, date, cur = [], None, None
+
+    def flush():
+        nonlocal cur
+        if cur and cur["body"]:
+            body = cur["body"][:8]
+            if src["id"] == "claude-changelog" and (not CLAUDE_APP_TAG.search(body[-1]) or body[-1].startswith("Admin controls")):
+                cur = None
+                return
+            out.append({"key": key_of(src["id"], cur["date"], cur["title"]), "vendor": src["vendor"], "source": src["id"],
+                        "date": cur["date"], "title": cur["title"][:160], "text": (cur["title"] + ". " + " ".join(body))[:1500],
+                        "url": src["url"], "app": src.get("product", "")})
+        cur = None
+
+    for i, line in enumerate(lines):
+        m = NOTE_DATE_RE.match(line)
+        if m:
+            mon = m.group(1)[:3].title()
+            date = f"{m.group(3)}-{SHORT_MONTHS.split('|').index(mon) + 1:02d}-{int(m.group(2)):02d}"
+            if m.group(4) and src.get("style") == "dated-titles":  # "Dec 17, 2026 Claude Sheets is now generally available"
+                flush()
+                cur = {"date": date, "title": m.group(4), "body": []}
+            elif src.get("style") == "headings":
+                flush()
+            continue
+        if date is None or line.startswith(("©", "View more", "Was this article helpful")):
+            continue
+        nxt = lines[i + 1] if i + 1 < len(lines) else ""
+        if (src.get("style") == "headings" and len(line) <= 90 and not re.search(r"[.!?:;,)]$", line)
+                and len(nxt) > len(line) and not NOTE_DATE_RE.match(nxt)):
+            flush()
+            cur = {"date": date, "title": line, "body": []}
+        elif cur is not None:
+            cur["body"].append(line)
+        if len(out) >= 120:
+            break
+    flush()
+    return out
+
+
+def collect_atom(src):
+    """A YouTube channel's feed (Atom): title, link, date and description of each video."""
+    ns = {"a": "http://www.w3.org/2005/Atom", "m": "http://search.yahoo.com/mrss/"}
+    root = ET.fromstring(get(src["url"]).content)
+    out = []
+    for e in root.findall("a:entry", ns):
+        title = (e.findtext("a:title", namespaces=ns) or "").strip()
+        link = (e.find("a:link", ns).get("href") if e.find("a:link", ns) is not None else "") or ""
+        date = (e.findtext("a:published", namespaces=ns) or "")[:10] or dt.datetime.now(KST).date().isoformat()
+        desc = e.findtext("m:group/m:description", namespaces=ns) or ""
+        out.append({"key": key_of(src["id"], link or title), "vendor": src["vendor"], "source": src["id"],
+                    "date": date, "title": title, "text": f"{title}. {desc}"[:1500], "url": link})
+    return out
+
+
 def collect_rss(src):
     root = ET.fromstring(get(src["url"]).content)
     out = []
@@ -186,7 +262,7 @@ def collect_links(src):
     return out
 
 
-COLLECT = {"dated": collect_dated, "rss": collect_rss, "links": collect_links}
+COLLECT = {"dated": collect_dated, "rss": collect_rss, "links": collect_links, "notes": collect_notes, "atom": collect_atom}
 
 
 def _model_in(text: str) -> bool:
@@ -203,14 +279,21 @@ FEATURE_TITLE_RE = re.compile(r"^(introducing|bringing|meet|announcing|launching
 STORY_RE = re.compile(r"^how\b|\b(uses?|using|builds?|built|powers?|helps?|scales?|transforms?|case study|customers?|partners? with|partnership)\b", re.I)
 
 
+FEED_IDS = ("openai-news", "google-ai", "deepmind", "anthropic-news", "openai-yt", "anthropic-yt", "deepmind-yt")
+
+
 def product_news(c) -> bool:
+    """A product feature announced in the companies' own news or videos: the title announces it ("Introducing ...",
+    "Meet ...", "... is now available") and names one of their products, or opens with Introducing/Meet/Announcing."""
     t = c["title"]
-    return bool(c["source"] in ("openai-news", "google-ai", "deepmind", "anthropic-news") and PRODUCT_RE.search(t)
-                and FEATURE_TITLE_RE.search(t) and not STORY_RE.search(t))
+    return bool(c["source"] in FEED_IDS and FEATURE_TITLE_RE.search(t) and not STORY_RE.search(t)
+                and (PRODUCT_RE.search(t) or re.match(r"(introducing|meet|announcing)\b", t, re.I)))
 
 
 def relevant(c) -> bool:
-    if c["source"] in ("openai-news", "google-ai", "deepmind", "anthropic-news"):
+    if c.get("app"):  # every headline in the apps' own release notes is news
+        return True
+    if c["source"] in FEED_IDS:
         # news feeds carry customer stories that mention models: the title itself must announce something
         return bool(_model_in(c["title"]) and ACTION_RE.search(c["title"])) or product_news(c)
     head = c["title"] + " " + c["text"][:400]
@@ -239,6 +322,18 @@ def feature_name(title: str) -> str:
 
 
 def to_event(c):
+    if c.get("app") and not _model_in(c["title"]):  # a headline in an app's release notes: a feature of that app
+        c = {**c, "title": unmark(c["title"]).strip(" :"), "text": unmark(c["text"])}
+        head = c["title"]
+        ev = {"id": f"{c['vendor'][0]}-{slug(head)[:40]}-{c['date'][5:].replace('-', '')}", "date": c["date"], "vendor": c["vendor"],
+              "type": "feature", "change": "end" if RETIRE_RE.search(head) else "add", "app": c["app"], "model": clean(head, 80),
+              "title": clean(head, 120), "summary": clean(c["text"], 240), "status": "auto", "src": None, "url": safe_url(c.get("url"))}
+        full = clean(c["text"], 2000)
+        ev["orig"] = {"title": head, "summary": full if len(full) <= 420 else full[:420].rsplit(" ", 1)[0].rstrip(" ,.;:") + "…"}
+        ev["summary"] = clean(plain_ko(ev, c["text"], NAME_RE), 300)
+        ev["title"] = clean(title_ko(ev, c["text"]), 120)
+        ev["plainAuto"] = True
+        return ev
     if not _model_in(c["title"]) and product_news(c):  # a product feature, not a model
         c = {**c, "title": unmark(c["title"]).strip(" :"), "text": unmark(c["text"])}
         name = feature_name(c["title"])
@@ -330,7 +425,7 @@ def superseded(data, ev) -> bool:
     return True
 
 
-KEEP_DAYS = 90    # how long a record stays once it is no longer about the current lineup
+KEEP_DAYS = 30    # how long a record stays once it is no longer about the current lineup
 GRACE_DAYS = 30   # a retirement stays this long after the date it takes effect
 
 
@@ -363,7 +458,7 @@ def prune(data, today: str) -> list[str]:
 
 
 VENDOR_NAME = {"openai": "OpenAI", "google": "Google", "anthropic": "Anthropic"}
-NEWS_IDS = ("openai-news", "google-ai", "deepmind", "anthropic-news")
+NEWS_IDS = FEED_IDS
 ARTICLE_RE = re.compile(r"^https://(?:openai\.com/(?:index|research)/|www\.anthropic\.com/(?:news|research)/|(?:deepmind\.google|blog\.google)/)")
 
 
@@ -543,7 +638,7 @@ def main():
 
     added = []
     if not bootstrap:
-        cutoff = (dt.datetime.now(KST).date() - dt.timedelta(days=21)).isoformat()
+        cutoff = (dt.datetime.now(KST).date() - dt.timedelta(days=14)).isoformat()
         rel = [c for c in rel if c["date"] >= cutoff]  # an old page section that just appeared is not news
         added = merge(data, rel)
     for e in added:

@@ -39,7 +39,10 @@ const nf = {r:'all', v:'', t:'', q:''};
 const cmp = {a:'', b:''};
 
 const isNew = e => !seen.includes(e.id);
-const want = e => prefs.vendors.includes(e.vendor);
+// news older than two weeks stays in the data (a month) but leaves the page; the collection and comparison still use it
+const SHOW_DAYS = 14;
+const wantCo = e => prefs.vendors.includes(e.vendor);
+const want = e => wantCo(e) && diff(e.date) >= -SHOW_DAYS;
 const src = k => (k && D.sources[k]) ? D.sources[k] : null;
 const unread = () => D.events.filter(e => want(e) && isNew(e));
 const stTag = e => e.status === 'verified' ? '<span class="tg ok">공식 확인</span>' : e.status === 'auto' ? '<span class="tg auto">자동 수집</span>' : '<span class="tg rec">점검 기록</span>';
@@ -100,7 +103,7 @@ function item(e, o = {}) {
   const so = src(e.src), on = marks.includes(e.id);
   if (e.type === 'feature') return `<details class="it fx ${VC[e.vendor]}${o.icon ? ' has-ic' : ''}" data-id="${esc(e.id)}"><summary>${o.icon ? `<span class="ic fxi" aria-hidden="true">${FX_ICON}</span>` : ''}<span class="tx">
     <span class="meta">${o.noVendor ? '' : `<span class="vt">${esc(D.vendors[e.vendor].short)}</span>`}${o.noDate ? '' : `<span class="num">${esc(md(e.date))}</span>`}<span class="tg t-feature">${esc(typeLabel(e))}</span></span>
-    <b class="t">${esc(short(e.model))}<span class="chev" aria-hidden="true">›</span></b><p class="s">${esc(e.plain || e.summary)}</p></span>
+    <b class="t">${esc(e.app ? e.title : short(e.model))}<span class="chev" aria-hidden="true">›</span></b><p class="s">${esc(e.plain || e.summary)}</p></span>
     <span class="side2">${badge(e)}<button type="button" class="star" data-star="${esc(e.id)}" aria-pressed="${on}" aria-label="${on ? '북마크 해제' : '북마크'}">${STAR}</button></span></summary>
     <div class="ex"><p class="s2">${esc(e.title)}${e.summary && e.summary !== (e.plain || e.summary) ? ` · ${esc(e.summary)}` : ''}</p>${origLine(e)}<div class="acts">${so ? extLink(so.url, '공식 출처 ↗', 'lnk') : ''}${o.coLink ? `<a class="lnk" href="#${e.vendor}">${esc(D.vendors[e.vendor].short)} 페이지 →</a>` : ''}</div></div></details>`;
   const km = keyMetric(e);
@@ -148,8 +151,8 @@ function checkedAgo() {
 
 /* ---------- dashboard: release spotlight, status tiles, recent news ---------- */
 function spotItems() {
-  const evs = D.events.filter(e => want(e) && e.type === 'launch').sort(byDate);
-  const recent = evs.filter(e => diff(e.date) >= -30);
+  const evs = D.events.filter(e => wantCo(e) && e.type === 'launch').sort(byDate);
+  const recent = evs.filter(e => diff(e.date) >= -SHOW_DAYS);
   // newest first, so a model the tracker just added leads; on the same day a flagship goes first
   return (recent.length >= 3 ? recent : evs).slice().sort((a, b) => byDate(a, b) || (!!b.flagship - !!a.flagship)).slice(0, 6);
 }
@@ -181,14 +184,14 @@ function goSpot(i, instant) {
 function spotAuto(on) { clearInterval(spotTimer); if (on && !prefs.calm && view === 'dash') spotTimer = setInterval(() => goSpot(spot + 1), 9000); }
 function renderDash() {
   const evs = D.events.filter(want), un = evs.filter(isNew);
-  const l30 = evs.filter(e => e.type === 'launch' && diff(e.date) >= -30);
+  const l30 = evs.filter(e => e.type === 'launch');
   const ups = D.upcoming.filter(u => diff(u.date) >= 0 && prefs.vendors.includes(u.vendor)).sort((a, b) => a.date < b.date ? -1 : 1);
   const up30 = ups.filter(u => diff(u.date) <= 30);
   const w = D.watch || [], bad = w.filter(s => !s.ok).length;
   renderSpot(); spotAuto(true);
   const cards = [
     ['읽지 않은 소식', un.length, un.length ? '열어 보지 않은 새 출시·변경' : '모두 확인했습니다', un.length ? 'accent' : '', '#news', 'unread'],
-    ['최근 30일 출시', l30.length, l30.length ? `가장 최근: ${short(l30.slice().sort(byDate)[0].model)}` : '새 모델 없음', '', '#news', 'launch'],
+    ['최근 2주 출시', l30.length, l30.length ? `가장 최근: ${short(l30.slice().sort(byDate)[0].model)}` : '새 모델 없음', '', '#news', 'launch'],
     ['30일 안 예정 변경', up30.length, ups[0] ? `${dday(ups[0].date)} · ${ups[0].title}` : '예정된 퇴역·가격 변경 없음', '', '#upbox', ''],
     ['추적 상태', bad ? `오류 ${bad}` : '정상', `공식 출처 ${w.length}곳 · ${checkedAgo()}`, bad ? 'warn' : 'good', '#watch', '']
   ];
@@ -204,11 +207,11 @@ function renderWatch() {
   $('#tiles').innerHTML = VS.map(v => {
     const evs = D.events.filter(e => e.vendor === v), fl = evs.filter(e => e.flagship).sort(byDate)[0];
     const nx = D.upcoming.filter(u => u.vendor === v && diff(u.date) >= 0).sort((a, b) => a.date < b.date ? -1 : 1)[0];
-    const n30 = evs.filter(e => e.type === 'launch' && diff(e.date) >= -30).length;
+    const n30 = evs.filter(e => e.type === 'launch' && diff(e.date) >= -SHOW_DAYS).length;
     const dex = dexOf(v);
     return `<a class="tile glass press ${VC[v]}" href="#${v}">${fl ? `<span class="tile-art">${emblem(fl.model, v)}</span>` : ''}<h3>${esc(D.vendors[v].name)}</h3><p>${esc(D.vendors[v].intro || '')}</p>
       <dl><dt>최신 플래그십</dt><dd>${esc(fl ? short(fl.model) : '—')}<small>${fl ? `<span class="nw">${esc(md(fl.date))} 출시</span> · <span class="nw">${esc(ago(fl.date))}</span>` : ''}</small></dd>
-      <dt>최근 30일</dt><dd>출시 ${n30}건</dd>
+      <dt>최근 2주</dt><dd>출시 ${n30}건</dd>
       <dt>모델 도감</dt><dd>현재 라인업 ${dex.length}종<small>${esc(dex.map(x => x.name.replace(/^(Gemini|Claude) (\d[\d.]* )?/, '').replace(/^GPT-[\d.]+ /, '')).join(' · '))}${dex.some(x => x.state !== 'live') ? ` · 퇴역 예정 ${dex.filter(x => x.state !== 'live').length}` : ''}</small></dd>
       <dt>다음 예정 변경</dt><dd>${nx ? `${esc(nx.title)}<small><span class="nw">${esc(md(nx.date))}</span> · <span class="nw">${dday(nx.date)} 남음</span></small>` : '없음'}</dd></dl>
       <span class="go">도감·타임라인·벤치마크 보기 →</span></a>`;
@@ -335,7 +338,7 @@ function renderPrefs() {
 
 /* ---------- company page ---------- */
 function renderTimeline() {
-  const v = co, evs = D.events.filter(e => e.vendor === v).sort(byDate);
+  const v = co, evs = D.events.filter(e => e.vendor === v && diff(e.date) >= -SHOW_DAYS).sort(byDate);
   const fut = D.upcoming.filter(u => u.vendor === v && diff(u.date) >= 0).sort((a, b) => a.date < b.date ? 1 : -1);
   const shown = tAll ? evs : evs.slice(0, 10);
   let h = fut.length ? '<li class="mon">예정</li>' : '';
@@ -356,7 +359,7 @@ function renderCo(v) {
   const ups = D.upcoming.filter(u => u.vendor === v && diff(u.date) >= 0).sort((a, b) => a.date < b.date ? -1 : 1);
   $('#v-co').className = 'view ' + VC[v];
   $('#ch').innerHTML = `<div class="ch-t">${fl ? `<span class="ch-art float">${emblem(fl.model, v)}</span>` : ''}<div><h1>${esc(D.vendors[v].name)}</h1><p>${esc(D.vendors[v].intro || '')}. 최신 플래그십은 <b>${esc(fl ? short(fl.model) : '—')}</b>${fl ? ` (${esc(md(fl.date))}, ${esc(ago(fl.date))})` : ''}입니다.</p></div></div>
-    <div class="mini"><div class="glass">30일 출시<b class="num">${evs.filter(e => e.type === 'launch' && diff(e.date) >= -30).length}건</b></div><div class="glass">60일 퇴역 공지<b class="num">${evs.filter(e => e.type === 'retire' && diff(e.date) >= -60).length}건</b></div><div class="glass">다음 예정 변경<b class="num">${ups[0] ? dday(ups[0].date) : '—'}</b></div></div>`;
+    <div class="mini"><div class="glass">2주 출시<b class="num">${evs.filter(e => e.type === 'launch' && diff(e.date) >= -SHOW_DAYS).length}건</b></div><div class="glass">2주 기능·변경<b class="num">${evs.filter(e => e.type !== 'launch' && diff(e.date) >= -SHOW_DAYS).length}건</b></div><div class="glass">다음 예정 변경<b class="num">${ups[0] ? dday(ups[0].date) : '—'}</b></div></div>`;
   if (coFx) coFx.set($('#ch .ch-art fmr-emblem'));
   tAll = false; renderTimeline();
   const fls = D.flagships.filter(f => f.vendor === v);
