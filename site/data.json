@@ -326,6 +326,10 @@
   "a-dictate-with-quick-write-1217": {
    "title": "Dictate with quick write",
    "url": "https://claude.com/changelog"
+  },
+  "o-use-reminders-contacts-home-and-alarms-o-1217": {
+   "title": "Use Reminders, Contacts, Home and Alarms on iPhone",
+   "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
   }
  },
  "events": [
@@ -1645,6 +1649,24 @@
     "summary": "Introducing Claude Conjectures. Our molecular biology team has worked with Claude to produce tens of thousands of candidate discoveries. Today, we’re sharing the first several hundred in an open catalog, Claude Conjectures, and providing up to $100 million in grants for scientists to test them.  The conjectures are supported by strong evidence, but they haven’t been confirmed by experiment. Some won’t hold up and…"
    },
    "plainAuto": true
+  },
+  {
+   "id": "o-use-reminders-contacts-home-and-alarms-o-1217",
+   "date": "2026-12-17",
+   "vendor": "openai",
+   "type": "feature",
+   "change": "add",
+   "app": "ChatGPT",
+   "model": "Use Reminders, Contacts, Home and Alarms on iPhone",
+   "title": "ChatGPT 업데이트 · Use Reminders, Contacts, Home and Alarms on iPhone",
+   "summary": "OpenAI가 ChatGPT에 새 기능을 내놨어요: “Use Reminders, Contacts, Home and Alarms on iPhone”. 대상 요금제는 Plus, Pro예요.",
+   "status": "auto",
+   "src": "o-use-reminders-contacts-home-and-alarms-o-1217",
+   "orig": {
+    "title": "Use Reminders, Contacts, Home and Alarms on iPhone",
+    "summary": "Use Reminders, Contacts, Home and Alarms on iPhone. ChatGPT Plus and Pro users on iPhone can ask ChatGPT to look up a contact and create a reminder to call them tomorrow, turn off the living room lights or set an alarm. You can manage alarms you set in ChatGPT from the Alarms plugin settings. They won’t appear in the Clock app. To get started, just ask your dot or ChatGPT to connect, or go to the Plugin directory in…"
+   },
+   "plainAuto": true
   }
  ],
  "upcoming": [],
@@ -2800,7 +2822,7 @@
    7.5
   ]
  ],
- "checked": "2026-12-19 00:07 KST",
+ "checked": "2026-12-19 00:46 KST",
  "errors": [],
  "watch": [
   {
@@ -2873,7 +2895,7 @@
    "kind": "notes",
    "url": "https://claude.com/changelog",
    "ok": true,
-   "items": 52
+   "items": 47
   },
   {
    "id": "openai-yt",
@@ -2913,6 +2935,16 @@
   }
  ],
  "alerts": [
+  {
+   "at": "2026-12-19 00:46 KST",
+   "count": 1,
+   "channels": [
+    "ntfy"
+   ],
+   "items": [
+    "o-use-reminders-contacts-home-and-alarms-o-1217"
+   ]
+  },
   {
    "at": "2026-12-19 00:00 KST",
    "count": 53,
