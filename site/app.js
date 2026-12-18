@@ -604,7 +604,7 @@ function makeOrbitFx(box, cv, {anchor, count = w => w < 640 ? 150 : 300, alpha =
     cx.setTransform(DPR, 0, 0, DPR, 0, 0);
     if (trail) { cx.globalCompositeOperation = 'destination-out'; cx.fillStyle = 'rgba(0,0,0,.36)'; cx.fillRect(0, 0, W, H); } else cx.clearRect(0, 0, W, H);
     cx.globalCompositeOperation = dark ? 'lighter' : 'source-over';
-    const base = (dark ? .62 : .42) * alpha, k = spr.length;
+    const base = (dark ? .42 : .3) * alpha, k = spr.length;
     for (let i = 0; i < N; i++) {
       const x = P[i * 2], y = P[i * 2 + 1], d = Math.hypot(x - ctr[0], (y - ctr[1]) / sq) / Rmax, s = S[i] * (dark ? 3.2 : 2.6) * (R[i] < .25 ? 1.25 : 1);
       cx.globalAlpha = base * (d < .55 ? 1 : Math.max(.12, 1 - (d - .55) * 1.6));
@@ -709,7 +709,7 @@ function filterFor(w, h, r, soft) {
     el('feGaussianBlur', {in:'SourceGraphic', stdDeviation:soft, result:'soft'}),
     el('feImage', {href:edgeMap(w, h, r, band), x:0, y:0, width:w, height:h, preserveAspectRatio:'none', result:'map'}),
     el('feDisplacementMap', {in:'soft', in2:'map', scale, xChannelSelector:'R', yChannelSelector:'G', result:'bent'}),
-    el('feColorMatrix', {in:'bent', type:'saturate', values:1.5})
+    el('feColorMatrix', {in:'bent', type:'saturate', values:1.1})
   );
   defs.appendChild(f); filters.set(key, id);
   return id;

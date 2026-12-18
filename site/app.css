@@ -1,19 +1,19 @@
 /* VOICE  everyday tool: a calm monitoring console in Apple-style liquid glass
    IDEA   the SignalWatch shell: header, sidebar, status tiles, recent finds; company pages read like a release diary
-   PICTURE clear glass panels over slow vendor-coloured light; in Chrome the glass edges bend what is behind them
+   PICTURE clear glass panels over a quiet, almost neutral ground; vendor colour only on labels, dots and emblems; in Chrome the glass edges bend what is behind them
    COLOUR light ground #eef2f7 (dark #05070c), ink #0b1220, Google #1a73e8, OpenAI #0f9d74, Anthropic #e0663f, green = unread
    TYPE   Apple system stack (SF Pro / Apple SD Gothic Neo), Segoe UI / Malgun Gothic / Noto Sans CJK elsewhere
    LAYOUT desktop: glass header + sidebar + main grid; phone: compact header + floating glass tab bar */
-:root{--bg:#eef2f7;--ink:#0b1220;--mute:#566173;--line:rgba(15,25,45,.09);--line2:rgba(15,25,45,.055);
+:root{--bg:#f2f3f5;--ink:#0b1220;--mute:#566173;--line:rgba(15,25,45,.09);--line2:rgba(15,25,45,.055);
  --fill-top:rgba(255,255,255,.52);--fill-bot:rgba(255,255,255,.26);--fill-hi:rgba(255,255,255,.7);--solid:#fff;--halo:rgba(255,255,255,.92);
  --rim:rgba(255,255,255,.98);--rim-soft:rgba(255,255,255,.12);--spec:rgba(255,255,255,.5);--thick:rgba(30,50,90,.14);
  --shadow:0 1px 1px rgba(15,25,45,.04),0 2px 6px rgba(15,25,45,.04),0 22px 44px -24px rgba(20,40,80,.38);
- --menu-top:rgba(255,255,255,.86);--menu-bot:rgba(255,255,255,.74);--g:#1a73e8;--o:#0f9d74;--a:#e0663f;--ok:#0a8a63;--okbg:rgba(16,170,120,.14);--bad:#c4321f;--badbg:rgba(220,60,40,.12);--blob:.5;color-scheme:light}
-:root[data-ui=dark]{--bg:#05070c;--ink:#f1f4f9;--mute:#9aa6b8;--line:rgba(255,255,255,.1);--line2:rgba(255,255,255,.06);
+ --menu-top:rgba(255,255,255,.86);--menu-bot:rgba(255,255,255,.74);--g:#1a73e8;--o:#0f9d74;--a:#e0663f;--ok:#0a8a63;--okbg:rgba(16,170,120,.14);--bad:#c4321f;--badbg:rgba(220,60,40,.12);--blob:1;--l1:rgba(178,190,212,.45);--l2:rgba(214,206,194,.35);color-scheme:light}
+:root[data-ui=dark]{--bg:#0a0b0e;--ink:#f1f4f9;--mute:#9aa6b8;--line:rgba(255,255,255,.1);--line2:rgba(255,255,255,.06);
  --fill-top:rgba(46,54,72,.42);--fill-bot:rgba(20,24,34,.36);--fill-hi:rgba(56,64,84,.6);--solid:#111723;--halo:rgba(12,16,24,.92);
  --rim:rgba(255,255,255,.42);--rim-soft:rgba(255,255,255,.04);--spec:rgba(255,255,255,.12);--thick:rgba(0,0,0,.45);
  --shadow:0 1px 2px rgba(0,0,0,.4),0 24px 48px -22px rgba(0,0,0,.8);--menu-top:rgba(40,46,60,.86);--menu-bot:rgba(24,28,38,.8);
- --g:#5b9bff;--o:#2fc796;--a:#ff8a63;--ok:#3ddc97;--okbg:rgba(61,220,151,.15);--bad:#ff7a66;--badbg:rgba(255,110,90,.15);--blob:.4;color-scheme:dark}
+ --g:#5b9bff;--o:#2fc796;--a:#ff8a63;--ok:#3ddc97;--okbg:rgba(61,220,151,.15);--bad:#ff7a66;--badbg:rgba(255,110,90,.15);--blob:1;--l1:rgba(70,82,104,.35);--l2:rgba(60,54,48,.3);color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:92px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Apple SD Gothic Neo","Segoe UI","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
@@ -30,20 +30,19 @@ button{cursor:pointer}
 .vg{--v:var(--g)}.vo{--v:var(--o)}.va{--v:var(--a)}
 [hidden]{display:none!important}
 
-/* ---------- background: slow vendor-coloured light ---------- */
+/* ---------- background: a quiet, almost neutral ground ----------
+   two very faint lights (cool at the top, warm at the bottom) so the glass still has something to bend, no colour */
 .bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:var(--bg)}
-.bg i{position:absolute;width:60vmax;height:60vmax;border-radius:50%;opacity:var(--blob);will-change:transform;animation:drift 80s ease-in-out infinite alternate}
-.bg .b1{left:-18vmax;top:-22vmax;background:radial-gradient(closest-side,var(--g),transparent)}
-.bg .b2{right:-20vmax;top:-10vmax;background:radial-gradient(closest-side,var(--a),transparent);animation-duration:96s;animation-delay:-30s}
-.bg .b3{left:18vw;bottom:-30vmax;background:radial-gradient(closest-side,var(--o),transparent);animation-duration:110s;animation-delay:-50s}
-.bg .b4{right:10vw;bottom:-18vmax;width:38vmax;height:38vmax;background:radial-gradient(closest-side,#ffd23f,transparent);opacity:calc(var(--blob)*.6);animation-duration:88s}
-@keyframes drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(3vmax,2.5vmax,0)}}
+.bg i{position:absolute;border-radius:50%;opacity:var(--blob)}
+.bg .b1{left:-10vmax;top:-30vmax;width:90vmax;height:70vmax;background:radial-gradient(closest-side,var(--l1),transparent)}
+.bg .b2{right:-20vmax;bottom:-40vmax;width:80vmax;height:70vmax;background:radial-gradient(closest-side,var(--l2),transparent)}
+.bg .b3,.bg .b4{display:none}
 
 /* ---------- glass material ----------
    clear body (light blur) + bright specular rim + top gloss + inner thickness shading */
 .glass{position:relative;isolation:isolate;border-radius:26px;
  background:linear-gradient(180deg,var(--fill-top),var(--fill-bot));
- -webkit-backdrop-filter:blur(12px) saturate(1.7) brightness(1.03);backdrop-filter:blur(12px) saturate(1.7) brightness(1.03);
+ -webkit-backdrop-filter:blur(12px) saturate(1.15) brightness(1.03);backdrop-filter:blur(12px) saturate(1.15) brightness(1.03);
  box-shadow:inset 0 1px 0 var(--rim),inset 0 -1px 0 var(--rim-soft),inset 0 14px 22px -20px var(--rim),inset 0 -18px 26px -24px var(--thick),var(--shadow)}
 .glass::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.2px;pointer-events:none;z-index:1;
  background:linear-gradient(135deg,var(--rim) 0%,var(--rim-soft) 28%,var(--rim-soft) 66%,color-mix(in srgb,var(--rim) 70%,transparent) 100%);
@@ -109,7 +108,7 @@ main{min-width:0}
 .ph a{font-size:14px;font-weight:600;color:var(--g);text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
 .feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:18px}
 .fc{text-align:left;border:0;padding:18px;border-radius:26px;display:flex;flex-direction:column;gap:8px;text-decoration:none;
- background:linear-gradient(155deg,color-mix(in srgb,var(--v) 20%,transparent),transparent 55%),linear-gradient(180deg,var(--fill-top),var(--fill-bot));animation:rise .45s ease-out backwards}
+ background:linear-gradient(155deg,color-mix(in srgb,var(--v) 5%,transparent),transparent 55%),linear-gradient(180deg,var(--fill-top),var(--fill-bot));animation:rise .45s ease-out backwards}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}}
 .fc .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .fc h3{font-size:22px}
@@ -182,7 +181,7 @@ main{min-width:0}
 /* ---------- watch ---------- */
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-bottom:18px}
 .tile{display:flex;flex-direction:column;gap:6px;padding:18px 20px;border-radius:26px;text-decoration:none;
- background:linear-gradient(155deg,color-mix(in srgb,var(--v) 22%,transparent),transparent 60%),linear-gradient(180deg,var(--fill-top),var(--fill-bot))}
+ background:linear-gradient(155deg,color-mix(in srgb,var(--v) 5%,transparent),transparent 60%),linear-gradient(180deg,var(--fill-top),var(--fill-bot))}
 .tile h3{font-size:21px;color:var(--v)}
 .tile p{margin:0;font-size:14px;color:var(--mute)}
 .tile dl{display:grid;grid-template-columns:minmax(0,1fr);margin:6px 0 0;font-size:15px}
@@ -406,7 +405,7 @@ button.pill{border:0;cursor:pointer;font:inherit;font-size:13px;font-weight:600;
 .spot-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:inherit}
 .spot-track::-webkit-scrollbar{display:none}
 .slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:20px;align-items:center;padding:30px 34px 78px;min-height:350px;
- background:radial-gradient(60% 90% at 85% 40%,color-mix(in srgb,var(--v) 20%,transparent),transparent 70%)}
+ background:radial-gradient(60% 90% at 85% 40%,color-mix(in srgb,var(--v) 6%,transparent),transparent 70%)}
 .sl-text{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
 .eyebrow{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:13px;color:var(--mute);font-weight:600}
 .sl-text h2{font-size:clamp(34px,5vw,58px);font-weight:800;line-height:1.04;letter-spacing:-.03em}
@@ -414,7 +413,7 @@ button.pill{border:0;cursor:pointer;font:inherit;font-size:13px;font-weight:600;
 .sl-text .hl{font-size:14px;border-radius:14px;padding:8px 12px;background:var(--line2)}
 .sl-text .hl b{color:var(--v)}
 .sl-art{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:240px}
-.emb.big{width:min(250px,100%);height:auto;filter:drop-shadow(0 18px 24px color-mix(in srgb,var(--v) 28%,transparent))}
+.emb.big{width:min(250px,100%);height:auto;filter:drop-shadow(0 16px 22px rgba(15,20,30,.18))}
 .code{font-size:13px;font-weight:700;color:var(--mute);background:var(--line2);border-radius:99px;padding:4px 12px;white-space:nowrap}
 .px b.sm{font-size:15px;line-height:1.85}
 .spot-ctl{position:absolute;left:34px;right:22px;bottom:18px;display:flex;justify-content:space-between;align-items:center;gap:12px;z-index:3}
