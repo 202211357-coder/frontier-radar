@@ -568,20 +568,34 @@ def write_feed(data, site_url):
         encoding="utf-8")
 
 
-def notify(added, site_url):
+def compose(added):
+    """The alert: a Korean headline, then each item's Korean title and summary (the same text the site shows).
+    Model launches and retirements first; features and changes after them, at most five, the rest counted."""
+    models = [e for e in added if e["type"] in ("launch", "retire")]
+    feats = [e for e in added if e["type"] not in ("launch", "retire")]
+    who = lambda e: VENDOR_NAME.get(e["vendor"], e["vendor"])
+    short = lambda t, n: t if len(t) <= n else t[:n].rsplit(" ", 1)[0] + "…"
+    # an app headline is already quoted in its summary: the line says only whose update it is
+    item = lambda e: f"• {who(e)} · {e['date'][5:].replace('-', '.')} · {e['app'] + ' 업데이트' if e.get('app') else e['title']}\n  {short(e.get('summary', ''), 160)}"
+    lines = [item(e) for e in models[:10]] + [item(e) for e in feats[:5]]
+    if len(feats) > 5:
+        lines.append(f"• 기능·변경 {len(feats) - 5}건 더 있어요. 사이트에서 확인하세요.")
+    if models:
+        head = ", ".join(e["model"] for e in models[:3]) + (f" 외 {len(models) - 3}건" if len(models) > 3 else "")
+        title = f"새 AI 모델 소식: {head}" + (f" (+기능·변경 {len(feats)}건)" if feats else "")
+    else:
+        title = f"기능·변경 소식 {len(feats)}건" if len(feats) > 1 else f"기능·변경: {feats[0].get('app') or feats[0]['model']}"
+    return title, "\n".join(lines), not models
+
+
+def notify(added, site_url, test=False):
     """Send alerts; return the names of channels that accepted the message."""
     sent = []
     if not added:
         return sent
-    models = [e for e in added if e["type"] in ("launch", "retire")]
-    feats = [e for e in added if e["type"] not in ("launch", "retire")]
-    names = lambda es: ", ".join(e["model"] for e in es[:3]) + (f" 외 {len(es) - 3}건" if len(es) > 3 else "")
-    lines = [f"• [{e['vendor']}] {e['date']} {e['title']}" for e in models[:10]]
-    if feats:  # features in one short line, not one entry each
-        lines.append(f"• 기능·변경: {names(feats)}")
-    body = "\n".join(lines)
-    title = f"새 AI 모델 소식: {names(models)}" + (f" (+기능 {len(feats)}건)" if feats else "") if models else f"기능·가격 변경: {names(feats)}"
-    quiet = not models
+    title, body, quiet = compose(added)
+    if test:
+        title = "[테스트] " + title
     if os.environ.get("NTFY_TOPIC"):
         server = os.environ.get("NTFY_SERVER", "https://ntfy.sh").rstrip("/")
         try:
@@ -614,10 +628,15 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--bootstrap", action="store_true", help="remember current items without adding events")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--test-alert", action="store_true", help="send the newest record as a test alert, change nothing")
     args = ap.parse_args()
     site_url = os.environ.get("SITE_URL", "")
 
     data = json.loads((SITE / "data.json").read_text(encoding="utf-8"))
+    if args.test_alert:  # what an alert looks like, with the newest record; nothing is written
+        newest = sorted(data["events"], key=lambda e: e["date"])[-1:]
+        print("test alert via:", notify([{**e, "title": e["title"]} for e in newest], site_url, test=True) or "no channel set")
+        return
     state = json.loads(STATE.read_text()) if STATE.exists() else {"seen": []}
     seen = set(state["seen"])
     bootstrap = args.bootstrap or not STATE.exists()

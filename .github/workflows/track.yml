@@ -11,6 +11,10 @@ on:
         description: "Send a test failure alert to ntfy (nothing fails)"
         type: boolean
         default: false
+      test_news_alert:
+        description: "Send the newest news item as a test alert (nothing is written)"
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths: ["site/**"]
@@ -43,6 +47,15 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
         run: python tracker/track.py
+      - name: Send a test news alert
+        if: inputs.test_news_alert
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
+        run: python tracker/track.py --test-alert
       - name: Commit data changes
         run: |
           git config user.name "frontier-radar-bot"
