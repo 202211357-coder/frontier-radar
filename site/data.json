@@ -175,10 +175,6 @@
    "title": "Updates to our Usage Policy and cyber safeguards for cryptanalysis",
    "url": "https://claude.com/changelog"
   },
-  "a-cowork-usage-tags-are-now-in-beta-on-thi-1208": {
-   "title": "Cowork usage tags are now in beta on third-party clouds",
-   "url": "https://claude.com/changelog"
-  },
   "o-connect-your-lab-results-and-find-health-1209": {
    "title": "Connect your lab results and find healthcare appointments in ChatGPT",
    "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
@@ -225,10 +221,6 @@
   },
   "a-claude-status-page-uptime-now-measured-b-1211": {
    "title": "Claude status page uptime now measured by successful requests",
-   "url": "https://claude.com/changelog"
-  },
-  "a-request-full-microsoft-365-files-1211": {
-   "title": "Request full Microsoft 365 files",
    "url": "https://claude.com/changelog"
   },
   "a-also-shipped-this-week-december-7-11-1212": {
@@ -305,14 +297,6 @@
   },
   "a-connect-multiple-google-accounts-1216": {
    "title": "Connect multiple Google accounts",
-   "url": "https://claude.com/changelog"
-  },
-  "a-claude-for-powerpoint-now-builds-slides--1216": {
-   "title": "Claude for PowerPoint now builds slides in parallel",
-   "url": "https://claude.com/changelog"
-  },
-  "a-claude-for-word-now-lists-its-redlines-i-1216": {
-   "title": "Claude for Word now lists its redlines in one place",
    "url": "https://claude.com/changelog"
   },
   "a-you-can-now-send-and-save-files-with-man-1216": {
@@ -962,24 +946,6 @@
    "plainAuto": true
   },
   {
-   "id": "a-cowork-usage-tags-are-now-in-beta-on-thi-1208",
-   "date": "2026-12-08",
-   "vendor": "anthropic",
-   "type": "feature",
-   "change": "add",
-   "app": "Claude",
-   "model": "Cowork usage tags are now in beta on third-party clouds",
-   "title": "Claude 업데이트 · Cowork usage tags are now in beta on third-party clouds",
-   "summary": "Anthropic이 Claude에 새 기능을 내놨어요: “Cowork usage tags are now in beta on third-party clouds”. 아직 베타예요.",
-   "status": "auto",
-   "src": "a-cowork-usage-tags-are-now-in-beta-on-thi-1208",
-   "orig": {
-    "title": "Cowork usage tags are now in beta on third-party clouds",
-    "summary": "Cowork usage tags are now in beta on third-party clouds. Admins running Claude Desktop on a third-party cloud can now see usage by Cowork project tag, such as client, in beta. Beta Usage and billing Claude +2 Products Claude Claude Code Claude Cowork Claude Duet Claude Tag"
-   },
-   "plainAuto": true
-  },
-  {
    "id": "o-connect-your-lab-results-and-find-health-1209",
    "date": "2026-12-09",
    "vendor": "openai",
@@ -1192,24 +1158,6 @@
    "orig": {
     "title": "Claude status page uptime now measured by successful requests",
     "summary": "Claude status page uptime now measured by successful requests. Uptime on the Claude status page is now calculated from the share of requests that succeed, reported separately for each Claude API model class, claude.ai, and Claude Code. Claude Claude Platform Claude Code +4"
-   },
-   "plainAuto": true
-  },
-  {
-   "id": "a-request-full-microsoft-365-files-1211",
-   "date": "2026-12-11",
-   "vendor": "anthropic",
-   "type": "feature",
-   "change": "add",
-   "app": "Claude",
-   "model": "Request full Microsoft 365 files",
-   "title": "Claude 업데이트 · Request full Microsoft 365 files",
-   "summary": "Anthropic이 Claude에 새 기능을 내놨어요: “Request full Microsoft 365 files”.",
-   "status": "auto",
-   "src": "a-request-full-microsoft-365-files-1211",
-   "orig": {
-    "title": "Request full Microsoft 365 files",
-    "summary": "Request full Microsoft 365 files. In Claude apps that can save files, Claude can now ask for the full file from Microsoft 365, not just its text. Generally available Plugins Claude +3"
    },
    "plainAuto": true
   },
@@ -1552,42 +1500,6 @@
    "orig": {
     "title": "Connect multiple Google accounts",
     "summary": "Connect multiple Google accounts. You can now connect more than one Gmail, Google Calendar, or Google Drive account, so you can search all your inboxes or find a time that works across your calendars in a single chat. Beta Claude Individual"
-   },
-   "plainAuto": true
-  },
-  {
-   "id": "a-claude-for-powerpoint-now-builds-slides--1216",
-   "date": "2026-12-16",
-   "vendor": "anthropic",
-   "type": "feature",
-   "change": "add",
-   "app": "Claude",
-   "model": "Claude for PowerPoint now builds slides in parallel",
-   "title": "Claude 업데이트 · Claude for PowerPoint now builds slides in parallel",
-   "summary": "Anthropic이 Claude에 새 기능을 내놨어요: “Claude for PowerPoint now builds slides in parallel”.",
-   "status": "auto",
-   "src": "a-claude-for-powerpoint-now-builds-slides--1216",
-   "orig": {
-    "title": "Claude for PowerPoint now builds slides in parallel",
-    "summary": "Claude for PowerPoint now builds slides in parallel. Claude for PowerPoint now builds several slides at once, so you can get a full deck back sooner. Generally available Claude Claude for Microsoft 365 +3"
-   },
-   "plainAuto": true
-  },
-  {
-   "id": "a-claude-for-word-now-lists-its-redlines-i-1216",
-   "date": "2026-12-16",
-   "vendor": "anthropic",
-   "type": "feature",
-   "change": "add",
-   "app": "Claude",
-   "model": "Claude for Word now lists its redlines in one place",
-   "title": "Claude 업데이트 · Claude for Word now lists its redlines in one place",
-   "summary": "Anthropic이 Claude에 새 기능을 내놨어요: “Claude for Word now lists its redlines in one place”.",
-   "status": "auto",
-   "src": "a-claude-for-word-now-lists-its-redlines-i-1216",
-   "orig": {
-    "title": "Claude for Word now lists its redlines in one place",
-    "summary": "Claude for Word now lists its redlines in one place. Claude for Word now lists its edits to a counterparty's markup as tracked changes in one place, so you can accept or reject each one. Claude Claude for Microsoft 365 Legal +3"
    },
    "plainAuto": true
   },

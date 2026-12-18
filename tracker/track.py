@@ -169,6 +169,10 @@ NOTE_DATE_RE = re.compile(rf"^((?:{MONTHS})|(?:{SHORT_MONTHS}))\.? (\d{{1,2}}), 
 CLAUDE_APP_TAG = re.compile(r"\bClaude\b(?! Platform| Managed| API)|Claude Code|Claude Duet|Claude Science|Claude Tag|Artifacts|Voice|Claude Individual")
 
 
+# app news the owner does not follow: Claude for Microsoft 365 (Excel, Word, PowerPoint, Outlook) and Claude Cowork
+SKIP_NEWS_RE = re.compile(r"Microsoft 365|\b(?:Claude )?for (?:Microsoft )?(?:Excel|Word|PowerPoint|Outlook)\b|\bin (?:Excel|Word|PowerPoint|Outlook)\b|\bCowork\b", re.I)
+
+
 def collect_notes(src):
     """Product release notes: one candidate per headline, with the lines under it."""
     lines = []
@@ -181,7 +185,8 @@ def collect_notes(src):
         nonlocal cur
         if cur and cur["body"]:
             body = cur["body"][:8]
-            if src["id"] == "claude-changelog" and (not CLAUDE_APP_TAG.search(body[-1]) or body[-1].startswith("Admin controls")):
+            if src["id"] == "claude-changelog" and (not CLAUDE_APP_TAG.search(body[-1]) or body[-1].startswith("Admin controls")
+                                                   or SKIP_NEWS_RE.search(cur["title"] + " " + body[-1])):
                 cur = None
                 return
             out.append({"key": key_of(src["id"], cur["date"], cur["title"]), "vendor": src["vendor"], "source": src["id"],
@@ -291,6 +296,8 @@ def product_news(c) -> bool:
 
 
 def relevant(c) -> bool:
+    if SKIP_NEWS_RE.search(c["title"]):
+        return False
     if c.get("app"):  # every headline in the apps' own release notes is news
         return True
     if c["source"] in FEED_IDS:
