@@ -354,6 +354,22 @@
   "a-have-claude-find-verification-codes-on-t-1218": {
    "title": "Have Claude find verification codes on Team plans",
    "url": "https://claude.com/changelog"
+  },
+  "a-mobile-restrictions-cover-browsers-notif-1209": {
+   "title": "Mobile restrictions cover browsers, notifications, and calls",
+   "url": "https://claude.com/changelog"
+  },
+  "a-web-search-turns-on-by-default-1216": {
+   "title": "Web search turns on by default",
+   "url": "https://claude.com/changelog"
+  },
+  "a-usage-and-estimated-spend-views-are-now--1217": {
+   "title": "Usage and estimated spend views are now available in Claude for Government",
+   "url": "https://claude.com/changelog"
+  },
+  "a-more-voice-and-dictation-languages-1217": {
+   "title": "More voice and dictation languages",
+   "url": "https://claude.com/changelog"
   }
  },
  "events": [
@@ -2045,6 +2061,93 @@
    "ko": {
     "body": "ChatGPT는 이제 동시에 보고, 듣고, 말할 수 있습니다. GPT-Live-1.2가 제공하는 ChatGPT Voice의 라이브 비디오를 사용하면 ChatGPT에게 주변에 무엇이 있는지 보여주고, 질문하고, 언제 전화해야 할지 알려줄 수 있습니다. iOS 또는 Android의 ChatGPT 앱에서 음성 대화를 시작한 다음 오른쪽 상단에 있는 라이브 비디오 아이콘을 탭하세요. ChatGPT Voice에서 라이브 비디오를 사용해 보세요: https://chatgpt.com/voice"
    }
+  },
+  {
+   "id": "a-mobile-restrictions-cover-browsers-notif-1209",
+   "date": "2026-12-09",
+   "vendor": "anthropic",
+   "type": "feature",
+   "change": "add",
+   "app": "Claude",
+   "model": "Mobile restrictions cover browsers, notifications, and calls",
+   "title": "Claude 업데이트 · 모바일 제한사항에는 브라우저, 알림, 통화가 포함됩니다",
+   "summary": "Anthropic이 Claude에 새 기능을 내놨어요: “모바일 제한사항에는 브라우저, 알림, 통화가 포함됩니다”. 대상 요금제는 Team, Enterprise예요.",
+   "status": "auto",
+   "src": "a-mobile-restrictions-cover-browsers-notif-1209",
+   "orig": {
+    "title": "Mobile restrictions cover browsers, notifications, and calls",
+    "summary": "Mobile restrictions cover browsers, notifications, and calls. The mobile access setting for Team and Enterprise plans now also covers claude.ai in mobile browsers, push notifications, and Claude Duet voice calls. Admin controls Claude Mobile +3 Products Claude Claude Code Claude Cowork Claude Duet"
+   },
+   "plainAuto": true,
+   "ko": {
+    "body": "이제 Team 및 Enterprise 플랜에 대한 모바일 액세스 설정에는 모바일 브라우저의 claude.ai, 푸시 알림 및 Claude Duet 음성 통화도 포함됩니다.",
+    "title": "모바일 제한사항에는 브라우저, 알림, 통화가 포함됩니다"
+   }
+  },
+  {
+   "id": "a-web-search-turns-on-by-default-1216",
+   "date": "2026-12-16",
+   "vendor": "anthropic",
+   "type": "feature",
+   "change": "add",
+   "app": "Claude",
+   "model": "Web search turns on by default",
+   "title": "Claude 업데이트 · 웹 검색은 기본적으로 켜져 있습니다",
+   "summary": "Anthropic이 Claude에 새 기능을 내놨어요: “웹 검색은 기본적으로 켜져 있습니다”.",
+   "status": "auto",
+   "src": "a-web-search-turns-on-by-default-1216",
+   "orig": {
+    "title": "Web search turns on by default",
+    "summary": "Web search turns on by default. On January 15, 2027, web search turns on for existing Enterprise organizations that haven't saved a setting for it."
+   },
+   "plainAuto": true,
+   "ko": {
+    "body": "2027년 1월 15일에 설정을 저장하지 않은 기존 Enterprise 조직에 대해 웹 검색이 켜집니다.",
+    "title": "웹 검색은 기본적으로 켜져 있습니다"
+   }
+  },
+  {
+   "id": "a-usage-and-estimated-spend-views-are-now--1217",
+   "date": "2026-12-17",
+   "vendor": "anthropic",
+   "type": "feature",
+   "change": "add",
+   "app": "Claude",
+   "model": "Usage and estimated spend views are now available in Claude for Government",
+   "title": "Claude 업데이트 · Claude for Government에서 Usage and estimated spend views 사용 가능",
+   "summary": "Anthropic이 Claude 변경 기록에 올린 소식이에요.",
+   "status": "auto",
+   "src": "a-usage-and-estimated-spend-views-are-now--1217",
+   "orig": {
+    "title": "Usage and estimated spend views are now available in Claude for Government",
+    "summary": "Usage and estimated spend views are now available in Claude for Government. Organization Owners in Claude for Government can now see usage and estimated spend, and pull the same figures through the Analytics API, both in beta."
+   },
+   "plainAuto": true,
+   "ko": {
+    "body": "정부용 Claude의 조직 소유자는 이제 and estimated spend, and가 베타 버전인 Analytics API를 통해 동일한 수치를 가져오는 사용법을 확인할 수 있습니다."
+   }
+  },
+  {
+   "id": "a-more-voice-and-dictation-languages-1217",
+   "date": "2026-12-17",
+   "vendor": "anthropic",
+   "type": "feature",
+   "change": "add",
+   "app": "Claude",
+   "model": "More voice and dictation languages",
+   "title": "Claude 업데이트 · 더 많은 음성 및 받아쓰기 언어",
+   "summary": "Anthropic이 Claude에 새 기능을 내놨어요: “더 많은 음성 및 받아쓰기 언어”.",
+   "status": "auto",
+   "src": "a-more-voice-and-dictation-languages-1217",
+   "orig": {
+    "title": "More voice and dictation languages",
+    "summary": "More voice and dictation languages. Voice mode and dictation now work in more languages, in beta on all plans."
+   },
+   "plainAuto": true,
+   "ko": {
+    "body": "이제 음성 모드와 받아쓰기가 모든 플랜의 베타 버전에서 더 많은 언어로 작동합니다.",
+    "title": "더 많은 음성 및 받아쓰기 언어"
+   }
   }
  ],
  "upcoming": [],
@@ -3200,7 +3303,7 @@
    7.5
   ]
  ],
- "checked": "2026-12-19 02:53 KST",
+ "checked": "2026-12-19 03:07 KST",
  "errors": [],
  "watch": [
   {
@@ -3273,7 +3376,7 @@
    "kind": "notes",
    "url": "https://claude.com/changelog",
    "ok": true,
-   "items": 47
+   "items": 49
   },
   {
    "id": "openai-yt",
@@ -3313,6 +3416,19 @@
   }
  ],
  "alerts": [
+  {
+   "at": "2026-12-19 03:07 KST",
+   "count": 4,
+   "channels": [
+    "ntfy"
+   ],
+   "items": [
+    "a-mobile-restrictions-cover-browsers-notif-1209",
+    "a-web-search-turns-on-by-default-1216",
+    "a-usage-and-estimated-spend-views-are-now--1217",
+    "a-more-voice-and-dictation-languages-1217"
+   ]
+  },
   {
    "at": "2026-12-19 02:53 KST",
    "count": 7,
