@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import re
 
-VENDOR = {"google": ("구글", "이"), "openai": ("OpenAI", "가"), "anthropic": ("Anthropic", "이")}
+VENDOR = {"google": ("Google", "이"), "openai": ("OpenAI", "가"), "anthropic": ("Anthropic", "이")}
 MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December"
 DATE_RE = re.compile(rf"\b({MONTHS}) (\d{{1,2}}), (20\d\d)\b")
 
@@ -92,6 +92,12 @@ def bench(text: str) -> dict:
     return {k: v for k, v in out.items() if 0 < v <= 100}
 
 
+def display_name(ev: dict) -> str:
+    """A release note's own name ("Gemini Live Duplex 1") over its API id, when its headline gives both."""
+    m = re.match(r"^(.+?) \(([\w.-]+)\)$", ((ev.get("orig") or {}).get("title") or ev.get("raw_title") or ""))
+    return m.group(1) if m and m.group(2) == ev["model"] else ev["model"]
+
+
 def facts(text: str) -> dict:
     """Price per 1M tokens (input, output) and context window, when the official text states them."""
     out = {}
@@ -113,7 +119,7 @@ def facts(text: str) -> dict:
 def plain_ko(ev: dict, text: str, name_re: re.Pattern | None = None) -> str:
     """One to three short Korean sentences about an event, from the official text only."""
     vendor, ga = VENDOR.get(ev["vendor"], (ev["vendor"], "가"))
-    model, typ = ev["model"], ev["type"]
+    model, typ = display_name(ev), ev["type"]
     blob = f"{ev.get('title', '')} {text}"
     out = []
     if typ == "feature" and ev.get("app"):  # a headline from an app's release notes: in Korean when its shape is known
@@ -202,7 +208,7 @@ def _iso(m: re.Match) -> str:
 
 def title_ko(ev: dict, text: str) -> str:
     """A short Korean headline from the record itself, in place of the source's English title or a bare date."""
-    model, typ = ev["model"], ev["type"]
+    model, typ = display_name(ev), ev["type"]
     blob = f"{ev.get('title', '')} {text}"
     if typ == "feature" and ev.get("app"):
         return f"{ev['app']} {'기능 종료' if ev.get('change') == 'end' else '업데이트'} · {head_ko(model) or model}"

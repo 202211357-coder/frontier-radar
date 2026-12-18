@@ -581,13 +581,22 @@ def translate_new(data, limit: int = 40) -> int:
         o = e.get("orig")
         if not o or e.get("ko"):
             continue
-        time.sleep(0.4)  # gently: one request at a time
-        body = translate.ko(o.get("summary") or o.get("title") or "")
+        time.sleep(1.0)  # gently: one request at a time
+        keep = (() if e.get("app") else (e.get("model", ""),)) + (("dot", "dots") if e.get("vendor") == "openai" else ())
+        if e.get("app") and head_ko(e["model"]):  # the names the headline rule kept in English stay English in the body
+            keep += tuple(re.findall(r"[A-Za-z][\w.+-]*(?: (?:and |for |in |on |of )?[A-Z][\w.+-]*)*", e["title"].split(" · ", 1)[-1]))
+        text = o.get("summary") or o.get("title") or ""
+        head = (o.get("title") or "").rstrip(".")
+        if head and text.startswith(head) and len(text) > len(head) + 20:  # the body repeats the headline first: skip it
+            text = text[len(head):].lstrip(" .:—-")
+        text = re.sub(r"(?<=[.…!?])\s[^.…!?]*\+\d+ Products?\b.*$", "", text)  # a changelog tag line
+        body = translate.ko(text, keep)
         if not body:
             continue
         k = {"body": body}
         if e.get("app") and not head_ko(e["model"]):  # a headline the rules could not say: its translation
-            t = translate.ko(o["title"])
+            time.sleep(1.0)
+            t = translate.ko(o["title"], keep)
             if t:
                 k["title"] = t.rstrip(".")
                 e["title"] = clean(f"{e['app']} {'기능 종료' if e.get('change') == 'end' else '업데이트'} · {k['title']}", 120)

@@ -11,6 +11,8 @@ const VC = {google:'vg', openai:'vo', anthropic:'va'}, VS = ['google','openai','
 const TYPE = {launch:'출시', retire:'지원 중단·퇴역', update:'기타 변경', preview:'프리뷰', feature:'기능 추가·변경'};
 // specialised variants and product features (decision, research, image, voice...) are reported briefly, not as models
 // automatically added records are written in Korean from the official text; the English original is kept and shown on opening
+// a feature's display name: the release note's own name ("Gemini Live Duplex 1") over its API id
+const featName = e => { const m = e.orig && /^(.+?) \(([\w.-]+)\)$/.exec(e.orig.title || ''); return m && m[2] === e.model ? m[1] : short(e.model); };
 const origLine = e => {
   if (!e.orig) return '';
   const en = `${esc(e.orig.title)}${e.orig.summary && e.orig.summary !== e.orig.title ? ` — ${esc(e.orig.summary)}` : ''}`;
@@ -109,9 +111,9 @@ function item(e, o = {}) {
   const so = src(e.src), on = marks.includes(e.id);
   if (e.type === 'feature') return `<details class="it fx ${VC[e.vendor]}${o.icon ? ' has-ic' : ''}" data-id="${esc(e.id)}"><summary>${o.icon ? `<span class="ic fxi" aria-hidden="true">${FX_ICON}</span>` : ''}<span class="tx">
     <span class="meta">${o.noVendor ? '' : `<span class="vt">${esc(D.vendors[e.vendor].short)}</span>`}${o.noDate ? '' : `<span class="num">${esc(md(e.date))}</span>`}<span class="tg t-feature">${esc(typeLabel(e))}</span></span>
-    <b class="t">${esc(e.app ? e.title : short(e.model))}<span class="chev" aria-hidden="true">›</span></b><p class="s">${esc(e.plain || e.summary)}</p></span>
+    <b class="t">${esc(e.app ? e.title : featName(e))}<span class="chev" aria-hidden="true">›</span></b><p class="s">${esc(e.plain || e.summary)}</p></span>
     <span class="side2">${badge(e)}<button type="button" class="star" data-star="${esc(e.id)}" aria-pressed="${on}" aria-label="${on ? '북마크 해제' : '북마크'}">${STAR}</button></span></summary>
-    <div class="ex">${e.app ? '' : `<p class="s2">${esc(e.title)}${e.summary && e.summary !== (e.plain || e.summary) ? ` · ${esc(e.summary)}` : ''}</p>`}${origLine(e)}<div class="acts">${so ? extLink(so.url, '공식 출처 ↗', 'lnk') : ''}${o.coLink ? `<a class="lnk" href="#${e.vendor}">${esc(D.vendors[e.vendor].short)} 페이지 →</a>` : ''}</div></div></details>`;
+    <div class="ex">${e.app || (e.type === 'feature' && e.ko) ? '' : `<p class="s2">${esc(e.title)}${e.summary && e.summary !== (e.plain || e.summary) ? ` · ${esc(e.summary)}` : ''}</p>`}${origLine(e)}<div class="acts">${so ? extLink(so.url, '공식 출처 ↗', 'lnk') : ''}${o.coLink ? `<a class="lnk" href="#${e.vendor}">${esc(D.vendors[e.vendor].short)} 페이지 →</a>` : ''}</div></div></details>`;
   const km = keyMetric(e);
   const rows = [['가격', e.price], ['컨텍스트', e.context], ['제공', e.availability]].filter(r => r[1]);
   return `<details class="it ${VC[e.vendor]}${o.icon ? ' has-ic' : ''}" data-id="${esc(e.id)}"><summary>${o.icon ? `<span class="ic${e.type === 'retire' ? ' gone' : ''}">${emblem(e.model, e.vendor, '', e.summary)}</span>` : ''}<span class="tx">

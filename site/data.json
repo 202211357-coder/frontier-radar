@@ -571,7 +571,7 @@
    },
    "plainAuto": true,
    "ko": {
-    "body": "ChatGPT에서 더 많은 사람들에게 점을 제공합니다. 이제 전 세계 ChatGPT Plus에서 Dots를 사용할 수 있습니다. 일상적인 작업을 처리하고, 여러 앱에서 작동하며, 집과 직장에서 도움을 주는 능동적인 도우미를 만나보세요."
+    "body": "이제 Dots를 ChatGPT Plus와 함께 전 세계적으로 사용할 수 있습니다. 일상적인 작업을 처리하고, 여러 앱에서 작동하며, 집과 직장에서 도움을 주는 능동적인 도우미를 만나보세요."
    }
   },
   {
@@ -582,7 +582,7 @@
    "change": "add",
    "model": "Gemini 4 Live & Gemini 4 Live Translate",
    "title": "Gemini 4 Live & Gemini 4 Live Translate 기능 추가",
-   "summary": "구글이 Gemini 4 Live & Gemini 4 Live Translate 기능을 추가했어요.",
+   "summary": "Google이 Gemini 4 Live & Gemini 4 Live Translate 기능을 추가했어요.",
    "status": "auto",
    "src": "g-gemini-4-live-gemini-4-live-translate-1119",
    "orig": {
@@ -591,7 +591,7 @@
    },
    "plainAuto": true,
    "ko": {
-    "body": "Gemini 4 Live 및 Gemini 4 라이브 번역을 소개합니다."
+    "body": "Gemini 4 Live & Gemini 4 Live Translate를 소개합니다."
    }
   },
   {
@@ -601,8 +601,8 @@
    "type": "feature",
    "change": "add",
    "model": "gemini-4-live",
-   "title": "gemini-4-live 기능 추가",
-   "summary": "구글이 gemini-4-live 기능을 추가했어요.",
+   "title": "Gemini 4 Live 기능 추가",
+   "summary": "Google이 Gemini 4 Live 기능을 추가했어요.",
    "status": "auto",
    "src": "g-gemini-4-live-1202",
    "orig": {
@@ -611,7 +611,7 @@
    },
    "plainAuto": true,
    "ko": {
-    "body": "Gemini 4 Live(gemini-4-live): Gemini Live API에서 Gemini 4 Live(gemini-4-live)를 출시했습니다. 하나의 엔드포인트에서 빠른 기본 대화와 심층적인 배경 추론을 통합합니다. Gemini 3.8 Live보다 첫 번째 오디오까지의 시간이 3배 이상 빨라지도록 Thinking_level을 생략하거나 최소로 설정하세요. 다단계 추론 및 비동기 도구 사용을 위해 Thinking_level을 LOW, MEDIUM 또는 HIGH로 설정합니다. 새로운 기능에는 확장된 음성이 포함됩니다."
+    "body": "Gemini Live API에서 Gemini 4 Live(gemini-4-live)를 출시했습니다. 하나의 엔드포인트에서 빠른 기본 대화와 심층적인 배경 추론을 통합합니다. Gemini 3.8 Live보다 3배 이상 빠른 Time to First Audio를 위해 thinking_level을 생략하거나 MINIMAL을 설정하세요. 다단계 추론 및 비동기 도구 사용을 위해서는 thinking_level을 LOW, MEDIUM 또는 HIGH로 설정하십시오. 새로운 기능에는 확장된 음성이 포함됩니다."
    }
   },
   {
@@ -621,7 +621,7 @@
    "type": "retire",
    "model": "Gemini 4 Argon",
    "title": "Gemini 4 Argon 자동 전환 공지",
-   "summary": "구글이 Gemini 4 Argon 자동 전환(라우팅) 일정을 알렸어요. 적용일은 2026년 12월 15일이에요. 쓰고 있다면 gemini-4-carbon으로 옮기라고 안내해요.",
+   "summary": "Google이 Gemini 4 Argon 자동 전환(라우팅) 일정을 알렸어요. 적용일은 2026년 12월 15일이에요. 쓰고 있다면 gemini-4-carbon으로 옮기라고 안내해요.",
    "status": "auto",
    "src": "g-gemini-4-argon-1201",
    "orig": {
@@ -630,7 +630,7 @@
    },
    "plainAuto": true,
    "ko": {
-    "body": "Gemini 4 Argon 지원 중단: gemini-4-argon은 지원 중단되었습니다. 2026년 12월 15일부터 Gemini 4 Argon은 더 이상 Google AI Studio에서 선택할 수 없습니다. gemini-4-argon에 대한 모든 API 요청은 Gemini 4 Carbon 요율로 자동으로 gemini-4-carbon으로 라우팅됩니다. 두 모델 모두 동일한 API 스키마와 속도 제한을 공유하므로 기존 통합이 계속 작동합니다. 표준, 배치, 가변 및 우선 순위 요금도 일치합니다($4.00…"
+    "body": "gemini-4-argon은 더 이상 사용되지 않습니다. 2026년 12월 15일부터 Gemini 4 Argon은 더 이상 Google AI Studio에서 선택할 수 없습니다. gemini-4-argon에 대한 모든 API 요청은 자동으로 Gemini 4 Carbon 속도로 gemini-4-carbon으로 라우팅됩니다. 두 모델 모두 동일한 API 스키마와 속도 제한을 공유하므로 기존 통합이 계속 작동합니다. 표준, 배치, 가변 및 우선 순위 요금도 일치합니다($4.00…"
    }
   },
   {
@@ -641,7 +641,7 @@
    "change": "add",
    "model": "Gemini mid",
    "title": "Gemini mid 기능 추가",
-   "summary": "구글이 Gemini mid 기능을 추가했어요.",
+   "summary": "Google이 Gemini mid 기능을 추가했어요.",
    "status": "auto",
    "src": "g-gemini-mid-1204",
    "orig": {
@@ -650,7 +650,7 @@
    },
    "plainAuto": true,
    "ko": {
-    "body": "Gemini API에 대화 중간 지침을 소개합니다. 프롬프트 캐시를 유지하면서 대화 중에 시스템 지침과 도구를 업데이트하세요."
+    "body": "프롬프트 캐시를 유지하면서 대화 중에 시스템 지침과 도구를 업데이트하세요."
    }
   },
   {
@@ -660,7 +660,7 @@
    "type": "feature",
    "model": "Gemini Nano Banana 3",
    "title": "Gemini Nano Banana 3 기능 추가",
-   "summary": "구글이 이미지 생성·편집용 Gemini Nano Banana 3를 정식 출시했어요. 유료 등급 API에서 쓸 수 있어요.",
+   "summary": "Google이 이미지 생성·편집용 Gemini Nano Banana 3를 정식 출시했어요. 유료 등급 API에서 쓸 수 있어요.",
    "status": "auto",
    "src": "g-gemini-nano-banana-3-1208",
    "orig": {
@@ -670,7 +670,7 @@
    "plainAuto": true,
    "change": "add",
    "ko": {
-    "body": "Gemini Nano Banana 3(gemini-nano-banana-3) 정식 출시(GA): Interactions API 및 generateContent를 사용한 이미지 생성 및 편집을 위해 유료 계층(무료 계층 없음)에서 Gemini Nano Banana 3(gemini-nano-banana-3)을 출시했습니다. 주요 추가 사항은 다음과 같습니다."
+    "body": "상호 작용 API 및 generateContent를 사용한 이미지 생성 및 편집을 위해 유료 계층(Free 계층 없음)에서 Gemini Nano Banana 3(gemini-nano-banana-3)를 출시했습니다. 주요 추가 사항은 다음과 같습니다."
    }
   },
   {
@@ -680,8 +680,8 @@
    "type": "feature",
    "change": "add",
    "model": "gemini-transcribe-1",
-   "title": "gemini-transcribe-1 기능 추가",
-   "summary": "구글이 gemini-transcribe-1 기능을 추가했어요.",
+   "title": "Gemini Transcribe 1 기능 추가",
+   "summary": "Google이 Gemini Transcribe 1 기능을 추가했어요.",
    "status": "auto",
    "src": "g-gemini-transcribe-1-1210",
    "orig": {
@@ -690,7 +690,7 @@
    },
    "plainAuto": true,
    "ko": {
-    "body": "Gemini Transcribe 1(gemini-transcribe-1): Gemini-3.5-transcribe의 드롭인 업그레이드로 Interactions API 및 generateContent API에서 Gemini Transcribe 1을 출시했습니다. 최대 8시간의 오디오 및 단어 수준 타임스탬프, 8개 화자 분할(최대 15분), 1,000개 용어 맞춤형 어휘, 최대 93개 언어, 음성 편집 기능이 있는 스마트 전사(source_text)를 지원합니다. 유료 등급 가격은 기존보다 37% 저렴합니다…"
+    "body": "상호 작용 API 및 generateContent API에서 Gemini Transcribe 1을 gemini-3.5-transcribe의 드롭인 업그레이드로 출시했습니다. 최대 8시간의 오디오 및 단어 수준 타임스탬프, 8개 화자 분할(최대 15분), 1,000개 용어 맞춤형 어휘, 최대 93개 언어, 음성 편집 기능이 있는 스마트 전사(source_text)를 지원합니다. 유료 등급 가격은 기존보다 37% 저렴합니다…"
    }
   },
   {
@@ -700,8 +700,8 @@
    "type": "feature",
    "change": "add",
    "model": "gemini-transcribe-live-1",
-   "title": "gemini-transcribe-live-1 기능 추가",
-   "summary": "구글이 gemini-transcribe-live-1 기능을 추가했어요.",
+   "title": "Gemini Transcribe Live 1 기능 추가",
+   "summary": "Google이 Gemini Transcribe Live 1 기능을 추가했어요.",
    "status": "auto",
    "src": "g-gemini-transcribe-live-1-1210",
    "orig": {
@@ -710,7 +710,7 @@
    },
    "plainAuto": true,
    "ko": {
-    "body": "Gemini Transcribe Live 1(gemini-transcribe-live-1): gemini-3.5-transcribe-live의 드롭인 업그레이드로 Gemini Live API에서 Gemini Transcribe Live 1을 출시했습니다. 더 낮은 차례 대기 시간, 향상된 8kHz(오디오/pcm;rate=8000) 및 16kHz(오디오/pcm;rate=16000) 전화 통신 및 소음 환경 정확도, 1,000개 용어 사용자 정의 어휘, 88개 언어 및 다중 회전 음성 편집 기능을 갖춘 스마트 전사 기능을 제공합니다."
+    "body": "gemini-3.5-transcribe-live의 드롭인 업그레이드로 Gemini Live API에서 Gemini Transcribe Live 1을 출시했습니다. 더 낮은 차례 대기 시간, 향상된 8kHz(오디오/pcm;rate=8000) 및 16kHz(오디오/pcm;rate=16000) 전화 통신 및 소음 환경 정확도, 1,000개 용어 사용자 정의 어휘, 88개 언어 및 다중 회전 음성 편집 기능을 갖춘 스마트 전사 기능을 제공합니다."
    }
   },
   {
@@ -740,7 +740,7 @@
    "change": "add",
    "model": "Gemini Decision 2",
    "title": "Gemini Decision 2 기능 추가",
-   "summary": "구글이 Gemini Decision 2 기능을 추가했어요.",
+   "summary": "Google이 Gemini Decision 2 기능을 추가했어요.",
    "status": "auto",
    "src": "g-gemini-decision-2-1215",
    "orig": {
@@ -749,7 +749,7 @@
    },
    "plainAuto": true,
    "ko": {
-    "body": "Gemini 결정 2(gemini-decision-2): Decisions API(v1beta)에서 Gemini 결정 1과 함께 Gemini 결정 2를 출시했습니다. Gemini 결정 2는 출력 토큰이 0인 텍스트, 이미지, 비디오, 오디오 및 PDF를 평가하여 [0, 1]에 대한 예/아니오(noul) 확률을 반환하고 점수를 중심으로 예측이 얼마나 긴밀하게 클러스터되는지를 반영하는 점수 신뢰도를 반환합니다. 모델 보정 및 마이그레이션, 가격 및 비율 제한을 참조하세요."
+    "body": "API(v1beta) 결정에 따라 Gemini Decision 1과 함께 Gemini Decision 2를 출시했습니다. Gemini Decision 2는 출력 토큰이 0인 텍스트, 이미지, 비디오, 오디오 및 PDFs를 평가하여 [0, 1]에 대한 예/아니요(noul) 확률을 반환하고 점수를 중심으로 예측이 얼마나 긴밀하게 클러스터되는지를 반영하는 점수 신뢰도를 반환합니다. 모델 보정 및 마이그레이션, 가격 및 비율 제한을 참조하세요."
    }
   },
   {
@@ -759,7 +759,7 @@
    "type": "retire",
    "model": "Gemini 4 Argon",
    "title": "Gemini 4 Argon 자동 전환 공지",
-   "summary": "구글이 Gemini 4 Argon 자동 전환(라우팅) 일정을 알렸어요. 쓰고 있다면 gemini-4-carbon으로 옮기라고 안내해요.",
+   "summary": "Google이 Gemini 4 Argon 자동 전환(라우팅) 일정을 알렸어요. 쓰고 있다면 gemini-4-carbon으로 옮기라고 안내해요.",
    "status": "auto",
    "src": "g-gemini-4-argon-1215",
    "orig": {
@@ -768,7 +768,7 @@
    },
    "plainAuto": true,
    "ko": {
-    "body": "Gemini 4 Argon 지원 중단: gemini-4-argon은 지원 중단되었으며 더 이상 Google AI Studio에서 선택할 수 없습니다. 2026년 12월 15일부터 기존 프로젝트의 gemini-4-argon에 대한 API 요청은 Gemini 4 Carbon 요율에 따라 자동으로 gemini-4-carbon으로 라우팅됩니다. 새 프로젝트에서는 gemini-4-argon을 호출할 수 없습니다. 모델 문자열을 gemini-4-carbon으로 업데이트하거나 더 빠른 응답을 위해 gemini-4-neon을 사용하세요. Gemini 4 Carbon을 검토해 보세요…"
+    "body": "gemini-4-argon은 더 이상 사용되지 않으며 더 이상 Google AI Studio에서 선택할 수 없습니다. 2026년 12월 15일부터 기존 프로젝트에서 gemini-4-argon에 대한 API 요청은 자동으로 Gemini 4 Carbon 요율로 gemini-4-carbon으로 라우팅됩니다. 새 프로젝트에서는 gemini-4-argon을 호출할 수 없습니다. 모델 문자열을 gemini-4-carbon으로 업데이트하거나 더 빠른 응답을 위해 gemini-4-neon을 사용하세요. Gemini 4 Carbon을 검토하세요…"
    }
   },
   {
@@ -779,7 +779,7 @@
    "change": "add",
    "model": "gemini-live-1",
    "title": "gemini-live-1 기능 추가",
-   "summary": "구글이 gemini-live-1 기능을 추가했어요. 대상 요금제는 Free예요.",
+   "summary": "Google이 gemini-live-1 기능을 추가했어요. 대상 요금제는 Free예요.",
    "status": "auto",
    "src": "g-gemini-live-1-1216",
    "orig": {
@@ -788,7 +788,7 @@
    },
    "plainAuto": true,
    "ko": {
-    "body": "Gemini Live 1(gemini-live-1) 정식 출시(GA): 무료 및 유료 계층 모두에서 실시간 대화 오디오 및 비디오 제작 모델인 Gemini Live 1을 출시했습니다. Live Interactions API(WebRTC 및 WebSocket)와 BidiGenerateContent(WebSocket) 모두에서 제공됩니다. 더 강력한 다단계 도구 완성, 배경 추론 중 더 부드러운 음성 내레이션, 오랜 시간 동안 일관된 음성 안정성을 제공합니다."
+    "body": "Free 및 유료 계층 모두에서 실시간 대화형 오디오 및 비디오 제작 모델인 Gemini Live 1을 출시했습니다. 실시간 상호작용 API(WebRTC 및 WebSocket) 및 BidiGenerateContent(WebSocket) 모두에서 제공됩니다. 더 강력한 다단계 도구 완성, 배경 추론 중 더 부드러운 음성 내레이션, 오랜 시간 동안 일관된 음성 안정성을 제공합니다."
    }
   },
   {
@@ -798,15 +798,18 @@
    "type": "feature",
    "change": "add",
    "model": "gemini-live-duplex-1",
-   "title": "gemini-live-duplex-1 기능 추가",
-   "summary": "구글이 gemini-live-duplex-1 기능을 추가했어요. 대상 요금제는 Free예요.",
+   "title": "Gemini Live Duplex 1 기능 추가",
+   "summary": "Google이 Gemini Live Duplex 1 기능을 추가했어요. 대상 요금제는 Free예요.",
    "status": "auto",
    "src": "g-gemini-live-duplex-1-1216",
    "orig": {
     "title": "Gemini Live Duplex 1 (gemini-live-duplex-1)",
     "summary": "Gemini Live Duplex 1 (gemini-live-duplex-1): Released Gemini Live Duplex 1 on v1beta via the Live Interactions API (WebRTC and WebSocket only; available on both the Free and Paid tiers with tiered concurrent-session caps, not for always-on applications). Listens, sees live 1 FPS camera or screen video, thinks asynchronously, and speaks on one continuous full-duplex timeline with natural backchannels and smooth…"
    },
-   "plainAuto": true
+   "plainAuto": true,
+   "ko": {
+    "body": "라이브 상호 작용 API를 통해 v1beta에서 Gemini Live Duplex 1을 출시했습니다(WebRTC 및 WebSocket만 해당. 상시 실행 애플리케이션이 아닌 계층형 동시 세션 한도가 있는 Free 및 유료 계층 모두에서 사용 가능). 1대의 FPS 카메라 또는 화면 비디오를 듣고, 보고, 비동기식으로 생각하고, 자연스러운 백채널과 부드러운 단일 연속 전이중 타임라인에서 말합니다."
+   }
   },
   {
    "id": "a-the-plugins-page-is-now-available-on-ent-1207",
@@ -826,7 +829,7 @@
    },
    "plainAuto": true,
    "ko": {
-    "body": "이제 Enterprise 플랜에서 플러그인 페이지를 사용할 수 있습니다. 이제 Enterprise 플랜에는 Claude에 추가하는 모든 항목에 대해 하나의 플러그인 페이지가 제공되며, 자신의 플러그인이 먼저 나열됩니다."
+    "body": "Enterprise 계획은 이제 Claude에 추가하는 모든 항목에 대해 하나의 Plugins page를 받게 되며, 자신의 plugins가 먼저 나열됩니다."
    }
   },
   {
@@ -845,7 +848,10 @@
     "title": "Bringing QuickBooks Financial Platform into Claude",
     "summary": "Bringing QuickBooks Financial Platform into Claude. Switch to the new Intuit QuickBooks plugin to catch up on your books in Claude, since the older QuickBooks connector stops working in January 2027."
    },
-   "plainAuto": true
+   "plainAuto": true,
+   "ko": {
+    "body": "이전 QuickBooks 커넥터는 2027년 1월에 작동이 중단되므로 새로운 Intuit QuickBooks 플러그인으로 전환하여 Claude에서 책을 따라잡으세요."
+   }
   },
   {
    "id": "a-new-look-is-now-available-in-claude-code-1207",
@@ -865,7 +871,7 @@
    },
    "plainAuto": true,
    "ko": {
-    "body": "이제 VS Code용 Claude Code에서 새로운 디자인을 사용할 수 있습니다. 이제 VS Code용 Claude Code 확장에는 새로 설치된 채팅 패널과 세션 목록이 기본적으로 새로 디자인되었습니다."
+    "body": "VS Code용 Claude Code 확장에는 이제 새롭게 설치된 채팅 패널과 세션 목록이 기본적으로 새로 설치되었습니다."
    }
   },
   {
@@ -876,8 +882,8 @@
    "change": "add",
    "app": "ChatGPT",
    "model": "Email your dot",
-   "title": "ChatGPT 업데이트 · Email your dot",
-   "summary": "OpenAI가 ChatGPT에 새 기능을 내놨어요: “Email your dot”.",
+   "title": "ChatGPT 업데이트 · dot에 이메일을 보내세요",
+   "summary": "OpenAI가 ChatGPT에 새 기능을 내놨어요: “dot에 이메일을 보내세요”.",
    "status": "auto",
    "src": "o-email-your-dot-1208",
    "orig": {
@@ -886,7 +892,8 @@
    },
    "plainAuto": true,
    "ko": {
-    "body": "점을 이메일로 보내세요. 이제 도트에 고유한 이메일 주소를 부여하고 받은 편지함에서 작업을 보낼 수 있습니다. 스레드나 첨부 파일을 전달하거나 대화에 점을 참조로 표시하고 도움을 줄 수 있는 방법을 알려주세요. 귀하의 도트가 귀하에게 이메일을 보내 업데이트를 보낼 수 있습니다. 받은 편지함을 ChatGPT에 연결할 필요가 없습니다. 예를 들어, 계약자의 송장을 전달하고 견적과 비교하여 점을 묻거나 일정 스레드에 점을 참조로 표시하십시오."
+    "body": "이제 dot에 고유한 이메일 주소를 부여하고 받은 편지함에서 작업을 보낼 수 있습니다. 스레드나 첨부 파일을 전달하거나 대화에서 CC dot을 전달하고 도움을 주는 방법을 알려주세요. dot은 귀하에게 이메일을 보내 업데이트를 보낼 수 있습니다. 받은편지함을 ChatGPT에 연결할 필요가 없습니다. 예를 들어, 계약업체의 송장을 전달하고 dot에게 견적과 어떻게 비교되는지 물어보거나 일정 스레드에서 dot을 CC…",
+    "title": "dot에 이메일을 보내세요"
    }
   },
   {
@@ -907,7 +914,7 @@
    },
    "plainAuto": true,
    "ko": {
-    "body": "ChatGPT의 부동산 중개인. Real Estate Agent 플러그인은 주거용 부동산 중개인이 목록 및 마케팅 자료를 준비하고, 부동산을 비교하고, 거래 마감일을 구성하고, 고객 후속 조치 초안을 작성하는 데 도움이 됩니다. ChatGPT 플러그인에서 부동산 중개인을 찾거나 부동산 컬렉션에서 관련 도구를 찾아보세요. ChatGPT Free, Go, Plus, Pro, ChatGPT Business Standard 및 Premium용 웹과 데스크톱에서 사용 가능…"
+    "body": "Real Estate Agent 플러그인은 주거용 부동산 중개인이 목록 및 마케팅 자료를 준비하고, 부동산을 비교하고, 거래 마감일을 구성하고, 고객 후속 조치 초안을 작성하는 데 도움이 됩니다. ChatGPT의 플러그인에서 부동산 중개인을 찾거나 부동산 컬렉션에서 관련 도구를 찾아보세요. ChatGPT Free, Go, Plus, Pro, ChatGPT Business Standard 및 Premium용 웹과 데스크톱에서 사용 가능…"
    }
   },
   {
@@ -928,7 +935,7 @@
    },
    "plainAuto": true,
    "ko": {
-    "body": "이제 Slack의 Claude Tag가 일반 공급됩니다. Slack의 Claude Tag는 이제 Team 및 Enterprise 플랜에서 일반적으로 사용 가능하므로 사람들은 Claude가 추가된 채널에서 Claude를 태그하고 작업할 수 있습니다."
+    "body": "Claude Tag in Slack은 이제 Team 및 Enterprise 계획에서 일반적으로 사용 가능하므로 사람들은 추가된 채널에서 Claude에 태그를 지정하고 작업할 수 있습니다."
    }
   },
   {
@@ -947,7 +954,10 @@
     "title": "Workload Authorization Grant is now available in beta",
     "summary": "Workload Authorization Grant is now available in beta. Give each agent in Claude Tag its own short-lived credential for your systems, in place of a shared API key."
    },
-   "plainAuto": true
+   "plainAuto": true,
+   "ko": {
+    "body": "공유 API 키 대신 Claude Tag의 각 에이전트에 시스템에 대한 자체 단기 자격 증명을 제공합니다."
+   }
   },
   {
    "id": "a-centralized-management-is-now-generally--1208",
@@ -965,7 +975,10 @@
     "title": "Centralized management is now generally available",
     "summary": "Centralized management is now generally available. Centralized management is out of beta and now generally available, with support for more than one identity provider per company."
    },
-   "plainAuto": true
+   "plainAuto": true,
+   "ko": {
+    "body": "Centralized management는 베타 버전이 종료되었으며 현재 회사당 둘 이상의 ID 공급자를 지원하는 정식 버전으로 제공됩니다."
+   }
   },
   {
    "id": "a-intuit-quickbooks-in-claude-is-now-avail-1208",
@@ -985,7 +998,7 @@
    },
    "plainAuto": true,
    "ko": {
-    "body": "이제 Claude의 Intuit QuickBooks를 사용할 수 있습니다. 이제 QuickBooks에서 거래 분류, 계정 조정 및 청구서 관리를 위한 플러그인인 Intuit QuickBooks를 Claude에 추가할 수 있습니다."
+    "body": "이제 QuickBooks에서 거래 분류, 계정 조정 및 청구서 관리를 위한 플러그인인 Intuit QuickBooks in Claude를 추가할 수 있습니다."
    }
   },
   {
@@ -1004,7 +1017,11 @@
     "title": "Updates to our Usage Policy and cyber safeguards for cryptanalysis",
     "summary": "Updates to our Usage Policy and cyber safeguards for cryptanalysis. We're expanding our cyber safeguards and updating our Usage Policy to prevent new or improved ways to break widely used cryptography."
    },
-   "plainAuto": true
+   "plainAuto": true,
+   "ko": {
+    "body": "우리는 널리 사용되는 암호화를 해독하는 새롭거나 향상된 방법을 방지하기 위해 사이버 보호 장치를 확장하고 사용 정책을 업데이트하고 있습니다.",
+    "title": "암호 분석을 위한 사용 정책 및 사이버 보호 장치 업데이트"
+   }
   },
   {
    "id": "o-connect-your-lab-results-and-find-health-1209",
@@ -1014,8 +1031,8 @@
    "change": "add",
    "app": "ChatGPT",
    "model": "Connect your lab results and find healthcare appointments in ChatGPT",
-   "title": "ChatGPT 업데이트 · ChatGPT에서 실험실 결과를 연결하고 의료 약속을 찾아보세요",
-   "summary": "OpenAI가 ChatGPT에 새 기능을 내놨어요: “ChatGPT에서 실험실 결과를 연결하고 의료 약속을 찾아보세요”.",
+   "title": "ChatGPT 업데이트 · 실험실 결과를 연결하고 ChatGPT에서 의료 약속을 찾아보세요",
+   "summary": "OpenAI가 ChatGPT에 새 기능을 내놨어요: “실험실 결과를 연결하고 ChatGPT에서 의료 약속을 찾아보세요”.",
    "status": "auto",
    "src": "o-connect-your-lab-results-and-find-health-1209",
    "orig": {
@@ -1024,8 +1041,8 @@
    },
    "plainAuto": true,
    "ko": {
-    "body": "ChatGPT에서 실험실 결과를 연결하고 의료 약속을 찾아보세요. 이제 Labcorp 및 Quest Diagnostics의 실험실 결과를 ChatGPT의 건강 상태에 연결하여 시간 경과에 따른 변화를 확인하거나 다음 의사 방문에 대한 질문을 준비할 수 있습니다. ChatGPT에서 Health를 열어 실험실 결과를 연결하세요. ChatGPT의 건강에 대해 자세히 알아보세요. 우리는 또한 다음을 통해 이용 가능한 의사 약속을 더 쉽게 찾을 수 있도록 하고 있습니다.",
-    "title": "ChatGPT에서 실험실 결과를 연결하고 의료 약속을 찾아보세요"
+    "body": "이제 Labcorp 및 Quest Diagnostics의 실험실 결과를 ChatGPT의 Health에 연결하여 시간 경과에 따른 변화를 확인하거나 다음 의사 방문에 대한 질문을 준비할 수 있습니다. ChatGPT에서 Health를 열어 실험실 결과를 연결하세요. ChatGPT에서 건강에 대해 자세히 알아보세요. 우리는 또한 다음을 통해 이용 가능한 의사 약속을 더 쉽게 찾을 수 있도록 하고 있습니다.",
+    "title": "실험실 결과를 연결하고 ChatGPT에서 의료 약속을 찾아보세요"
    }
   },
   {
@@ -1046,7 +1063,7 @@
    },
    "plainAuto": true,
    "ko": {
-    "body": "Unified Claude는 이제 자체 암호화 키로 작동합니다. Unified Claude는 이제 CMEK(고객 관리 암호화 키)와 작동합니다."
+    "body": "Unified Claude는 이제 고객 관리 encryption keys(CMEK)와 함께 작동합니다."
    }
   },
   {
@@ -1067,7 +1084,7 @@
    },
    "plainAuto": true,
    "ko": {
-    "body": "Explore는 현재 베타 버전입니다. 현재 웹과 데스크톱에서 베타 버전으로 제공되는 새로운 탐색 페이지에서 동료가 공유하는 아티팩트를 찾고 구축하세요."
+    "body": "현재 웹과 데스크탑에서 베타 버전으로 제공되는 새로운 Explore 페이지에서 동료들이 공유하는 아티팩트를 찾고 구축하세요."
    }
   },
   {
@@ -1078,7 +1095,7 @@
    "change": "add",
    "app": "Claude",
    "model": "Compliance API now shows Microsoft Purview sensitivity labels in beta",
-   "title": "Claude 업데이트 · 이제 규정 준수 API에 Microsoft Purview 민감도 레이블이 베타 버전으로 표시됩니다",
+   "title": "Claude 업데이트 · 규정 준수 API는 이제 Microsoft Purview 민감도 레이블을 베타 버전으로 표시합니다",
    "summary": "Anthropic이 Claude에 새 기능을 내놨어요: “이제 규정 준수 API에 Microsoft Purview 민감도 레이블이 베타 버전으로 표시됩니다”. 아직 베타예요.",
    "status": "auto",
    "src": "a-compliance-api-now-shows-microsoft-purvi-1209",
@@ -1086,7 +1103,11 @@
     "title": "Compliance API now shows Microsoft Purview sensitivity labels in beta",
     "summary": "Compliance API now shows Microsoft Purview sensitivity labels in beta. In beta, eligible Claude Enterprise organizations can now get the Microsoft Purview sensitivity labels of uploaded files through the Compliance API."
    },
-   "plainAuto": true
+   "plainAuto": true,
+   "ko": {
+    "body": "베타 버전에서 적격 Claude Enterprise 조직은 이제 규정 준수 API를 통해 업로드된 파일의 Microsoft Purview 민감도 라벨을 얻을 수 있습니다.",
+    "title": "규정 준수 API는 이제 Microsoft Purview 민감도 레이블을 베타 버전으로 표시합니다"
+   }
   },
   {
    "id": "o-shop-your-chatgpt-images-designs-and-mer-1210",
@@ -1096,8 +1117,8 @@
    "change": "add",
    "app": "ChatGPT",
    "model": "Shop your ChatGPT Images Designs and Merchandise",
-   "title": "ChatGPT 업데이트 · ChatGPT 이미지 디자인 및 상품 쇼핑",
-   "summary": "OpenAI가 ChatGPT에 새 기능을 내놨어요: “ChatGPT 이미지 디자인 및 상품 쇼핑”.",
+   "title": "ChatGPT 업데이트 · ChatGPT Images Designs 및 상품 쇼핑하기",
+   "summary": "OpenAI가 ChatGPT에 새 기능을 내놨어요: “ChatGPT Images Designs 및 상품 쇼핑하기”.",
    "status": "auto",
    "src": "o-shop-your-chatgpt-images-designs-and-mer-1210",
    "orig": {
@@ -1106,8 +1127,8 @@
    },
    "plainAuto": true,
    "ko": {
-    "body": "ChatGPT 이미지 디자인 및 상품을 쇼핑하세요. 이제 ChatGPT 이미지를 사용하여 만든 디자인으로 맞춤 선물을 주문할 수 있습니다. 방법은 다음과 같습니다. 아이디어를 설명하거나 사진을 업로드하여 인스턴트에 새 이미지를 만듭니다. 모바일에서는 ChatGPT가 생성한 이미지의 왼쪽 하단에 있는 쇼핑백을 탭하세요. 웹에서는 이미지 위로 마우스를 가져간 다음 쇼핑 을 클릭합니다. 옵션이 보이지 않나요? “이걸 어떻게 주문하나요?”라고 물어보세요. 같은 채팅에서…",
-    "title": "ChatGPT 이미지 디자인 및 상품 쇼핑"
+    "body": "이제 ChatGPT Images를 사용하여 만든 디자인으로 맞춤 선물을 주문할 수 있습니다. 방법은 다음과 같습니다. 아이디어를 설명하거나 사진을 업로드하여 인스턴트에 새 이미지를 만듭니다. 모바일에서는 ChatGPT가 생성한 이미지의 왼쪽 하단에 있는 쇼핑백을 탭하세요. 웹에서는 이미지 위로 마우스를 가져간 다음 쇼핑 을 클릭합니다. 옵션이 보이지 않나요? “이걸 어떻게 주문하나요?”라고 물어보세요. 같은 채팅에서…",
+    "title": "ChatGPT Images Designs 및 상품 쇼핑하기"
    }
   },
   {
@@ -1128,7 +1149,7 @@
    },
    "plainAuto": true,
    "ko": {
-    "body": "기존 Claude 계정으로 아티팩트 초대를 수락하세요. 이제 Claude와 함께 사용하지 않는 이메일 주소로 전송된 경우에도 기존 Claude 계정으로 아티팩트 초대를 수락할 수 있습니다.",
+    "body": "이제 Claude와 함께 사용하지 않는 이메일 주소로 전송된 경우에도 기존 Claude 계정으로 아티팩트 초대를 수락할 수 있습니다.",
     "title": "기존 Claude 계정으로 아티팩트 초대를 수락하세요"
    }
   },
@@ -1148,7 +1169,10 @@
     "title": "Claude Duet is out of research preview",
     "summary": "Claude Duet is out of research preview. Claude Duet, our proactive agent that checks connected tools like your email and calendar and picks up tasks without waiting to be asked, is out of research preview. Available on Pro, Max, Ultra, and Team plans."
    },
-   "plainAuto": true
+   "plainAuto": true,
+   "ko": {
+    "body": "이메일 및 달력과 같은 연결된 도구를 확인하고 요청을 기다리지 않고 작업을 선택하는 능동적 에이전트인 Claude Duet은 연구 미리 보기에서 제외됩니다. Pro, Max, Ultra 및 Team 요금제에서 사용할 수 있습니다."
+   }
   },
   {
    "id": "a-sharepoint-lists-and-onenote-now-in-clau-1210",
@@ -1164,11 +1188,11 @@
    "src": "a-sharepoint-lists-and-onenote-now-in-clau-1210",
    "orig": {
     "title": "SharePoint lists and OneNote now in Claude Desktop on third-party (3P)",
-    "summary": "SharePoint lists and OneNote now in Claude Desktop on third-party (3P). For organizations that route Claude Desktop through their own inference provider, the built-in Microsoft 365 connector now works with SharePoint lists and HTML pages, OneNote, and sharing links, as its permission settings allow. Plugins Claude Desktop +1 Products Claude Claude Code Claude Cowork Claude Duet Claude Tag"
+    "summary": "SharePoint lists and OneNote now in Claude Desktop on third-party (3P). For organizations that route Claude Desktop through their own inference provider, the built-in Microsoft 365 connector now works with SharePoint lists and HTML pages, OneNote, and sharing links, as its permission settings allow."
    },
    "plainAuto": true,
    "ko": {
-    "body": "이제 타사(3P)의 Claude Desktop에서 SharePoint 목록과 OneNote를 사용할 수 있습니다. 자체 추론 공급자를 통해 Claude Desktop을 라우팅하는 조직의 경우 이제 기본 제공 Microsoft 365 커넥터가 권한 설정에 따라 SharePoint 목록 및 HTML 페이지, OneNote 및 공유 링크와 작동합니다. 플러그인 Claude Desktop +1 제품 Claude Claude Code Claude Cowork Claude Duet Claude Tag"
+    "body": "자체 추론 공급자를 통해 Claude Desktop을 라우팅하는 조직의 경우 이제 내장된 Microsoft 365 커넥터가 권한 설정에서 허용하는 대로 SharePoint 목록 및 HTML 페이지, OneNote 및 공유 링크와 함께 작동합니다."
    }
   },
   {
@@ -1189,7 +1213,7 @@
    },
    "plainAuto": true,
    "ko": {
-    "body": "Claude Desktop이 새로운 AWS 및 Google Cloud 제공업체를 추가합니다. 타사(3P)에서 Claude Desktop을 실행하는 조직은 이제 AWS의 Claude Platform 또는 Google Cloud(Anthropic 관리형)의 Claude Models를 추론 공급자로 선택할 수 있습니다. Claude Desktop IT 및 관리자"
+    "body": "제3자(3P)에서 Claude Desktop을 실행하는 조직은 이제 AWS의 Claude Platform 또는 Google Cloud의 Claude Models(Anthropic 관리형)를 추론 공급자로 선택할 수 있습니다. Claude Desktop IT 및 관리자"
    }
   },
   {
@@ -1210,7 +1234,7 @@
    },
    "plainAuto": true,
    "ko": {
-    "body": "이제 프로젝트 태그용 관리 API를 사용할 수 있습니다. Claude Enterprise 조직은 이제 자체 시스템에서 프로젝트 태그를 베타 버전으로 설정할 수 있으므로 이미 추적하고 있는 코드별로 사용량 및 비용 보고서를 그룹화할 수 있습니다."
+    "body": "Claude Enterprise 조직은 이제 베타 버전의 자체 시스템에서 project tags를 설정할 수 있으므로 이미 추적하고 있는 코드별로 사용량 및 비용 보고서를 그룹화할 수 있습니다."
    }
   },
   {
@@ -1231,7 +1255,7 @@
    },
    "plainAuto": true,
    "ko": {
-    "body": "영상으로 Voice를 사용하는 방법. 자격을 갖춘 구독자는 iOS 및 Android용 ChatGPT 앱에서 라이브 비디오나 화면을 계속 공유할 수 있습니다. 음성(파형 아이콘)을 눌러 대화를 시작하세요. 더하기(+) 버튼을 탭한 다음 더보기 를 탭합니다. 카메라에 보이는 내용을 공유하려면 라이브 비디오를 선택하고, 화면에 있는 내용을 표시하려면 화면 공유를 선택하세요. iOS 또는 Android에서 이전 버전의 ChatGPT 앱을 사용하는 경우 다음 메시지가 나타날 수 있습니다.",
+    "body": "자격을 갖춘 가입자는 iOS 및 Android용 ChatGPT 앱에서 라이브 비디오나 화면을 계속 공유할 수 있습니다. 음성(파형 아이콘)을 눌러 대화를 시작하세요. 더하기(+) 버튼을 탭한 다음 더보기 를 탭합니다. 카메라에 보이는 내용을 공유하려면 라이브 비디오를 선택하고, 화면에 있는 내용을 표시하려면 화면 공유를 선택하세요. iOS 또는 Android에서 이전 버전의 ChatGPT 앱을 사용하는 경우 다음 메시지가 나타날 수 있습니다.",
     "title": "영상에서 Voice를 사용하는 방법"
    }
   },
@@ -1253,7 +1277,7 @@
    },
    "plainAuto": true,
    "ko": {
-    "body": "이제 Claude 상태 페이지 가동 시간이 성공적인 요청으로 측정됩니다. Claude 상태 페이지의 가동 시간은 이제 각 Claude API 모델 클래스, claude.ai 및 Claude Code에 대해 별도로 보고되는 성공한 요청의 점유율을 기준으로 계산됩니다.",
+    "body": "Claude 상태 페이지의 가동 시간은 이제 각 Claude API 모델 클래스, claude.ai 및 Claude Code에 대해 별도로 보고되는 성공한 요청의 점유율을 기준으로 계산됩니다.",
     "title": "Claude 상태 페이지 가동 시간은 이제 성공적인 요청으로 측정됩니다"
    }
   },
@@ -1275,7 +1299,7 @@
    },
    "plainAuto": true,
    "ko": {
-    "body": "이번 주에도 배송됩니다: 12월 7~11일. 이제 개발자는 Claude Code에서 중단한 부분부터 시작할 수 있고, 관리자는 타사(3P)에서 Claude Code 및 Claude Desktop에 대한 새로운 제어 기능을 얻을 수 있습니다.",
+    "body": "이제 개발자는 Claude Code에서 중단한 부분부터 시작할 수 있고 관리자는 타사(3P)에서 Claude Code 및 Claude Desktop에 대한 새로운 제어 기능을 얻을 수 있습니다.",
     "title": "이번 주에도 배송: 12월 7~11일"
    }
   },
@@ -1297,7 +1321,7 @@
    },
    "plainAuto": true,
    "ko": {
-    "body": "VS Code 터미널에 대해 문의하세요. 이제 터미널 출력을 프롬프트에 복사하지 않고도 VS Code에서 빌드가 실패한 이유를 Claude에게 물어볼 수 있습니다.",
+    "body": "이제 터미널 출력을 프롬프트에 복사하지 않고도 VS Code에서 빌드가 실패한 이유를 Claude에게 물어볼 수 있습니다.",
     "title": "VS Code 터미널에 대해 문의하세요"
    }
   },
@@ -1319,7 +1343,7 @@
    },
    "plainAuto": true,
    "ko": {
-    "body": "이제 채팅과 업무가 한곳에 있습니다. ChatGPT 환경을 단순화하여 작업을 완료하기 위해 더 이상 채팅 탭과 작업 탭 사이를 전환할 필요가 없습니다. 빠른 질문부터 가장 야심찬 프로젝트까지 이제 모든 것을 한 번의 대화로 처리할 수 있습니다. 이번 업데이트의 일환으로 별도의 채팅 및 업무 탭이 제거됩니다. 더 복잡한 작업의 경우 ChatGPT는 Instant에서 더 높은 추론으로 자동 전환할 수 있습니다."
+    "body": "작업을 완료하기 위해 더 이상 Chat and Work 탭 사이를 전환할 필요가 없도록 ChatGPT 환경을 단순화하고 있습니다. 빠른 질문부터 가장 야심찬 프로젝트까지 이제 모든 것을 한 번의 대화로 처리할 수 있습니다. 이번 업데이트의 일환으로 별도의 Chat and Work 탭을 제거합니다. 보다 복잡한 작업의 경우 ChatGPT는 Instant에서 더 높은 추론으로 자동 전환할 수 있습니다."
    }
   },
   {
@@ -1340,7 +1364,7 @@
    },
    "plainAuto": true,
    "ko": {
-    "body": "Mac용 ChatGPT에서 스카이다이빙하세요. Skydive를 사용하면 ChatGPT에 Mac에서 작업하는 방법을 보여달라고 요청하거나 대신 수행할 수 있습니다. 예를 들어 프레젠테이션을 진행하는 동안 \"이 차트를 어떻게 변경하나요?\"라고 물어볼 수 있습니다. Skydive는 올바른 컨트롤을 가리킬 수 있습니다. 그런 다음 \"막대 차트로 만들고 범례를 오른쪽으로 이동\"이라고 말하고 Skydive가 변경하는 것을 지켜보세요. 시작하려면 하단에서 스카이다이빙을 선택하세요."
+    "body": "Skydive를 사용하면 ChatGPT에게 Mac에서 작업하는 방법을 보여달라고 요청하거나 대신 수행할 수 있습니다. 예를 들어 프레젠테이션을 진행하는 동안 \"이 차트를 어떻게 변경하나요?\"라고 물어볼 수 있습니다. Skydive는 올바른 컨트롤을 가리킬 수 있습니다. 그런 다음 \"막대 차트로 만들고 범례를 오른쪽으로 이동\"이라고 말하고 Skydive가 변경하는 것을 지켜보세요. 시작하려면 하단에서 스카이다이빙을 선택하세요."
    }
   },
   {
@@ -1359,7 +1383,10 @@
     "title": "Claude Design is now built into Claude",
     "summary": "Claude Design is now built into Claude. You can now go from an idea to a design in the same Claude conversation, so we closed the separate site at claude.ai/design on December 14, 2026. Artifacts Design"
    },
-   "plainAuto": true
+   "plainAuto": true,
+   "ko": {
+    "body": "이제 동일한 Claude 대화에서 아이디어에서 디자인으로 이동할 수 있으므로 2026년 12월 14일에 claude.ai/design에서 별도의 사이트를 폐쇄했습니다. 아티팩트 디자인"
+   }
   },
   {
    "id": "a-move-chats-into-projects-1214",
@@ -1379,7 +1406,7 @@
    },
    "plainAuto": true,
    "ko": {
-    "body": "채팅을 프로젝트로 이동하세요. 이제 Pro, Max 및 Ultra 플랜의 베타 버전에서 자신의 채팅을 비공개 프로젝트로 이동할 수 있습니다.",
+    "body": "이제 Pro, Max 및 Ultra 플랜의 베타 버전에서 자신의 채팅을 개인 프로젝트로 이동할 수 있습니다.",
     "title": "채팅을 프로젝트로 이동"
    }
   },
@@ -1391,7 +1418,7 @@
    "change": "add",
    "app": "Claude",
    "model": "Ask Claude for a Home Screen widget",
-   "title": "Claude 업데이트 · Claude에게 홈 화면 위젯을 요청하세요",
+   "title": "Claude 업데이트 · 홈 화면 위젯은 Claude에 문의하세요",
    "summary": "Anthropic이 Claude에 새 기능을 내놨어요: “Claude에게 홈 화면 위젯을 요청하세요”. 대상 요금제는 Pro, Max예요.",
    "status": "auto",
    "src": "a-ask-claude-for-a-home-screen-widget-1214",
@@ -1401,7 +1428,8 @@
    },
    "plainAuto": true,
    "ko": {
-    "body": "Claude에게 홈 화면 위젯을 요청하세요. 이제 iPhone, iPad, Android용 Claude 앱에서 Pro, Max, Ultra 플랜의 베타 버전인 개인 홈 화면 위젯을 Claude에게 요청할 수 있습니다."
+    "body": "이제 iPhone, iPad 및 Android용 Claude 앱에서 Pro, Max 및 Ultra 플랜의 베타 버전인 개인 홈 화면 위젯을 Claude에 요청할 수 있습니다.",
+    "title": "홈 화면 위젯은 Claude에 문의하세요"
    }
   },
   {
@@ -1412,8 +1440,8 @@
    "change": "add",
    "app": "Claude",
    "model": "Claude Docs links can now open without an account",
-   "title": "Claude 업데이트 · 이제 Claude Docs 링크를 계정 없이 열 수 있습니다",
-   "summary": "Anthropic이 Claude에 새 기능을 내놨어요: “이제 Claude Docs 링크를 계정 없이 열 수 있습니다”.",
+   "title": "Claude 업데이트 · Claude Docs 링크는 이제 계정 없이도 열 수 있습니다",
+   "summary": "Anthropic이 Claude에 새 기능을 내놨어요: “Claude Docs 링크는 이제 계정 없이도 열 수 있습니다”.",
    "status": "auto",
    "src": "a-claude-docs-links-can-now-open-without-a-1214",
    "orig": {
@@ -1422,8 +1450,8 @@
    },
    "plainAuto": true,
    "ko": {
-    "body": "이제 Claude Docs 링크를 계정 없이 열 수 있습니다. 링크로 공유하는 대부분의 새로운 Claude 문서는 이제 Claude 계정이 없는 사람들도 열 수 있습니다.",
-    "title": "이제 Claude Docs 링크를 계정 없이 열 수 있습니다"
+    "body": "링크를 통해 공유하는 대부분의 새로운 Claude Docs는 이제 Claude 계정이 없는 사람들도 열 수 있습니다.",
+    "title": "Claude Docs 링크는 이제 계정 없이도 열 수 있습니다"
    }
   },
   {
@@ -1444,7 +1472,7 @@
    },
    "plainAuto": true,
    "ko": {
-    "body": "ChatGPT Plus에서 점을 이메일로 보내세요. ChatGPT Plus에서 도트용 이메일을 출시할 예정입니다. 액세스 권한이 부여되면 도트에 대한 이메일 주소를 요청하고 받은 편지함에서 작업을 보내거나, 스레드나 첨부 파일을 전달하거나, 대화에 도트를 참조로 추가하고 도움을 줄 수 있는 방법을 알려줄 수 있습니다. 귀하의 도트가 귀하에게 이메일을 보내 업데이트를 보낼 수 있습니다. 받은 편지함을 ChatGPT에 연결할 필요가 없습니다. 예를 들어, 계약업체의 송장을 전달하고 다음과 같이 요청합니다."
+    "body": "ChatGPT Plus에서 dots용 이메일을 출시할 예정입니다. 액세스 권한이 부여되면 dot에 대한 이메일 주소를 요청하고 받은 편지함에서 작업을 보내거나, 스레드나 첨부 파일을 전달하거나, 대화에서 dot을 CC하고 도움 방법을 알려줄 수 있습니다. dot은 귀하에게 이메일을 보내 업데이트를 보낼 수 있습니다. 받은편지함을 ChatGPT에 연결할 필요가 없습니다. 예를 들어, 계약업체의 송장을 전달하고 다음과 같이 요청합니다."
    }
   },
   {
@@ -1465,7 +1493,7 @@
    },
    "plainAuto": true,
    "ko": {
-    "body": "소리내어 읽기의 음성이 업데이트되었습니다. ChatGPT의 소리내어 읽기에서 향상된 음성 기능을 선보일 예정입니다. 이전 음성을 선호하는 경우 다음 21일 동안 이전 모델로 다시 전환할 수 있습니다. 웹에서 ChatGPT를 엽니다(이 설정은 모바일 앱에서는 사용할 수 없습니다.) 설정 → 음성 → 소리내어 읽기 → 모델로 이동합니다. 레거시 를 선택합니다. 이 설정은 웹에서만 사용할 수 있지만 선택 사항은 모든 기기에 적용됩니다. 당신은 할 수 있습니다…"
+    "body": "ChatGPT의 Read Aloud에서 개선된 voices를 출시할 예정입니다. 이전 voices를 선호하는 경우 다음 21일 동안 이전 모델로 다시 전환할 수 있습니다. 웹에서 ChatGPT를 엽니다(이 설정은 모바일 앱에서는 사용할 수 없습니다.) 설정 → 음성 → 소리내어 읽기 → 모델로 이동합니다. 레거시 를 선택합니다. 이 설정은 웹에서만 사용할 수 있지만 선택 사항은 모든 기기에 적용됩니다. 당신은 할 수 있습니다…"
    }
   },
   {
@@ -1486,7 +1514,7 @@
    },
    "plainAuto": true,
    "ko": {
-    "body": "디자인 및 슬라이드는 이제 3P의 Claude Desktop에서 일반적으로 사용할 수 있습니다. Claude를 사용하여 디자인 및 슬라이드 데크를 만들기 위한 디자인 및 슬라이드는 이제 타사(3P)의 Claude Desktop에서 일반적으로 사용할 수 있습니다."
+    "body": "Claude를 사용하여 디자인 및 슬라이드 데크를 만들기 위한 디자인 및 슬라이드는 이제 Claude Desktop on 타사(3P)에서 일반적으로 사용할 수 있습니다."
    }
   },
   {
@@ -1505,7 +1533,10 @@
     "title": "Voice conversations in Claude Code",
     "summary": "Voice conversations in Claude Code. You can now have a voice conversation with Claude in Claude Code on web and desktop, in beta on Pro, Max, Ultra, and Team plans."
    },
-   "plainAuto": true
+   "plainAuto": true,
+   "ko": {
+    "body": "이제 웹과 데스크톱의 Claude Code에서 Claude와 음성 대화를 할 수 있으며, Pro, Max, Ultra 및 Team 요금제의 베타 버전에서도 대화할 수 있습니다."
+   }
   },
   {
    "id": "a-claude-profiles-now-available-on-max-pla-1215",
@@ -1523,7 +1554,10 @@
     "title": "Claude profiles now available on Max plans",
     "summary": "Claude profiles now available on Max plans. Claude profiles and usernames, in beta, now come with Max plans as well as Ultra, so Max subscribers can set up their own profile."
    },
-   "plainAuto": true
+   "plainAuto": true,
+   "ko": {
+    "body": "Claude profiles 및 사용자 이름(베타)은 이제 Max 플랜 및 Ultra와 함께 제공되므로 Max 가입자는 자신의 프로필을 설정할 수 있습니다."
+   }
   },
   {
    "id": "a-buddy-is-back-1215",
@@ -1539,11 +1573,11 @@
    "src": "a-buddy-is-back-1215",
    "orig": {
     "title": "/buddy is back",
-    "summary": "/buddy is back. Now hatching on Pro, Max, and Ultra accounts through Jan 3. Generally available Claude Code Desktop +4 Products Claude Claude Code Claude Cowork Claude Duet Claude Tag"
+    "summary": "/buddy is back. Now hatching on Pro, Max, and Ultra accounts through Jan 3."
    },
    "plainAuto": true,
    "ko": {
-    "body": "/친구가 돌아왔어요. 1월 3일까지 Pro, Max, Ultra 계정에서 부화합니다. 일반적으로 사용 가능 Claude Code Desktop +4 제품 Claude Claude Code Claude Cowork Claude Duet Claude Tag"
+    "body": "이제 1월 3일까지 Pro, Max, Ultra 계정에서 부화합니다."
    }
   },
   {
@@ -1564,7 +1598,7 @@
    },
    "plainAuto": true,
    "ko": {
-    "body": "이제 Claude의 Salesforce가 일반 공급됩니다. Salesforce in Claude는 이제 마케팅, Revenue Cloud 및 B2B 상거래를 위한 새로운 기술과 함께 Team 및 Enterprise 플랜에서 일반 공급됩니다."
+    "body": "Salesforce in Claude는 이제 마케팅, 수익 클라우드 및 B2B 상거래를 위한 새로운 기술과 함께 Team 및 Enterprise 플랜에서 일반적으로 사용할 수 있습니다."
    }
   },
   {
@@ -1585,7 +1619,7 @@
    },
    "plainAuto": true,
    "ko": {
-    "body": "이제 Claude Desktop의 SSH 세션이 일반 공급됩니다. 이제 Claude Desktop의 코드 탭에 있는 SSH 세션이 일반적으로 제공되므로 관리하는 원격 시스템에서 Claude Code를 실행할 수 있습니다."
+    "body": "SSH sessions in Claude Desktop의 코드 탭은 이제 일반적으로 사용 가능하므로 관리하는 원격 시스템에서 Claude Code를 실행할 수 있습니다."
    }
   },
   {
@@ -1606,7 +1640,7 @@
    },
    "plainAuto": true,
    "ko": {
-    "body": "MCP 이벤트는 이제 Claude Code에서 베타 버전으로 제공됩니다. 우리는 Claude Code가 MCP 서버의 이벤트에 반응하는 방법을 테스트하고 있으며 여러분의 피드백을 듣고 싶습니다."
+    "body": "우리는 Claude Code가 MCP 서버의 events에 반응하는 방법을 테스트하고 있으며 여러분의 피드백을 듣고 싶습니다."
    }
   },
   {
@@ -1617,8 +1651,8 @@
    "change": "add",
    "app": "Claude",
    "model": "Sign in to plugins with your Claude account",
-   "title": "Claude 업데이트 · Sign in to plugins with your Claude account",
-   "summary": "Anthropic이 Claude에 새 기능을 내놨어요: “Sign in to plugins with your Claude account”.",
+   "title": "Claude 업데이트 · Claude 계정으로 플러그인에 로그인하세요",
+   "summary": "Anthropic이 Claude에 새 기능을 내놨어요: “Claude 계정으로 플러그인에 로그인하세요”.",
    "status": "auto",
    "src": "a-sign-in-to-plugins-with-your-claude-acco-1216",
    "orig": {
@@ -1627,7 +1661,8 @@
    },
    "plainAuto": true,
    "ko": {
-    "body": "Claude 계정으로 플러그인에 로그인하세요. 이제 베타 버전입니다. Claude 계정으로 지원되는 플러그인에 가입하거나 로그인하면 관리해야 할 로그인 시간이 한 번 줄어듭니다."
+    "body": "이제 베타 버전입니다. Claude 계정으로 지원되는 플러그인에 가입하거나 로그인하면 관리할 로그인 횟수가 줄어듭니다.",
+    "title": "Claude 계정으로 플러그인에 로그인하세요"
    }
   },
   {
@@ -1648,7 +1683,7 @@
    },
    "plainAuto": true,
    "ko": {
-    "body": "여러 Google 계정을 연결하세요. 이제 두 개 이상의 Gmail, Google 캘린더 또는 Google 드라이브 계정을 연결할 수 있으므로 단일 채팅으로 모든 받은 편지함을 검색하거나 캘린더 전체에서 작동하는 시간을 찾을 수 있습니다."
+    "body": "이제 두 개 이상의 Gmail, Google Calendar 또는 Google Drive 계정을 연결할 수 있으므로 단일 채팅으로 모든 받은 편지함을 검색하거나 캘린더 전체에서 작동하는 시간을 찾을 수 있습니다."
    }
   },
   {
@@ -1659,8 +1694,8 @@
    "change": "add",
    "app": "Claude",
    "model": "You can now send and save files with managed MCP servers",
-   "title": "Claude 업데이트 · You can now send and save files with managed MCP servers",
-   "summary": "Anthropic이 Claude에 새 기능을 내놨어요: “You can now send and save files with managed MCP servers”.",
+   "title": "Claude 업데이트 · 이제 관리형 MCP 서버를 사용하여 파일을 보내고 저장할 수 있습니다",
+   "summary": "Anthropic이 Claude에 새 기능을 내놨어요: “이제 관리형 MCP 서버를 사용하여 파일을 보내고 저장할 수 있습니다”.",
    "status": "auto",
    "src": "a-you-can-now-send-and-save-files-with-man-1216",
    "orig": {
@@ -1669,7 +1704,8 @@
    },
    "plainAuto": true,
    "ko": {
-    "body": "이제 관리형 MCP 서버를 사용하여 파일을 보내고 저장할 수 있습니다. 이제 타사(3P)의 Claude Desktop에서 관리형 MCP(Model Context Protocol) 서버 중 HTTP 서버로 파일을 보내고 반환되는 파일을 저장할 수 있습니다. Claude Desktop IT 및 관리자"
+    "body": "이제 타사(3P)의 Claude Desktop에서 관리형 MCP(Model Context Protocol) 서버 중 HTTP 서버로 파일을 보내고 반환된 파일을 저장할 수 있습니다. Claude Desktop IT 및 관리자",
+    "title": "이제 관리형 MCP 서버를 사용하여 파일을 보내고 저장할 수 있습니다"
    }
   },
   {
@@ -1690,7 +1726,7 @@
    },
    "plainAuto": true,
    "ko": {
-    "body": "Apple Watch의 점. 이제 Apple Watch의 새로운 ChatGPT 앱에서 점으로 메시지를 확인하고, 답장을 입력하거나 받아쓰거나, 점으로 앱 내 음성 통화를 시작할 수 있습니다. 시계 모드에 채팅, 받아쓰기, 음성 통화에 대한 바로가기를 추가할 수도 있습니다. iPhone으로 로그인하면 시계가 Wi-Fi나 셀룰러를 통해 자체적으로 연결할 수 있습니다. 휴대폰은 집에 두고 ChatGPT를 통해 도트와 대화할 수 있습니다…"
+    "body": "이제 dot의 메시지를 보고, 답장을 입력하거나 받아쓰거나, Apple Watch의 새로운 ChatGPT 앱에서 dot과 인앱 음성 통화를 시작할 수 있습니다. 시계 모드에 채팅, 받아쓰기, 음성 통화에 대한 바로가기를 추가할 수도 있습니다. iPhone로 로그인하면 시계가 Wi-Fi 또는 셀룰러를 통해 자체적으로 연결할 수 있습니다. 휴대폰은 집에 두고 ChatGPT를 통해 dot과 대화할 수 있습니다…"
    }
   },
   {
@@ -1711,7 +1747,7 @@
    },
    "plainAuto": true,
    "ko": {
-    "body": "이제 Claude Sheets가 일반 출시되었습니다. 추적기, 예산 또는 재무 모델을 요청하면 Claude는 귀하와 팀, Claude가 함께 편집할 수 있는 작업 시트를 만듭니다."
+    "body": "추적기, 예산 또는 재무 모델을 요청하면 Claude는 귀하, 귀하의 팀 및 Claude가 함께 편집할 수 있는 작업 시트를 구축합니다."
    }
   },
   {
@@ -1732,7 +1768,7 @@
    },
    "plainAuto": true,
    "ko": {
-    "body": "이제 Claude Whiteboards가 일반 공급됩니다. 팀이 공유 보드에서 Claude와 함께 브레인스토밍하는 Claude Whiteboards가 이제 정식 출시되었습니다."
+    "body": "팀이 공유 보드에서 Claude로 브레인스토밍하는 Claude Whiteboards가 이제 정식 출시되었습니다."
    }
   },
   {
@@ -1753,7 +1789,7 @@
    },
    "plainAuto": true,
    "ko": {
-    "body": "이제 Claude Motion이 일반 공급됩니다. Claude Motion은 이제 Team 및 Enterprise 요금제에서 일반적으로 사용 가능합니다. 차트, 텍스트, 모양 및 이미지에 애니메이션을 적용한 다음 단어, 숫자 또는 타이밍을 변경하세요."
+    "body": "Claude Motion은 이제 Team 및 Enterprise 플랜에서 일반적으로 사용 가능합니다. 차트, 텍스트, 모양 및 이미지에 애니메이션을 적용한 다음 단어, 숫자 또는 타이밍을 변경하세요."
    }
   },
   {
@@ -1774,7 +1810,7 @@
    },
    "plainAuto": true,
    "ko": {
-    "body": "Claude Data 인증 쿼리 및 실시간 공유가 이제 일반 공급됩니다. Claude Data의 인증된 쿼리 및 실시간 공유는 이제 베타 버전이 아닙니다."
+    "body": "Claude Data의 Certified queries and live sharing은 이제 베타 버전이 아닙니다."
    }
   },
   {
@@ -1785,8 +1821,8 @@
    "change": "add",
    "app": "Claude",
    "model": "Dictate with quick write",
-   "title": "Claude 업데이트 · Dictate with quick write",
-   "summary": "Anthropic이 Claude에 새 기능을 내놨어요: “Dictate with quick write”.",
+   "title": "Claude 업데이트 · 빠른 쓰기로 받아쓰기",
+   "summary": "Anthropic이 Claude에 새 기능을 내놨어요: “빠른 쓰기로 받아쓰기”.",
    "status": "auto",
    "src": "a-dictate-with-quick-write-1217",
    "orig": {
@@ -1795,7 +1831,8 @@
    },
    "plainAuto": true,
    "ko": {
-    "body": "빠른 쓰기로 받아쓰세요. 이제 베타 버전으로 출시되는 빠른 쓰기 기능을 사용하면 macOS, Windows 및 Linux(X11)의 다른 앱에서 Claude를 사용하여 받아쓰기를 할 수 있으며, 말하는 내용은 커서가 있는 곳에 입력됩니다."
+    "body": "현재 베타 버전으로 출시되는 빠른 쓰기 기능을 사용하면 macOS, Windows 및 Linux(X11)의 다른 앱에서 Claude를 사용하여 받아쓰기할 수 있으며, 말하는 내용은 커서가 있는 곳에 입력됩니다.",
+    "title": "빠른 쓰기로 받아쓰기"
    }
   },
   {
@@ -1815,7 +1852,7 @@
    },
    "plainAuto": true,
    "ko": {
-    "body": "클로드 추측을 소개합니다. 우리 분자 생물학 팀은 Claude와 협력하여 수만 개의 후보 발견을 만들어냈습니다. 오늘 우리는 공개 카탈로그인 Claude Conjectures에서 처음 수백 개를 공유하고 과학자들이 이를 테스트할 수 있도록 최대 1억 달러의 보조금을 제공합니다. 이 추측은 강력한 증거에 의해 뒷받침되지만 실험으로 확인되지는 않았습니다. 일부는 견디지 못하고…"
+    "body": "우리의 분자 생물학 팀은 Claude와 협력하여 수만 개의 후보 발견을 만들어냈습니다. 오늘 우리는 공개 카탈로그인 Claude Conjectures에서 처음 수백 개를 공유하고 과학자들이 이를 테스트할 수 있도록 최대 1억 달러의 보조금을 제공할 예정입니다. 이 추측은 강력한 증거에 의해 뒷받침되지만 실험으로 확인되지는 않았습니다. 일부는 견디지 못하고…"
    }
   },
   {
@@ -1836,7 +1873,7 @@
    },
    "plainAuto": true,
    "ko": {
-    "body": "iPhone에서 미리 알림, 연락처, 집 및 알람을 사용하세요. iPhone의 ChatGPT Plus 및 Pro 사용자는 ChatGPT에 연락처를 검색하고 내일 전화하도록 알림을 생성하거나 거실 조명을 끄거나 알람을 설정하도록 요청할 수 있습니다. 알람 플러그인 설정에서 ChatGPT에 설정한 알람을 관리할 수 있습니다. 시계 앱에는 표시되지 않습니다. 시작하려면 도트나 ChatGPT에 연결을 요청하거나 플러그인 디렉터리로 이동하세요."
+    "body": "iPhone의 ChatGPT Plus 및 Pro 사용자는 ChatGPT에게 연락처를 조회하고 내일 전화하도록 알림을 생성하거나 거실 조명을 끄거나 알람을 설정하도록 요청할 수 있습니다. 알람 플러그인 설정에서 ChatGPT에 설정한 알람을 관리할 수 있습니다. 시계 앱에는 표시되지 않습니다. 시작하려면 dot 또는 ChatGPT에 연결을 요청하거나…"
    }
   }
  ],
