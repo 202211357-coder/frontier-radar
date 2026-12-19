@@ -390,6 +390,22 @@
   "a-you-can-now-enter-pins-and-api-keys-in-a-1218": {
    "title": "You can now enter PINs and API keys in a secure form",
    "url": "https://claude.com/changelog"
+  },
+  "a-rust-sdk-for-the-claude-api-is-now-avail-1216": {
+   "title": "Rust SDK for the Claude API is now available",
+   "url": "https://claude.com/changelog"
+  },
+  "o-support-for-intel-based-macs-ends-januar-1218": {
+   "title": "Support for Intel-based Macs ends January 15, 2027",
+   "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+  },
+  "a-the-self-hosted-agent-proxy-for-claude-c-1218": {
+   "title": "The self-hosted Agent Proxy for Claude Code is now available in beta",
+   "url": "https://claude.com/changelog"
+  },
+  "a-saved-logins-for-claude-s-browser-tasks-1218": {
+   "title": "Saved logins for Claude's browser tasks",
+   "url": "https://claude.com/changelog"
   }
  },
  "events": [
@@ -2277,6 +2293,92 @@
     "body": "이제 브라우저 작업 중에 채팅 대신 보안 형식으로 PINs 및 API 키를 입력할 수 있습니다.",
     "title": "이제 PINs 및 API 키를 안전한 형식으로 입력할 수 있습니다"
    }
+  },
+  {
+   "id": "a-rust-sdk-for-the-claude-api-is-now-avail-1216",
+   "date": "2026-12-16",
+   "vendor": "anthropic",
+   "type": "feature",
+   "change": "add",
+   "app": "Claude",
+   "model": "Rust SDK for the Claude API is now available",
+   "title": "Claude 업데이트 · Rust SDK for the Claude API 사용 가능",
+   "summary": "Anthropic이 Claude 변경 기록에 올린 소식이에요.",
+   "status": "auto",
+   "src": "a-rust-sdk-for-the-claude-api-is-now-avail-1216",
+   "orig": {
+    "title": "Rust SDK for the Claude API is now available",
+    "summary": "Rust SDK for the Claude API is now available. The Rust SDK for the Claude API is now available in public beta, so you can build with Claude in Rust using typed requests and responses. Beta Claude Platform Engineering +1 Products Claude Claude Code Claude Cowork Claude Duet"
+   },
+   "plainAuto": true,
+   "ko": {
+    "body": "Rust SDK for the Claude API는 이제 공개 베타 버전으로 제공되므로 입력된 요청과 응답을 사용하여 Rust에서 Claude로 빌드할 수 있습니다."
+   }
+  },
+  {
+   "id": "o-support-for-intel-based-macs-ends-januar-1218",
+   "date": "2026-12-18",
+   "vendor": "openai",
+   "type": "feature",
+   "change": "add",
+   "app": "ChatGPT",
+   "model": "Support for Intel-based Macs ends January 15, 2027",
+   "title": "ChatGPT 업데이트 · Intel 기반 Mac에 대한 지원은 2027년 1월 15일에 종료됩니다",
+   "summary": "OpenAI가 ChatGPT에 새 기능을 내놨어요: “Intel 기반 Mac에 대한 지원은 2027년 1월 15일에 종료됩니다”.",
+   "status": "auto",
+   "src": "o-support-for-intel-based-macs-ends-januar-1218",
+   "orig": {
+    "title": "Support for Intel-based Macs ends January 15, 2027",
+    "summary": "Support for Intel-based Macs ends January 15, 2027. On January 15, 2027, OpenAI will end official support for the ChatGPT desktop app, the Codex CLI (including codex exec ), and the Codex IDE extension on Intel-based Macs. Existing installations will not be disabled. Check which processor your Mac uses to see how this change affects you. If your Mac already has Apple silicon but runs an Intel version of ChatGPT or…"
+   },
+   "plainAuto": true,
+   "ko": {
+    "body": "2027년 1월 15일에 OpenAI는 Intel 기반 Mac에서 ChatGPT 데스크톱 앱, Codex CLI(codex exec 포함) 및 Codex IDE 확장에 대한 공식 지원을 종료합니다. 기존 설치는 비활성화되지 않습니다. 이 변경 사항이 어떤 영향을 미치는지 확인하려면 Mac이 어떤 프로세서를 사용하는지 확인하세요. Mac에 이미 Apple 실리콘이 있지만 Intel 버전의 ChatGPT를 실행하는 경우…",
+    "title": "Intel 기반 Mac에 대한 지원은 2027년 1월 15일에 종료됩니다"
+   }
+  },
+  {
+   "id": "a-the-self-hosted-agent-proxy-for-claude-c-1218",
+   "date": "2026-12-18",
+   "vendor": "anthropic",
+   "type": "feature",
+   "change": "add",
+   "app": "Claude",
+   "model": "The self-hosted Agent Proxy for Claude Code is now available in beta",
+   "title": "Claude 업데이트 · self-hosted Agent Proxy for Claude Code 베타 공개",
+   "summary": "Anthropic이 Claude 변경 기록에 올린 소식이에요. 아직 베타예요.",
+   "status": "auto",
+   "src": "a-the-self-hosted-agent-proxy-for-claude-c-1218",
+   "orig": {
+    "title": "The self-hosted Agent Proxy for Claude Code is now available in beta",
+    "summary": "The self-hosted Agent Proxy for Claude Code is now available in beta. The self-hosted Agent Proxy for Claude Code is now in beta, and it lets sessions on your self-hosted runners use your internal APIs and tools without being given your services' credentials."
+   },
+   "plainAuto": true,
+   "ko": {
+    "body": "self-hosted Agent Proxy for Claude Code는 현재 베타 버전이며 이를 통해 자체 호스팅 실행기의 세션에서 서비스 자격 증명을 받지 않고도 내부 APIs 및 도구를 사용할 수 있습니다."
+   }
+  },
+  {
+   "id": "a-saved-logins-for-claude-s-browser-tasks-1218",
+   "date": "2026-12-18",
+   "vendor": "anthropic",
+   "type": "feature",
+   "change": "add",
+   "app": "Claude",
+   "model": "Saved logins for Claude's browser tasks",
+   "title": "Claude 업데이트 · Claude의 브라우저 작업에 대한 저장된 로그인",
+   "summary": "Anthropic이 Claude에 새 기능을 내놨어요: “Claude의 브라우저 작업에 대한 저장된 로그인”.",
+   "status": "auto",
+   "src": "a-saved-logins-for-claude-s-browser-tasks-1218",
+   "orig": {
+    "title": "Saved logins for Claude's browser tasks",
+    "summary": "Saved logins for Claude's browser tasks. You can now save a login once, and on later visits Claude's cloud browser can sign in to that site for you."
+   },
+   "plainAuto": true,
+   "ko": {
+    "body": "이제 로그인을 한 번 저장하면 나중에 방문할 때 Claude의 클라우드 브라우저가 해당 사이트에 로그인할 수 있습니다.",
+    "title": "Claude의 브라우저 작업에 대한 저장된 로그인"
+   }
   }
  ],
  "upcoming": [],
@@ -3432,7 +3534,7 @@
    7.5
   ]
  ],
- "checked": "2026-12-19 06:07 KST",
+ "checked": "2026-12-19 09:07 KST",
  "errors": [],
  "watch": [
   {
@@ -3451,7 +3553,7 @@
    "kind": "dated",
    "url": "https://platform.claude.com/docs/en/release-notes/overview",
    "ok": true,
-   "items": 444
+   "items": 445
   },
   {
    "id": "openai-rn",
@@ -3505,7 +3607,7 @@
    "kind": "notes",
    "url": "https://claude.com/changelog",
    "ok": true,
-   "items": 51
+   "items": 52
   },
   {
    "id": "openai-yt",
@@ -3545,6 +3647,19 @@
   }
  ],
  "alerts": [
+  {
+   "at": "2026-12-19 09:07 KST",
+   "count": 4,
+   "channels": [
+    "ntfy"
+   ],
+   "items": [
+    "a-rust-sdk-for-the-claude-api-is-now-avail-1216",
+    "o-support-for-intel-based-macs-ends-januar-1218",
+    "a-the-self-hosted-agent-proxy-for-claude-c-1218",
+    "a-saved-logins-for-claude-s-browser-tasks-1218"
+   ]
+  },
   {
    "at": "2026-12-19 06:07 KST",
    "count": 5,
