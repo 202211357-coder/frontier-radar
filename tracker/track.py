@@ -62,10 +62,15 @@ SOURCES = [
 ]
 MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December"
 DATE_RE = re.compile(rf"\b({MONTHS}) (\d{{1,2}}), (20\d\d)\b")
+# Gemini tiers are named after chemical elements (Hydrogen, Helium, Carbon, Neon, Argon...), with or without a version
+ELEMENTS = ("Hydrogen|Helium|Lithium|Beryllium|Boron|Carbon|Nitrogen|Oxygen|Fluorine|Neon|Sodium|Magnesium|Aluminium|Aluminum|Silicon|"
+            "Phosphorus|Sulfur|Chlorine|Argon|Potassium|Calcium|Scandium|Titanium|Vanadium|Chromium|Manganese|Iron|Cobalt|Nickel|Copper|"
+            "Zinc|Gallium|Germanium|Arsenic|Selenium|Bromine|Krypton|Rubidium|Strontium|Yttrium|Zirconium|Niobium|Molybdenum|"
+            "Technetium|Ruthenium|Rhodium|Palladium|Silver|Cadmium|Indium|Tin|Antimony|Tellurium|Iodine|Xenon")
 NAME_RE = re.compile(
     r"(GPT[-‑ ]?\d[\w.\-]*(?: (?:Astra|Sol|Terra|Luna|Cyber|Chat|Pro|mini|nano|Codex|Live|Rosalind)\b)*"
     r"|gpt-[\w.\-]+|o\d(?:-[\w]+)?\b"
-    r"|Gemini(?: \d[\d.]*)?(?: (?:Pro|Flash|Flash-Lite|Ultra|Neon|Carbon|Argon|Hydrogen|Omni|Decision|Robotics|Nano)\b)+(?: [\d.]+)?(?: Flash)?"
+    rf"|Gemini(?: \d[\d.]*)?(?: (?:Pro|Flash|Flash-Lite|Ultra|{ELEMENTS}|Omni|Decision|Robotics|Nano)\b)+(?: [\d.]+)?(?: Flash)?"
     r"|gemini-[\w.\-]+|Gemma \d[\w.]*|Genie \d|Veo \d[\w.]*|Imagen \d[\w.]*|GPT Image [\d.]+"
     r"|Claude (?:Opus|Sonnet|Haiku|Fable|Mythos) [\d.]+|claude-(?:opus|sonnet|haiku|fable|mythos)-[\d\-]+)", re.I)
 ACTION_RE = re.compile(r"introduc|launch|releas|now available|generally available|\bGA\b|preview|experimental|rolling out|new model"
@@ -273,9 +278,49 @@ def collect_links(src):
 COLLECT = {"dated": collect_dated, "rss": collect_rss, "links": collect_links, "notes": collect_notes, "atom": collect_atom}
 
 
+ELEMENT_MODEL_RE = re.compile(rf"(?:Gemini(?: \d[\d.]*)? |gemini-(?:[\d.]+-)?)(?:{ELEMENTS})\b", re.I)
+
+
+def _is_model(name: str) -> bool:
+    """A model name: one with a version number ('Gemini 4 Neon', 'gpt-6.2-sol') or a Gemini element tier without one
+    ('Gemini Helium', 'gemini-helium'); 'gemini-api' or 'Gemini app' is a product, not a model."""
+    return bool(re.search(r"\d", name) or ELEMENT_MODEL_RE.match(name))
+
+
 def _model_in(text: str) -> bool:
-    """A model name with a version number ('Gemini 4 Neon', 'gpt-6.2-sol'); 'gemini-api' or 'Gemini app' is a product, not a model."""
-    return any(re.search(r"\d", m.group(0)) for m in NAME_RE.finditer(text))
+    return any(_is_model(m.group(0)) for m in NAME_RE.finditer(text))
+
+
+# "Succeeding gemini-4-hydrogen", "successor to GPT-6.2 Sol", "replaces Claude Haiku 5": the model a launch takes over from
+SUCCEEDS_RE = re.compile(r"\b(?:succeed(?:s|ing)?|successor to|replac(?:es|ing))\s+(?:the\s+)?", re.I)
+
+
+def successor_of(data, ev, text: str) -> list[str]:
+    """The lineup models a launch says it succeeds, named as this site names them."""
+    out = []
+    for m in SUCCEEDS_RE.finditer(text):
+        n = NAME_RE.match(text, m.end())
+        if not n or not _is_model(n.group(0)):
+            continue
+        want = _parts(n.group(0))
+        for e in data["events"]:
+            if e["vendor"] == ev["vendor"] and e["type"] == "launch":
+                for name in expand(e["model"]):
+                    if _parts(name) == want and name not in out and _parts(name) != _parts(ev["model"]):
+                        out.append(name)
+    return out
+
+
+DATE_META_RE = re.compile(r'"datePublished"\s*:\s*"(20\d\d-\d\d-\d\d)|article:published_time"\s+content="(20\d\d-\d\d-\d\d)')
+
+
+def page_date(url: str) -> str | None:
+    """The publication date an article page states about itself (feeds sometimes carry a wrong one)."""
+    try:
+        m = DATE_META_RE.search(get(url).text)
+    except Exception:  # noqa: BLE001
+        return None
+    return (m.group(1) or m.group(2)) if m else None
 
 
 # product features announced in the companies' own news (no model name): "Bringing dots to more people in ChatGPT",
@@ -356,8 +401,10 @@ def to_event(c):
         ev["title"] = clean(title_ko(ev, c["text"]), 120)
         ev["plainAuto"] = True
         return ev
+    in_title = [m.group(0) for m in NAME_RE.finditer(unmark(c["title"]))]
     found = [m.group(0) for m in NAME_RE.finditer(c["title"] + " " + c["text"])]
-    model = next((m for m in found if re.search(r"\d", m)), found[0] if found else c["title"])
+    # the model the headline names comes first: "Gemini Helium GA ... Succeeding gemini-4-hydrogen" is about Helium
+    model = next((m for m in in_title if _is_model(m)), None) or next((m for m in found if _is_model(m)), found[0] if found else c["title"])
     c = {**c, "title": unmark(c["title"]).strip(" :"), "text": unmark(c["text"])}
     head = c["title"] + " " + c["text"][:300]
     typ = ("retire" if RETIRE_RE.search(head) else "update" if PRICE_RE.search(c["title"]) or (PRICE_RE.search(head) and not LAUNCH_RE.search(head))
@@ -441,7 +488,7 @@ GRACE_DAYS = 30   # a retirement stays this long after the date it takes effect
 
 def prune(data, today: str) -> list[str]:
     """Let old records go: anything older than KEEP_DAYS, except the launch of a model still in the lineup (nothing newer
-    in its family) and a retirement whose date is still ahead or only just passed. Returns the ids removed."""
+    in its family, no successor launched) and a retirement whose date is still ahead or only just passed. Returns the ids removed."""
     t = dt.date.fromisoformat(today)
     old = (t - dt.timedelta(days=KEEP_DAYS)).isoformat()
     grace = (t - dt.timedelta(days=GRACE_DAYS)).isoformat()
@@ -453,8 +500,9 @@ def prune(data, today: str) -> list[str]:
     def keep(e):
         if e["date"] >= old:
             return True
-        if e["type"] == "launch":
-            return not superseded(data, e)
+        if e["type"] == "launch":  # a model a newer launch succeeds (Hydrogen, once Helium is out) is history too
+            taken = {(x["vendor"], _parts(n)) for x in data["events"] if x["type"] == "launch" for n in x.get("replaces") or []}
+            return not superseded(data, e) and (e["vendor"], _parts(e["model"])) not in taken
         if e["type"] == "retire" or e.get("change") == "end":
             return due.get(e["id"], "") >= grace
         return False
@@ -528,7 +576,17 @@ def merge(data, cands):
     ids = {e["id"] for e in data["events"]}
     for c in sorted(cands, key=lambda x: x["date"]):
         ev = to_event(c)
+        if ev["type"] == "launch":
+            rep_ = successor_of(data, ev, unmark(c["title"] + " " + c["text"]))
+            if rep_:
+                ev["replaces"] = rep_
         if dup(ev):
+            if ev["type"] == "launch":  # the same launch from another source: keep what it adds (successor, price)
+                for e in data["events"]:
+                    if e["vendor"] == ev["vendor"] and e["type"] == "launch" and _parts(e["model"]) == _parts(ev["model"]):
+                        for k in ("replaces", "facts"):
+                            if ev.get(k) and not e.get(k):
+                                e[k] = ev[k]
             continue
         if ev["type"] == "other":  # neither a launch nor a retirement: a settings or docs note
             continue
@@ -707,6 +765,11 @@ def main():
     added = []
     if not bootstrap:
         cutoff = (dt.datetime.now(KST).date() - dt.timedelta(days=14)).isoformat()
+        for c in rel:  # a news feed can carry a wrong date (DeepMind's RSS put a Dec 18 post on Dec 8): the page says
+            if c["source"] in FEED_IDS and c.get("url") and LAUNCH_RE.search(c["title"]) and _model_in(c["title"]):
+                d = page_date(c["url"])
+                if d and d != c["date"] and abs((dt.date.fromisoformat(d) - dt.date.fromisoformat(c["date"])).days) <= 40:
+                    c["date"] = d
         rel = [c for c in rel if c["date"] >= cutoff]  # an old page section that just appeared is not news
         added = merge(data, rel)
     if not bootstrap and not args.dry_run:

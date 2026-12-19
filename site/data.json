@@ -5,7 +5,7 @@
   "google": {
    "name": "Google Gemini",
    "short": "Google",
-   "intro": "Gemini 4 세대(Neon, Carbon, Hydrogen, Argon)와 Genie, Omni 같은 전용 모델"
+   "intro": "Gemini 4 세대(Neon, Carbon, Argon)와 Hydrogen을 잇는 Gemini Helium, Genie·Omni 같은 전용 모델"
   },
   "openai": {
    "name": "OpenAI ChatGPT",
@@ -331,17 +331,9 @@
    "title": "Use Reminders, Contacts, Home and Alarms on iPhone",
    "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
   },
-  "g-gemini-helium-1208": {
-   "title": "Introducing Gemini Helium",
-   "url": "https://deepmind.google/blog/introducing-gemini-helium/"
-  },
   "a-your-library-is-now-available-1214": {
    "title": "Your library is now available",
    "url": "https://claude.com/changelog"
-  },
-  "g-gemini-4-hydrogen-1218": {
-   "title": "Gemini Helium (gemini-helium) generally available (GA):",
-   "url": "https://aistudio.google.com/docs/changelog"
   },
   "o-gpt-live-1-2-1218": {
    "title": "Introducing GPT-Live-1.2 with full-duplex video",
@@ -406,6 +398,14 @@
   "a-saved-logins-for-claude-s-browser-tasks-1218": {
    "title": "Saved logins for Claude's browser tasks",
    "url": "https://claude.com/changelog"
+  },
+  "helium": {
+   "title": "Introducing Gemini Helium",
+   "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+  },
+  "heliumCL": {
+   "title": "Gemini API changelog · Gemini Helium GA",
+   "url": "https://aistudio.google.com/docs/changelog"
   }
  },
  "events": [
@@ -1953,26 +1953,6 @@
    }
   },
   {
-   "id": "g-gemini-helium-1208",
-   "date": "2026-12-08",
-   "vendor": "google",
-   "type": "feature",
-   "change": "add",
-   "model": "Gemini Helium",
-   "title": "Gemini Helium 기능 추가",
-   "summary": "Google이 Gemini Helium 기능을 추가했어요.",
-   "status": "auto",
-   "src": "g-gemini-helium-1208",
-   "orig": {
-    "title": "Introducing Gemini Helium",
-    "summary": "Introducing Gemini Helium."
-   },
-   "plainAuto": true,
-   "ko": {
-    "body": "Gemini Helium을 소개합니다."
-   }
-  },
-  {
    "id": "a-your-library-is-now-available-1214",
    "date": "2026-12-14",
    "vendor": "anthropic",
@@ -1991,28 +1971,6 @@
    "plainAuto": true,
    "ko": {
     "body": "Your library는 이제 Free, Pro, Max 및 Ultra 요금제, 웹 및 Claude Desktop에서 채팅과 아티팩트를 함께 유지합니다."
-   }
-  },
-  {
-   "id": "g-gemini-4-hydrogen-1218",
-   "date": "2026-12-18",
-   "vendor": "google",
-   "type": "update",
-   "model": "gemini-4-hydrogen",
-   "title": "gemini-4-hydrogen 변경 사항",
-   "summary": "Google이 gemini-4-hydrogen 관련 변경을 알렸어요. AI Studio, API에서 쓸 수 있어요.",
-   "status": "auto",
-   "src": "g-gemini-4-hydrogen-1218",
-   "orig": {
-    "title": "Gemini Helium (gemini-helium) generally available (GA)",
-    "summary": "Gemini Helium (gemini-helium) generally available (GA): Released Gemini Helium (gemini-helium) on both the free and paid tiers in Google AI Studio and the Gemini API (across both the Interactions API and generateContent). Succeeding gemini-4-hydrogen, Helium delivers best-in-class intelligence with speed and efficiency for high-volume workloads, parallel subagents, computer use, coding, and complex everyday tasks…"
-   },
-   "plainAuto": true,
-   "facts": {
-    "ctx": "1M"
-   },
-   "ko": {
-    "body": "Google AI Studio 및 Gemini API(상호 작용 API 및 generateContent 모두에서)의 무료 및 유료 계층 모두에서 Gemini Helium(gemini-helium)를 출시했습니다. gemini-4-hydrogen의 뒤를 이어 Helium은 대용량 워크로드, 병렬 하위 에이전트, 컴퓨터 사용, 코딩 및 복잡한 일상 작업을 위한 속도와 효율성으로 동급 최고의 인텔리전스를 제공합니다."
    }
   },
   {
@@ -2378,6 +2336,27 @@
    "ko": {
     "body": "이제 로그인을 한 번 저장하면 나중에 방문할 때 Claude의 클라우드 브라우저가 해당 사이트에 로그인할 수 있습니다.",
     "title": "Claude의 브라우저 작업에 대한 저장된 로그인"
+   }
+  },
+  {
+   "id": "g-helium",
+   "date": "2026-12-18",
+   "vendor": "google",
+   "type": "launch",
+   "model": "Gemini Helium",
+   "title": "Gemini Helium 출시",
+   "summary": "Hydrogen 후속 빠른 일상용 모델. 출력 토큰 40% 이상 절감, thinking 5단계(minimal~xhigh).",
+   "plain": "Gemini 4 Hydrogen을 잇는 빠르고 저렴한 일상용 모델이에요. 같은 성능을 출력 토큰 40% 이상 적게 써서 내고, Gemini 앱과 새 Gemini 에이전트의 기본 모델이 됐어요. AI Studio, Gemini API, Antigravity에서 무료·유료 계층 모두 쓸 수 있어요.",
+   "price": "$1.50 / $7.50",
+   "status": "verified",
+   "src": "helium",
+   "replaces": [
+    "Gemini 4 Hydrogen"
+   ],
+   "facts": {
+    "in": 1.5,
+    "out": 7.5,
+    "ctx": "1M"
    }
   }
  ],
@@ -3482,6 +3461,105 @@
     ]
    ],
    "note": "발표 본문에 적힌 점수예요(최대 reasoning effort)."
+  },
+  {
+   "id": "t-helium",
+   "label": "Google 발표 · Gemini Helium",
+   "vendor": "google",
+   "src": "helium",
+   "models": [
+    [
+     "Gemini Helium",
+     "google"
+    ],
+    [
+     "Gemini 4 Hydrogen",
+     "google"
+    ]
+   ],
+   "rows": [
+    [
+     "AA Intelligence Index v5.1 (xhigh)",
+     "점",
+     [
+      55,
+      50
+     ]
+    ],
+    [
+     "AutomationBench v1.5",
+     "%",
+     [
+      52.0,
+      null
+     ]
+    ],
+    [
+     "Code Arena: WebDev",
+     "Elo",
+     [
+      1755,
+      1699
+     ]
+    ],
+    [
+     "SWE-sweep (mini-SWE, xhigh)",
+     "%",
+     [
+      9.1,
+      5.3
+     ]
+    ],
+    [
+     "SWE-sweep (Antigravity CLI, xhigh)",
+     "%",
+     [
+      18.9,
+      13.5
+     ]
+    ],
+    [
+     "TrustyWebBench v1.8",
+     "%",
+     [
+      7.5,
+      1.5
+     ]
+    ],
+    [
+     "AA-Briefcase (xhigh)",
+     "Elo",
+     [
+      1753,
+      1563
+     ]
+    ],
+    [
+     "HLE-Diamond (xhigh)",
+     "%",
+     [
+      64.7,
+      58.8
+     ]
+    ],
+    [
+     "Agents' Last Exam",
+     "%",
+     [
+      74.3,
+      67.3
+     ]
+    ],
+    [
+     "GraphWalks 256K–1M",
+     "%",
+     [
+      86.8,
+      58.5
+     ]
+    ]
+   ],
+   "note": "Google 원본 표는 이미지라, 발표 본문에 적힌 점수만 옮겼어요. AA-Briefcase의 Hydrogen 값은 본문의 '+190'으로 계산했어요."
   }
  ],
  "prices": [
@@ -3529,6 +3607,12 @@
   ],
   [
    "Gemini 4 Hydrogen",
+   "google",
+   1.5,
+   7.5
+  ],
+  [
+   "Gemini Helium",
    "google",
    1.5,
    7.5

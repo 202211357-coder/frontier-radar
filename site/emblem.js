@@ -5,7 +5,8 @@
    trail. The glass is a tinted squircle with a bright rim, a sheen across the top and the formation's colour pooling
    at its lower edge.
    The formation keeps each company's naming idea and each model's character:
-   - Gemini (elements): Hydrogen is one electron racing round a soft 1s cloud (the light, fast model); Carbon a
+   - Gemini (elements): Hydrogen is one electron racing round a soft 1s cloud (the light, fast model); Helium two
+     paired electrons on one 1s orbital round an alpha nucleus, with motes rising lighter than air (its successor); Carbon a
      honeycomb lattice with a pulse spreading through its bonds (the backbone); Neon a neon tube bent into the Gemini
      sparkle with current running through it (the flagship); Argon three full shells, 2-8-8, turning slowly (argos,
      "idle"). Other elements get their own Bohr shells.
@@ -47,7 +48,7 @@ const LIT_NAME = {haiku:'Haiku · 일본 17음 정형시', sonnet:'Sonnet · 유
 const SPEC_KO = {shield: '보안', helix: '생명과학', wave: '음성', play: '영상', globe: '월드', branch: '의사결정', frame: '이미지', bolt: '빠른·경량', bubble: '대화'};
 const SPEC = [['shield', /\b(cyber|security|mythos)\b/i, /cyber|보안 특화/i], ['helix', /\b(rosalind|bio)\b/i, /생명과학|life science/i], ['wave', /\b(live|voice|audio|tts|speech|transcribe)\b/i, /음성 (대화|모델)/],
   ['play', /\b(omni|video|veo)\b/i, /영상 생성|video generation/i], ['globe', /\b(genie|world)\b/i, /월드 모델|world model/i], ['branch', /\bdecision\b/i, null], ['frame', /\b(image|imagen)\b/i, null],
-  ['bolt', /\b(flash|mini|nano|lite|hydrogen|haiku|terra)\b/i, null], ['bubble', /\bchat\b/i, null]];
+  ['bolt', /\b(flash|mini|nano|lite|hydrogen|helium|haiku|terra)\b/i, null], ['bubble', /\bchat\b/i, null]];
 const HUE = {google: 226, openai: 150, anthropic: 18};
 
 const words = m => m.split(/[\s/·()-]+/).filter(Boolean);
@@ -108,6 +109,31 @@ function hydrogen(N, rnd) { // one electron racing round a soft 1s cloud, a brig
       if (K[i] === 0) { const b = R[i] * (1 + .05 * Math.sin(t * 1.7 + R[i] * 9)) * .9; X[i] = D[j] * b; Y[i] = D[j + 1] * b; Z[i] = D[j + 2] * b; A[i] = .26 + .3 * (1 - R[i]); }
       else if (K[i] === 1) { const a = t * 2.6 - S[i] * 2.1, x = Math.cos(a) * .86, y = Math.sin(a) * .86; X[i] = x + D[j]; Y[i] = y * ci + D[j + 1]; Z[i] = y * si + D[j + 2]; A[i] = .12 + 1.8 * (1 - S[i]) ** 3; }
       else { X[i] = D[j]; Y[i] = D[j + 1]; Z[i] = D[j + 2]; A[i] = 1.4; }
+    }
+  });
+}
+function helium(N, rnd) { // two electrons paired on one 1s orbital (spins up and down, opposite phases) round an alpha
+  // nucleus of two protons and two neutrons; a few motes rise, lighter than air, in the gold of the solar line it was found by
+  const K = new Uint8Array(N), C = new Uint8Array(N), D = new Float32Array(N * 3), R = new Float32Array(N), S = new Float32Array(N), E = new Uint8Array(N);
+  const tet = [[1, 1, 1], [-1, -1, 1], [-1, 1, -1], [1, -1, -1]].map(v => v.map(x => x * .045));
+  for (let i = 0; i < N; i++) {
+    const q = rnd(), j = i * 3;
+    if (q < .52) { K[i] = 0; D.set(unit(rnd), j); R[i] = Math.min(1, -Math.log(rnd() * rnd() * rnd() + 1e-9) * .14); C[i] = rnd() < .22 ? 2 : 0; }
+    else if (q < .84) { K[i] = 1; E[i] = rnd() < .5 ? 0 : 1; S[i] = rnd(); C[i] = S[i] < .14 ? 1 : 0; D[j] = gauss(rnd) * .013; D[j + 1] = gauss(rnd) * .013; D[j + 2] = gauss(rnd) * .013; }
+    else if (q < .93) { K[i] = 2; E[i] = (rnd() * 4) | 0; C[i] = E[i] < 2 ? 1 : 2; D[j] = gauss(rnd) * .018; D[j + 1] = gauss(rnd) * .018; D[j + 2] = gauss(rnd) * .018; }
+    else { K[i] = 3; S[i] = rnd(); C[i] = 3; D[j] = (rnd() * 2 - 1) * .8; D[j + 2] = (rnd() * 2 - 1) * .4; R[i] = .6 + rnd() * .8; }
+  }
+  const pl = [.5, -.5].map(a => [Math.cos(a), Math.sin(a)]);
+  return make(N, ['#8ad8ff', '#f4fbff', '#4a8cff', '#ffe08a'], ['#12387a', '#040b1f'], {spin: .2, tilt: .22}, C, (t, X, Y, Z, A) => {
+    const nc = Math.cos(t * .9), ns = Math.sin(t * .9);
+    for (let i = 0; i < N; i++) {
+      const j = i * 3;
+      if (K[i] === 0) { const b = R[i] * (1 + .05 * Math.sin(t * 1.9 + R[i] * 9)) * .78; X[i] = D[j] * b; Y[i] = D[j + 1] * b; Z[i] = D[j + 2] * b; A[i] = .24 + .3 * (1 - R[i]); }
+      else if (K[i] === 1) {
+        const [ci, si] = pl[E[i]], a = t * 2.9 + E[i] * Math.PI - S[i] * 2, x = Math.cos(a) * .74, y = Math.sin(a) * .74;
+        X[i] = x + D[j]; Y[i] = y * ci + D[j + 1]; Z[i] = y * si + D[j + 2]; A[i] = .12 + 1.8 * (1 - S[i]) ** 3;
+      } else if (K[i] === 2) { const v = tet[E[i]], x = v[0] * nc - v[2] * ns, z = v[0] * ns + v[2] * nc; X[i] = x + D[j]; Y[i] = v[1] + D[j + 1]; Z[i] = z + D[j + 2]; A[i] = E[i] < 2 ? 1.5 : .9; }
+      else { const f = frac(S[i] + t * .07 * R[i]); X[i] = D[j] + .04 * Math.sin(t * 1.3 + S[i] * 20); Y[i] = .95 - f * 1.9; Z[i] = D[j + 2]; A[i] = .7 * Math.sin(Math.PI * f); }
     }
   });
 }
@@ -203,6 +229,7 @@ function geminiOf(name, N, rnd) {
   const el = elementOf(name);
   if (!el) return sparkleCloud(N, rnd);
   if (el.sym === 'H') return hydrogen(N, rnd);
+  if (el.sym === 'He') return helium(N, rnd);
   if (el.sym === 'C') return carbon(N, rnd);
   if (el.sym === 'Ne') return neon(N, rnd);
   if (el.sym === 'Ar') return bohr(N, rnd, 18, ['#a9a6ff', '#ffffff', '#7486ff'], ['#1d1a5c', '#07061b'], .55);
