@@ -152,6 +152,56 @@ class Merge(unittest.TestCase):
         self.assertEqual(track.prune(d, "2026-12-19"), ["x-Gemini 4 Neon"])
 
 
+class ReviewFixes(unittest.TestCase):  # each case failed before its fix
+    def test_versions_compare_per_part(self):
+        d = data(launch("Claude Opus 5.9", "anthropic"))
+        self.assertFalse(track.superseded(d, ev(cand("Introducing Claude Opus 5.10", source="anthropic-news", vendor="anthropic"))))
+        self.assertTrue(track.superseded(data(launch("Claude Opus 5.10", "anthropic")), launch("Claude Opus 5.9", "anthropic")))
+
+    def test_dated_ids_are_not_versions(self):
+        self.assertEqual(track._parts("gpt-6-2025-08-07"), track._parts("gpt-6"))
+        self.assertFalse(track.superseded(data(launch("gpt-6-2025-08-07", "openai")), launch("GPT-6.1", "openai")))
+
+    def test_words_with_o_digit_are_not_models(self):
+        for t in ["Cut CO2 reporting time with ChatGPT", "Use proto3 schemas in the API"]:
+            self.assertFalse(track.NAME_RE.search(t), t)
+        self.assertTrue(track.NAME_RE.search("Introducing o5-mini"))
+
+    def test_impossible_dates_do_not_fail_a_source(self):
+        self.assertEqual(track.any_iso(track.ANY_DATE_RE.search("February 30, 2027")), "")
+
+    def test_hyphenated_feature_names(self):
+        self.assertEqual(track.feature_name("Introducing mid-conversation instructions in the Gemini API"), "Gemini mid-conversation instructions")
+        self.assertEqual(track.feature_name("Introducing Pulse - your morning brief in ChatGPT"), "ChatGPT Pulse")
+
+    def test_notes_and_prices_of_specialised_models_are_not_new_features(self):
+        self.assertEqual(ev(cand("Rate limits for gpt-live-1.2 doubled", source="openai-api"))["type"], "update")
+        self.assertEqual(ev(cand("Introducing GPT-6.4 Nova at a lower price"))["type"], "launch")
+
+    def test_common_words_are_not_retirements(self):
+        e = ev(cand("Removed the file size limit for Gemini 4 Neon", "Improved tool routing as well.", source="gem-changelog", vendor="google"))
+        self.assertNotEqual(e["type"], "retire")
+
+    def test_retirement_stays_its_grace_period_after_the_deadline(self):
+        old = {"id": "r1", "date": "2026-10-01", "vendor": "google", "type": "retire", "model": "Gemini 4 Argon", "title": "", "summary": ""}
+        d = data(launch("Gemini 4 Argon", "google", "2026-09-01"), old)
+        d["upcoming"] = [{"date": "2026-12-15", "vendor": "google", "title": "", "src": "r1"}]
+        self.assertNotIn("r1", track.prune(d, "2026-12-10"))
+        d["upcoming"] = []  # the deadline passed and the upcoming item left the list
+        self.assertNotIn("r1", track.prune(d, "2026-12-20"))
+        self.assertIn("r1", track.prune(d, "2027-01-20"))
+
+    def test_a_retirement_reminder_is_not_a_second_retirement(self):
+        d = data(launch("Gemini 4 Argon", "google", "2026-10-01"))
+        first = cand("gemini-4-argon is deprecated", "Shutdown December 15, 2026.", source="gem-changelog", vendor="google", date="2026-12-01")
+        again = cand("Reminder: gemini-4-argon is deprecated", "Shutdown December 15, 2026.", source="gem-changelog", vendor="google", date="2026-12-12")
+        self.assertEqual(len(track.merge(d, [first, again])), 1)
+
+    def test_secrets_are_scrubbed(self):
+        with mock.patch.dict(os.environ, {"NTFY_TOPIC": "fmr-secret-topic"}):
+            self.assertEqual(track.scrub("POST https://ntfy.sh/fmr-secret-topic failed"), "POST https://ntfy.sh/*** failed")
+
+
 class Alerts(unittest.TestCase):
     def test_late_feature_news_is_not_alerted(self):  # a changelog entry dated 10 days back, first seen today
         today = dt.date(2026, 12, 19)

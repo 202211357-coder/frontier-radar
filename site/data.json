@@ -689,9 +689,9 @@
    "vendor": "google",
    "type": "feature",
    "change": "add",
-   "model": "Gemini mid",
-   "title": "Gemini mid 기능 추가",
-   "summary": "Google이 Gemini mid 기능을 추가했어요.",
+   "model": "Gemini mid-conversation instructions",
+   "title": "Gemini mid-conversation instructions 기능 추가",
+   "summary": "Google이 Gemini mid-conversation instructions 기능을 추가했어요.",
    "status": "auto",
    "src": "g-gemini-mid-1204",
    "orig": {

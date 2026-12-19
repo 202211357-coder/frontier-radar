@@ -79,7 +79,11 @@ ANY_DATE_RE = re.compile(rf"\b({MONTHS}|{SHORT})\.? (\d{{1,2}}), (20\d\d)\b")
 
 
 def any_iso(m: re.Match) -> str:
-    return dt.date(int(m.group(3)), [x[:3] for x in MONTHS.split("|")].index(m.group(1)[:3].title()) + 1, int(m.group(2))).isoformat()
+    """The ISO date a match names; '' for a date that does not exist (February 30), so one typo never fails a source."""
+    try:
+        return dt.date(int(m.group(3)), [x[:3] for x in MONTHS.split("|")].index(m.group(1)[:3].title()) + 1, int(m.group(2))).isoformat()
+    except ValueError:
+        return ""
 # Gemini tiers are named after chemical elements (Hydrogen, Helium, Carbon, Neon, Argon...), with or without a version
 ELEMENTS = ("Hydrogen|Helium|Lithium|Beryllium|Boron|Carbon|Nitrogen|Oxygen|Fluorine|Neon|Sodium|Magnesium|Aluminium|Aluminum|Silicon|"
             "Phosphorus|Sulfur|Chlorine|Argon|Potassium|Calcium|Scandium|Titanium|Vanadium|Chromium|Manganese|Iron|Cobalt|Nickel|Copper|"
@@ -90,15 +94,15 @@ SKY = "Sol|Helios|Terra|Gaia|Luna|Selene|Astra|Stella|Nova|Vega|Sirius|Polaris|O
 LIT = "Opus|Sonnet|Haiku|Fable|Mythos|Ode|Elegy|Ballad|Villanelle|Tanka|Senryu|Saga|Epic|Legend|Parable|Tale|Myth|Magnum"
 NAME_RE = re.compile(
     rf"(GPT[-‑ ]?\d[\w.\-]*(?: (?:{SKY}|Cyber|Chat|Pro|mini|nano|Codex|Live|Rosalind)\b)*"
-    r"|gpt-[\w.\-]+|o\d(?:-[\w]+)?\b"
+    r"|gpt-[\w.\-]+|\bo\d(?:-[\w]+)?\b"
     rf"|Gemini(?: \d[\d.]*)?(?: (?:Pro|Flash|Flash-Lite|Ultra|{ELEMENTS}|Omni|Decision|Robotics|Nano)\b)+(?: [\d.]+)?(?: Flash)?"
     r"|gemini-[\w.\-]+|Gemma \d[\w.]*|Genie \d|Veo \d[\w.]*|Imagen \d[\w.]*|GPT Image [\d.]+"
     rf"|Claude (?:{LIT}) \d[\d.]*|claude-(?:{LIT.lower()})-\d[\d\-]*|Claude \d[\d.]*(?: (?:{LIT})\b)?)", re.I)
 LAUNCH_WORDS = (r"\bintroduc(?:e|es|ed|ing)\b|launch|releas|now available|generally available|\bGA\b|preview|experimental|rolling out|new model"
                 r"|available (?:in|on|to)|\bmeet\b|announc|unveil|say hello|\b(?:is|are) here\b|\bdebut|available today|now live")
 ACTION_RE = re.compile(LAUNCH_WORDS + r"|introduc"
-                       r"|deprecat|retir|sunset|shut ?down|discontinu|routes? to|routing|removal|removed", re.I)
-RETIRE_RE = re.compile(r"deprecat|retir|sunset|shut ?down|discontinu|routes? to|routing|removal|removed", re.I)
+                       r"|deprecat|retir|sunset|shut ?down|discontinu|routes? (?:\w+ )?to\b|will be removed|removal of", re.I)
+RETIRE_RE = re.compile(r"deprecat|retir|sunset|shut ?down|discontinu|routes? (?:\w+ )?to\b|will be removed|removal of", re.I)
 # a launch has to be announced as one: a note that only changes settings of a model (e.g. "update each agent that sets
 # speed on Claude Opus 4.8") is not a new model
 # pricing notes ("introductory pricing ended", "standard pricing") are a change, not a launch
@@ -160,7 +164,7 @@ def html_text(s: str) -> str:
 
 
 def iso(m: re.Match) -> str:
-    return dt.date(int(m.group(3)), MONTHS.split("|").index(m.group(1)) + 1, int(m.group(2))).isoformat()
+    return any_iso(m)
 
 
 def key_of(*parts: str) -> str:
@@ -499,7 +503,7 @@ def slug(s: str) -> str:
 def feature_name(title: str) -> str:
     """What a product announcement is about: 'Bringing dots to more people in ChatGPT' -> 'ChatGPT dots'."""
     t = unmark(title).strip(" .:")
-    m = re.match(r"(?:introducing|bringing|meet|announcing|launching|new in)\s+(.+?)(?:\s+(?:to|in|on|with|across)\b|[:—–-]|$)", t, re.I)
+    m = re.match(r"(?:introducing|bringing|meet|announcing|launching|new in)\s+(.+?)(?:\s+(?:to|in|on|with|across)\b|:|\s[—–-]\s|[—–]|$)", t, re.I)
     name = (m.group(1) if m else re.split(r"\s+(?:is|are|comes?|expands?|now|rolling)\b", t, maxsplit=1, flags=re.I)[0]).strip(" .,:")
     name = re.sub(r"^(the|a|an)\s+", "", name, flags=re.I)
     prod = PRODUCT_RE.search(t)
@@ -539,10 +543,10 @@ def to_event(c):
     model = next((m for m in in_title if _is_model(m)), None) or next((m for m in found if _is_model(m)), found[0] if found else c["title"])
     c = {**c, "title": unmark(c["title"]).strip(" :"), "text": unmark(c["text"])}
     head = c["title"] + " " + c["text"][:300]
-    typ = ("retire" if RETIRE_RE.search(head) else "update" if PRICE_RE.search(c["title"]) or (PRICE_RE.search(head) and not LAUNCH_RE.search(head))
+    typ = ("retire" if RETIRE_RE.search(head) else "update" if (PRICE_RE.search(c["title"]) and not LAUNCH_RE.search(c["title"])) or (PRICE_RE.search(head) and not LAUNCH_RE.search(head))
            else "launch" if LAUNCH_RE.search(head) else "retire" if RETIRE_RE.search(c["text"]) else "other")
     extra = {}
-    if FEATURE_RE.search(model) or (typ == "launch" and MEDIA_RE.search(head)):
+    if typ in ("launch", "retire") and (FEATURE_RE.search(model) or (typ == "launch" and MEDIA_RE.search(head))):
         extra = {"change": "end" if typ == "retire" else "add"}
         typ = "feature"
     ev = {
@@ -588,15 +592,16 @@ def expand(model: str) -> list[str]:
 def launched_here(data, ev) -> bool:
     """A retirement is news only for a model this site has a launch record for; older models stay off the page."""
     kinds = ("feature",) if ev["type"] == "feature" else ("launch",)
-    def parts(n: str) -> frozenset:  # name parts, with API ids read as names: claude-opus-5-5 -> {opus, 5.5}
-        n = re.sub(r"(\d)-(\d)", r"\1.\2", n.lower()).replace("claude", "")
-        return frozenset(re.findall(r"[a-z]+|\d+(?:\.\d+)?", n))
+    parts = _parts
     names = [parts(n) for e in data["events"] if e["vendor"] == ev["vendor"] and e["type"] in kinds for n in expand(e["model"])]
     return any(len(a) >= 2 and any(a <= b or b <= a for b in names if b) for a in (parts(n) for n in expand(ev["model"])))
 
 
+DATE_SUFFIX_RE = re.compile(r"[-_ ]?(?:20\d\d-?\d\d-?\d\d|\d{4}$)")  # gpt-6-2025-08-07, claude-opus-4-5-20251101, gpt-4-0613
+
+
 def _parts(n: str) -> frozenset:  # name parts, with API ids read as names: claude-opus-5-5 -> {opus, 5.5}
-    n = re.sub(r"(\d)-(\d)", r"\1.\2", n.lower()).replace("claude", "")
+    n = re.sub(r"(\d)-(\d)", r"\1.\2", DATE_SUFFIX_RE.sub("", n.lower())).replace("claude", "")
     return frozenset(re.findall(r"[a-z]+|\d+(?:\.\d+)?", n))
 
 
@@ -604,7 +609,7 @@ def superseded(data, ev) -> bool:
     """A 'launch' of a version older than one already on the site (Opus 4.8 while Opus 5.5 is here) is old news."""
     def split(n):
         p = _parts(n)
-        nums = [float(x) for x in p if re.fullmatch(r"[\d.]+", x) and x.count(".") <= 1]
+        nums = [tuple(int(y) for y in x.split(".")) for x in p if re.fullmatch(r"\d+(?:\.\d+)?", x)]
         return frozenset(x for x in p if not re.fullmatch(r"[\d.]+", x)), (max(nums) if nums else None)
     have = [split(n) for e in data["events"] if e["vendor"] == ev["vendor"] and e["type"] == "launch" for n in expand(e["model"])]
     for n in expand(ev["model"]):
@@ -630,6 +635,10 @@ def prune(data, today: str) -> list[str]:
     for u in data.get("upcoming", []):
         if u.get("src"):
             due[u["src"]] = max(due.get(u["src"], ""), u["date"])
+    for e in data["events"]:  # the deadline stays with the record once the upcoming item has passed and left the list
+        d = max(due.get(e["id"], ""), due.get(e.get("src") or "", "") if e["type"] == "retire" or e.get("change") == "end" else "")
+        if d > e.get("due", ""):
+            e["due"] = d
 
     def keep(e):
         if e["date"] >= old:
@@ -637,7 +646,7 @@ def prune(data, today: str) -> list[str]:
         if e["type"] == "launch":  # a lineup model stays, even once a successor is out (Hydrogen after Helium), until it retires
             return not superseded(data, e)
         if e["type"] == "retire" or e.get("change") == "end":
-            return due.get(e["id"], "") >= grace
+            return e.get("due", "") >= grace
         return False
     gone = [e["id"] for e in data["events"] if not keep(e)]
     if gone:
@@ -702,10 +711,12 @@ def merge(data, cands):
     kind = lambda e: "retire" if e["type"] == "retire" or e.get("change") == "end" else "feature" if e["type"] == "feature" else "model"
     known = [(e["vendor"], norm(e["model"]), e["date"], kind(e)) for e in data["events"]]
 
-    def dup(ev):  # same vendor, same kind of record, overlapping model name, within 4 days = one release seen twice
+    window = {"model": 4, "feature": 14, "retire": 45}  # days within which the same kind of record about one name is one story
+
+    def dup(ev):  # same vendor, same kind of record, overlapping model name, close in time = one release seen twice
         a = norm(ev["model"])
         d0 = dt.date.fromisoformat(ev["date"])
-        return any(v == ev["vendor"] and k == kind(ev) and (a in b or b in a) and abs((dt.date.fromisoformat(d) - d0).days) <= 4
+        return any(v == ev["vendor"] and k == kind(ev) and (a in b or b in a) and abs((dt.date.fromisoformat(d) - d0).days) <= window[k]
                    for v, b, d, k in known if b)
 
     def recorded(ev, kinds):  # any record of this model, of these kinds, at any date
@@ -831,6 +842,16 @@ def compose(added):
     return title, "\n".join(lines), not models
 
 
+def scrub(text) -> str:
+    """An error message without the secrets it may carry in a URL (the ntfy topic, the bot token, the webhook)."""
+    text = str(text)
+    for k in ("NTFY_TOPIC", "TELEGRAM_BOT_TOKEN", "WEBHOOK_URL", "TELEGRAM_CHAT_ID"):
+        v = os.environ.get(k)
+        if v and len(v) >= 4:
+            text = text.replace(v, "***")
+    return text
+
+
 def notify_text(title, body, site_url):
     """A plain low-priority message on ntfy (source health); other channels are left out of these."""
     if not os.environ.get("NTFY_TOPIC"):
@@ -840,7 +861,7 @@ def notify_text(title, body, site_url):
         return requests.post(f"{server}/{os.environ['NTFY_TOPIC']}", data=body.encode(),
                              headers={"Title": title.encode(), "Click": site_url, "Tags": "warning", "Priority": "low"}, timeout=20).ok
     except Exception as e:  # noqa: BLE001
-        print(f"[warn] ntfy: {e}", file=sys.stderr)
+        print(f"[warn] ntfy: {scrub(e)}", file=sys.stderr)
         return False
 
 
@@ -866,7 +887,7 @@ def notify(added, site_url, test=False):
             if r.ok:
                 sent.append("ntfy")
         except Exception as e:  # noqa: BLE001
-            print(f"[warn] ntfy: {e}", file=sys.stderr)
+            print(f"[warn] ntfy: {scrub(e)}", file=sys.stderr)
     if os.environ.get("TELEGRAM_BOT_TOKEN") and os.environ.get("TELEGRAM_CHAT_ID"):
         try:
             r = requests.post(f"https://api.telegram.org/bot{os.environ['TELEGRAM_BOT_TOKEN']}/sendMessage",
@@ -874,7 +895,7 @@ def notify(added, site_url, test=False):
             if r.ok:
                 sent.append("telegram")
         except Exception as e:  # noqa: BLE001
-            print(f"[warn] telegram: {e}", file=sys.stderr)
+            print(f"[warn] telegram: {scrub(e)}", file=sys.stderr)
     if os.environ.get("WEBHOOK_URL"):
         u = os.environ["WEBHOOK_URL"]
         payload = {"content": f"**{title}**\n{body}\n{site_url}"} if "discord" in u else {"text": f"*{title}*\n{body}\n{site_url}"}
@@ -882,7 +903,7 @@ def notify(added, site_url, test=False):
             if requests.post(u, json=payload, timeout=20).ok:
                 sent.append("webhook")
         except Exception as e:  # noqa: BLE001
-            print(f"[warn] webhook: {e}", file=sys.stderr)
+            print(f"[warn] webhook: {scrub(e)}", file=sys.stderr)
     return sent
 
 

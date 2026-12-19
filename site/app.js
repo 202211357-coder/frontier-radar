@@ -415,7 +415,7 @@ function dexOf(v) {
   });
   // the current lineup: names that follow the company's naming idea (element, sky body, literary form), newest version
   // of each; earlier versions and earlier generations drop out, and a lineup model's retirement still shows
-  const F = window.FMR_EMBLEM, ver = x => parseFloat(F ? F.versionOf(x.name) : '') || 0, best = new Map();
+  const F = window.FMR_EMBLEM, ver = x => vnum(F ? F.versionOf(x.name) : ''), best = new Map();
   list.forEach(x => { const fam = F ? F.familyOf(x.name, v) : ''; if (!fam) return; const b = best.get(fam); if (!b || ver(x) > ver(b) || (ver(x) === ver(b) && x.launch && !b.launch)) best.set(fam, x); });
   // a model a newer launch succeeds (Hydrogen, once Helium is out) stays in the lineup until a retirement is announced,
   // marked with its successor
@@ -770,6 +770,8 @@ document.addEventListener('pointermove', ev => {
 }, {passive:true});
 const ro = new ResizeObserver(() => { syncNav(); if (view === 'dash') goSpot(spot, true); });
 
+// a version as a number that orders per part: 5.10 is newer than 5.9
+const vnum = v => { const [a, b] = String(v || '').split('.'); return (parseInt(a, 10) || 0) * 1000 + (parseInt(b, 10) || 0); };
 /* ---------- boot / refresh ---------- */
 // only the current generation stays on the page: when a newer version of the same family (an element, sky body or
 // literary form) has launched, the older one's records are history and leave the news and timelines, and so does a
@@ -777,7 +779,7 @@ const ro = new ResizeObserver(() => { syncNav(); if (view === 'dash') goSpot(spo
 // once Helium is out) stays until its own retirement is announced
 function pruneOld(d) {
   const F = window.FMR_EMBLEM; if (!F) return d;
-  const ver = n => parseFloat(F.versionOf(n)) || 0, newest = new Map(), launched = new Set();
+  const ver = n => vnum(F.versionOf(n)), newest = new Map(), launched = new Set();
   d.events.forEach(e => { if (e.type === 'launch') expand(e.model).forEach(n => { launched.add(n.toLowerCase()); const f = F.familyOf(n, e.vendor); if (f) newest.set(e.vendor + f, Math.max(newest.get(e.vendor + f) || 0, ver(n))); }); });
   const current = (n, e) => { const f = F.familyOf(n, e.vendor); return f ? ver(n) >= (newest.get(e.vendor + f) || 0) : e.type === 'launch' || launched.has(n.toLowerCase()); };
   const gone = new Set(d.events.filter(e => e.type !== 'feature' && !expand(e.model).some(n => current(n, e))).map(e => e.id));
