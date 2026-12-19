@@ -616,6 +616,8 @@ def superseded(data, ev) -> bool:
 
 KEEP_DAYS = 30    # how long a record stays once it is no longer about the current lineup
 GRACE_DAYS = 30   # a retirement stays this long after the date it takes effect
+FRESH_DAYS = 3    # feature news dated earlier than this when first seen (a changelog entry posted late, a backfill) is
+                  # recorded on the site without an alert; model launches and retirements always alert
 
 
 def prune(data, today: str) -> list[str]:
@@ -842,6 +844,12 @@ def notify_text(title, body, site_url):
         return False
 
 
+def fresh(added, today=None):
+    """What is worth an alert now: every launch and retirement, and feature news from the last FRESH_DAYS days."""
+    cut = ((today or dt.datetime.now(KST).date()) - dt.timedelta(days=FRESH_DAYS)).isoformat()
+    return [e for e in added if e["type"] in ("launch", "retire") or e["date"] >= cut]
+
+
 def notify(added, site_url, test=False):
     """Send alerts; return the names of channels that accepted the message."""
     sent = []
@@ -973,9 +981,9 @@ def main():
         return
     # alerts that no channel accepted last time go out with this run's
     pending = [e for e in data["events"] if e["id"] in set(state.get("pending") or []) and e["id"] not in {a["id"] for a in added}]
-    sent = notify(pending + added, site_url)
+    sent = notify(pending + fresh(added), site_url)
     channels = any(os.environ.get(k) for k in ("NTFY_TOPIC", "TELEGRAM_BOT_TOKEN", "WEBHOOK_URL"))
-    state["pending"] = [e["id"] for e in pending + added] if channels and (pending or added) and not sent else []
+    state["pending"] = [e["id"] for e in pending + fresh(added)] if channels and (pending or added) and not sent else []
     if sick:
         notify_text("추적기 출처 확인 필요", "\n".join(sick) + "\n세 번 연속 실패하거나 비어 있었어요. 다음 성공 때까지 다시 알리지 않아요.", site_url)
     if added:

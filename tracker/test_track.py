@@ -148,6 +148,14 @@ class Merge(unittest.TestCase):
         self.assertEqual(track.prune(d, "2026-12-19"), ["x-Gemini 4 Neon"])
 
 
+class Alerts(unittest.TestCase):
+    def test_late_feature_news_is_not_alerted(self):  # a changelog entry dated 10 days back, first seen today
+        today = dt.date(2026, 12, 19)
+        evs = [{"id": "a", "type": "feature", "date": "2026-12-09"}, {"id": "b", "type": "feature", "date": "2026-12-18"},
+               {"id": "c", "type": "launch", "date": "2026-12-01"}, {"id": "d", "type": "retire", "date": "2026-12-02"}]
+        self.assertEqual([e["id"] for e in track.fresh(evs, today)], ["b", "c", "d"])
+
+
 class Collectors(unittest.TestCase):
     def fake(self, body):
         class R:
