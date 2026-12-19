@@ -3657,7 +3657,7 @@
    7.5
   ]
  ],
- "checked": "2026-12-20 01:44 KST",
+ "checked": "2026-12-20 01:52 KST",
  "errors": [],
  "watch": [
   {
@@ -3775,7 +3775,7 @@
    "kind": "lifecycle",
    "url": "https://developers.openai.com/api/docs/deprecations.md",
    "ok": true,
-   "items": 82
+   "items": 81
   },
   {
    "id": "claude-life",
@@ -3784,7 +3784,7 @@
    "kind": "lifecycle",
    "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations.md",
    "ok": true,
-   "items": 45
+   "items": 37
   },
   {
    "id": "gemini-life",
