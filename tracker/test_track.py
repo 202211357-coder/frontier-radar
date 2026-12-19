@@ -11,8 +11,10 @@ import os
 import sys
 import tempfile
 import unittest
-from unittest import mock
+from contextlib import redirect_stdout
+from io import StringIO
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import track  # noqa: E402
@@ -303,6 +305,51 @@ class Collectors(unittest.TestCase):
         self.assertEqual(notice["due"], "2027-03-01")
         self.assertTrue(notice["row"])
 
+    def test_estimate_cannot_override_final_shutdown(self):
+        self.fake("| Shutdown date | Affected model | Notice date |\n"
+                  "| Mar 26, 2026 | gpt-4-0314 | Sep 26, 2025 |\n"
+                  "| Jun 13, 2024 Earliest estimate | gpt-4-0314 | Jun 13, 2023 |\n")
+        with redirect_stdout(StringIO()) as log:
+            got = track.collect_lifecycle({"id": "openai-life", "vendor": "openai", "url": "https://developers.openai.com/x.md"})
+        self.assertEqual([c["due"] for c in got], ["2026-03-26"])
+        self.assertIn("gpt-4-0314", log.getvalue())
+        self.assertIn("provisional", log.getvalue())
+
+    def test_qualified_dates_do_not_hide_release(self):
+        for qualifier in ("Earliest estimate", "Estimated", "No earlier than", "Not before", "Tentative", "TBD"):
+            with self.subTest(qualifier=qualifier):
+                self.fake("| Model | Release date | Shutdown date |\n"
+                          f"| gemini-4-neon | May 1, 2026 | {qualifier} January 1, 2027 |\n")
+                got = track.collect_lifecycle({"id": "gemini-life", "vendor": "google", "url": "https://aistudio.google.com/x.md"})
+                self.assertEqual([c["title"] for c in got], ["Gemini 4 Neon released"])
+
+    def test_newest_notice_wins_even_when_shutdown_moves_earlier(self):
+        src = {"id": "openai-life", "vendor": "openai", "url": "https://developers.openai.com/x.md"}
+        old = "| March 1, 2027 | gpt-6-sol | September 1, 2026 |\n"
+        new = "| January 1, 2027 | gpt-6-sol | October 1, 2026 |\n"
+        other = "| April 1, 2027 | gpt-6-mini | October 1, 2026 |\n"
+        for rows in (old + new, new + old):
+            self.fake("| Shutdown date | Affected model | Notice date |\n" + rows + other)
+            with redirect_stdout(StringIO()) as log:
+                got = track.collect_lifecycle(src)
+            self.assertCountEqual([c["due"] for c in got], ["2027-01-01", "2027-04-01"])
+            self.assertIn("older notice", log.getvalue())
+
+    def test_provisional_status_and_tied_notices(self):
+        self.fake("| Shutdown date | Affected model | Status | Notice date |\n"
+                  "| March 1, 2027 | gpt-6-sol | Tentative | Nov 1, 2026 |\n"
+                  "| April 1, 2027 | gpt-6-sol | Deprecated | Oct 1, 2026 |\n"
+                  "| May 1, 2027 | gpt-6-sol | Deprecated | Oct 1, 2026 |\n")
+        got = track.collect_lifecycle({"id": "openai-life", "vendor": "openai", "url": "https://developers.openai.com/x.md"})
+        self.assertEqual([c["due"] for c in got], ["2027-04-01"])
+
+    def test_dated_notice_beats_undated_html_row(self):
+        self.fake("<tr><th>API model name</th><th>Deprecated</th><th>Retirement date</th></tr>"
+                  "<tr><td>claude-opus-5-5</td><td>November 1, 2026</td><td>March 1, 2027</td></tr>"
+                  "<tr><td>claude-opus-5-5</td><td>N/A</td><td>February 1, 2027</td></tr>")
+        got = track.collect_lifecycle({"id": "claude-life", "vendor": "anthropic", "url": "https://platform.claude.com/x.md"})
+        self.assertEqual([c["due"] for c in got], ["2027-03-01"])
+
     def test_gemini_app_notes(self):
         self.fake("<p>Release Notes</p><p>2026.12.15</p><p>Try computer use in the Gemini app for Mac</p><p>What: Offload desktop chores.</p>"
                   "<p>Rolling out in English.</p><p>Why: Work spans apps.</p><p>2026.12.14</p><p>Meet the new Gemini agent</p><p>What: One conversation.</p>")
@@ -340,6 +387,39 @@ class FullRun(unittest.TestCase):
         self.assertEqual([e["model"] for e in sent], ["GPT-6.4 Nova"])  # the late feature is on the site, not alerted
         self.assertEqual(set(st["seen"]), {new["key"], late["key"]})
         self.assertEqual(st["pending"], [])
+
+    def test_bad_historical_deadline_corrected_once_without_alert(self):
+        src = {"id": "openai-rn", "vendor": "openai", "url": "https://developers.openai.com/x.md"}
+        page = ("| Shutdown date | Affected model | Notice date |\n"
+                "| Mar 26, 2026 | gpt-4-0314 | Sep 26, 2025 |\n"
+                "| Jun 13, 2024 Earliest estimate | gpt-4-0314 | Jun 13, 2023 |\n")
+        with mock.patch.object(track, "get", return_value=mock.Mock(text=page)):
+            items = track.collect_lifecycle(src)
+        row = track.key_of(src["id"], "gpt-4-0314")
+        state = {"seen": [c["key"] for c in items], "sources": [src["id"]], "deadlines": {row: "2024-06-13"}}
+        with redirect_stdout(StringIO()) as first:
+            d, st, sent = self.run_main(items, state)
+        self.assertEqual(st["deadlines"][row], "2026-03-26")
+        self.assertEqual((len(d["events"]), sent), (1, []))
+        self.assertIn("no matching launch", first.getvalue())
+        self.assertIn("GPT-4 0314", first.getvalue())
+        with redirect_stdout(StringIO()) as repeat:
+            _, st2, sent = self.run_main(items, st)
+        self.assertIn("0 unseen", repeat.getvalue())
+        self.assertEqual((st2["deadlines"], sent), (st["deadlines"], []))
+
+    def test_skip_reasons_in_collection_and_merge(self):
+        today = dt.datetime.now(track.KST).date()
+        items = [cand("Unrelated article", source="openai-rn", date=today.isoformat()),
+                 cand("Introducing GPT-6.4 Nova", source="openai-rn", date=(today - dt.timedelta(days=20)).isoformat()),
+                 cand("Introducing GPT-6.3 Astra", source="openai-rn", date=today.isoformat()),
+                 cand("Meet GPT-6.3 Astra", source="openai-rn", date=today.isoformat())]
+        with redirect_stdout(StringIO()) as log:
+            _, _, sent = self.run_main(items, {"seen": [], "sources": ["openai-rn"]})
+        self.assertEqual(len(sent), 1)
+        for reason in ("not relevant", "outside 14-day window", "duplicate launch"):
+            self.assertIn(reason, log.getvalue())
+        self.assertIn("openai-rn", log.getvalue())
 
     def test_restored_table_deadline_is_fresh_even_if_seen(self):
         today = dt.datetime.now(track.KST).date()

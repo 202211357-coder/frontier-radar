@@ -319,6 +319,16 @@ def _cells(row: str) -> list[str]:
     return [unmark(html_text(c)).strip() for c in re.findall(r"(?is)<t[hd][^>]*>(.*?)</t[hd]>", row)]
 
 
+PROVISIONAL_DATE_RE = re.compile(
+    r"\b(?:not sooner|no earlier than|not before|to be announced|tbd|no shutdown|n/a|tentative|"
+    r"earliest|estimat(?:e|ed)|provisional|approximate(?:ly)?)\b", re.I)
+
+
+def log_skip(c, reason):
+    """Keep Actions diagnostics to one line per decision, without the source body or URL."""
+    print(f"[skip] {c['source']} {c['date']} {clean(c['title'], 120)} | {reason}")
+
+
 def collect_lifecycle(src):
     """A model lifecycle (deprecations) table. Each row: the model, and its release date, state and retirement date where
     the table has them. A row yields a retirement when it carries a real retirement date (not "not sooner than", "to be
@@ -327,6 +337,9 @@ def collect_lifecycle(src):
     page = get(src["url"]).text
     rows = [r for r in page.splitlines() if r.strip().startswith("|")] + re.findall(r"(?is)<tr[^>]*>.*?</tr>", page)
     out, head, today = [], [], dt.datetime.now(KST).date().isoformat()
+    # Resolve conflicting rows before comparing against state. Notice date, not shutdown date,
+    # establishes precedence. A dated notice wins over an undated one. Keep the first on ties.
+    notices = {}
     for row in rows:
         cells = _cells(row)
         if not cells or all(re.fullmatch(r":?-+:?", c) for c in cells if c):
@@ -340,21 +353,44 @@ def collect_lifecycle(src):
             continue
         col = lambda *words: next((i for i, h in enumerate(head) if any(w in h for w in words)), None)
         def date_in(i):
-            if i is None or i >= len(cells) or re.search(r"not sooner|to be announced|tbd|no shutdown|n/a|tentative", cells[i], re.I):
+            if i is None or i >= len(cells) or PROVISIONAL_DATE_RE.search(cells[i]):
                 return None
             m = ANY_DATE_RE.search(cells[i])
             return any_iso(m) if m else None
         name, mid = pretty(ids[0]), ids[0]
         state = cells[col("state", "status")] if col("state", "status") is not None and col("state", "status") < len(cells) else ""
         repl = cells[col("replacement")] if col("replacement") is not None and col("replacement") < len(cells) else ""
-        rdate, out_date = date_in(col("release")), date_in(col("shutdown", "retire"))
+        due_col = col("shutdown", "retire")
+        rdate, out_date = date_in(col("release")), date_in(due_col)
         base = {"vendor": src["vendor"], "source": src["id"], "url": src["url"][:-3], "lifecycle": True}
+        due_text = cells[due_col] if due_col is not None and due_col < len(cells) else ""
+        if PROVISIONAL_DATE_RE.search(state):
+            out_date = None
+        if not out_date and ANY_DATE_RE.search(due_text):
+            reason = "provisional" if PROVISIONAL_DATE_RE.search(due_text + " " + state) else "invalid"
+            log_skip({**base, "date": today, "title": mid}, f"{reason} shutdown date: {clean(due_text, 80)}")
         if out_date and not re.search(r"\bactive\b", state, re.I):
             day = dt.date.fromisoformat(out_date)
             text = (f"{name} ({mid}) is deprecated. Shutdown date: {day.strftime('%B')} {day.day}, {day.year}."
                     + (f" Recommended replacement: {repl}." if repl and not ANY_DATE_RE.search(repl) else ""))
-            out.append({**base, "key": key_of(src["id"], mid, "retire", out_date), "date": today,
-                        "row": key_of(src["id"], mid), "due": out_date, "title": f"{name} deprecated", "text": text})
+            notice = date_in(col("notice", "announc", "deprecation date", "deprecated on")) or ""
+            if not notice and "deprecated" in head:
+                notice = date_in(head.index("deprecated")) or ""
+            item = {**base, "key": key_of(src["id"], mid, "retire", out_date), "date": today,
+                    "row": key_of(src["id"], mid), "due": out_date, "title": f"{name} deprecated", "text": text}
+            if mid not in notices:
+                notices[mid] = (notice, len(out))
+                out.append(item)
+            else:
+                prior, index = notices[mid]
+                if notice > prior:
+                    notices[mid] = (notice, index)
+                    item, out[index] = out[index], item
+                if item["due"] == out[index]["due"]:
+                    log_skip(item, f"duplicate shutdown date {item['due']}")
+                else:
+                    reason = "older notice" if notice and prior and notice != prior else "missing or tied notice date"
+                    log_skip(item, f"{reason}: dropped {item['due']}, kept {out[index]['due']}")
         if rdate:
             out.append({**base, "key": key_of(src["id"], mid, "release"), "date": rdate, "title": f"{name} released",
                         "text": f"{name} ({mid}) released."})
@@ -755,9 +791,14 @@ def merge(data, cands):
     for c in sorted(cands, key=lambda x: x["date"]):
         ev = to_event(c)
         if ev["type"] == "other":
+            log_skip(c, "no tracked event type")
             continue
         if c.get("lifecycle"):
-            if ev["type"] == "feature" or (ev["type"] == "launch" and any(matches(ev, ("launch", "feature", "retire")))):
+            if ev["type"] == "feature":
+                log_skip(c, "feature excluded from model lifecycle")
+                continue
+            if ev["type"] == "launch" and any(matches(ev, ("launch", "feature", "retire"))):
+                log_skip(c, "model already recorded")
                 continue
         if ev["type"] == "launch":
             rep_ = successor_of(data, ev, unmark(c["title"] + " " + c["text"]))
@@ -766,6 +807,7 @@ def merge(data, cands):
         dates = []
         if kind(ev) == "retire":
             if not launched_here(data, ev):
+                log_skip(c, "no matching launch or feature record")
                 continue
             # Use the catalog spelling so a notice about an API id attaches to the right card.
             if ev["type"] == "retire":
@@ -783,8 +825,10 @@ def merge(data, cands):
                 scheduled = sorted(u["date"] for u in data["upcoming"] if u.get("src") in refs)
                 old_due = scheduled[-1] if scheduled else previous.get("due")
                 if days < 0 or (dates and dates[-1] == old_due):
+                    log_skip(c, "older retirement notice" if days < 0 else f"unchanged deadline {old_due}")
                     continue
                 if not dates and (old_due or days <= window["retire"]):
+                    log_skip(c, "retirement reminder without a new deadline")
                     continue
                 if dates:
                     # Keep bookmarks and pending alerts attached to this notice. Replace stale text and dates together.
@@ -797,14 +841,17 @@ def merge(data, cands):
                     data["sources"].pop(previous["id"], None)
                     ids.remove(previous["id"])
                     if previous in added:
+                        print(f"[skip] {previous['id']} {previous['date']} | replaced by revised deadline from {c['source']}")
                         added.remove(previous)
             elif abs(days) <= window[kind(ev)]:
+                log_skip(c, f"duplicate {kind(ev)} within {window[kind(ev)]} days")
                 if ev["type"] == "launch":
                     for k in ("replaces", "facts"):
                         if ev.get(k) and not previous.get(k):
                             previous[k] = ev[k]
                 continue
         if ev["type"] == "launch" and superseded(data, ev, ignore_same_day=True):
+            log_skip(c, "newer version already launched")
             continue
         if ev["type"] == "launch" and previous:
             # a model launched here before is not launched again: this is a change to it
@@ -1016,7 +1063,12 @@ def main():
             deadlines[c["row"]] = c["due"]
         if c["key"] not in seen or changed:
             fresh.append(c)
-    rel = [c for c in fresh if relevant(c)]
+    rel = []
+    for c in fresh:
+        if relevant(c):
+            rel.append(c)
+        else:
+            log_skip(c, "not relevant to tracked products or actions")
     print(f"collected {len(cands)} items, {len(fresh)} unseen, {len(rel)} model-related; errors: {errors or 'none'}")
 
     added = []
@@ -1027,8 +1079,9 @@ def main():
                 d = page_date(c["url"])
                 if d and d != c["date"] and abs((dt.date.fromisoformat(d) - dt.date.fromisoformat(c["date"])).days) <= 40:
                     c["date"] = d
-        rel = [c for c in rel if c["date"] >= cutoff]  # an old page section that just appeared is not news
-        added = merge(data, rel)
+            if c["date"] < cutoff:
+                log_skip(c, "outside 14-day window")
+        added = merge(data, [c for c in rel if c["date"] >= cutoff])
     if not bootstrap and not args.dry_run:
         n = translate_new(data)
         if n:
