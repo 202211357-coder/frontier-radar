@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19",
+ "updated": "2026-12-20",
  "schedule": "3시간마다 자동 점검",
  "vendors": {
   "google": {
@@ -62,10 +62,6 @@
   "o-chatgpt-dots-1202": {
    "title": "Bringing dots to more people in ChatGPT",
    "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt"
-  },
-  "g-gemini-4-live-gemini-4-live-translate-1119": {
-   "title": "Introducing Gemini 4 Live & Gemini 4 Live Translate",
-   "url": "https://deepmind.google/blog/introducing-gemini-4-live-and-gemini-4-live-translate/"
   },
   "g-gemini-4-live-1202": {
    "title": "Gemini 4 Live (gemini-4-live):",
@@ -422,20 +418,6 @@
  },
  "events": [
   {
-   "id": "g-genie4",
-   "date": "2026-11-19",
-   "vendor": "google",
-   "type": "feature",
-   "model": "Genie 4",
-   "title": "Genie 4 월드 모델 API 공개",
-   "summary": "Interactions API GA. 720p/24fps 인터랙티브 월드 생성.",
-   "price": "$1.50 입력 / $9.00 텍스트 출력 / $17.50 비디오 출력 (1M 토큰)",
-   "status": "verified",
-   "src": "gemCL",
-   "plain": "글이나 이미지로 시작해 직접 돌아다니며 조작할 수 있는 가상 세계 영상을 실시간으로 만들어 주는 월드 모델이에요.",
-   "change": "add"
-  },
-  {
    "id": "g-neon",
    "date": "2026-11-18",
    "vendor": "google",
@@ -660,26 +642,6 @@
    "plainAuto": true,
    "ko": {
     "body": "이제 Dots를 ChatGPT Plus와 함께 전 세계적으로 사용할 수 있습니다. 일상적인 작업을 처리하고, 여러 앱에서 작동하며, 집과 직장에서 도움을 주는 능동적인 도우미를 만나보세요."
-   }
-  },
-  {
-   "id": "g-gemini-4-live-gemini-4-live-translate-1119",
-   "date": "2026-11-19",
-   "vendor": "google",
-   "type": "feature",
-   "change": "add",
-   "model": "Gemini 4 Live & Gemini 4 Live Translate",
-   "title": "Gemini 4 Live & Gemini 4 Live Translate 기능 추가",
-   "summary": "Google이 Gemini 4 Live & Gemini 4 Live Translate 기능을 추가했어요.",
-   "status": "auto",
-   "src": "g-gemini-4-live-gemini-4-live-translate-1119",
-   "orig": {
-    "title": "Introducing Gemini 4 Live & Gemini 4 Live Translate",
-    "summary": "Introducing Gemini 4 Live & Gemini 4 Live Translate."
-   },
-   "plainAuto": true,
-   "ko": {
-    "body": "Gemini 4 Live & Gemini 4 Live Translate를 소개합니다."
    }
   },
   {
@@ -3695,7 +3657,7 @@
    7.5
   ]
  ],
- "checked": "2026-12-19 21:07 KST",
+ "checked": "2026-12-20 00:07 KST",
  "errors": [],
  "watch": [
   {
