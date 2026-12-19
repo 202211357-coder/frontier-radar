@@ -6,8 +6,12 @@ Run: python -m unittest discover -s tracker -v
 from __future__ import annotations
 
 import datetime as dt
+import json
+import os
 import sys
+import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -187,6 +191,42 @@ class Collectors(unittest.TestCase):
         got = track.collect_notes({"id": "gemini-rn", "vendor": "google", "style": "what-heads", "product": "Gemini", "url": "https://gemini.google/release-notes/"})
         self.assertEqual([(c["date"], c["title"]) for c in got], [("2026-12-15", "Try computer use in the Gemini app for Mac"), ("2026-12-14", "Meet the new Gemini agent")])
         self.assertNotIn("Why", got[0]["text"])
+
+
+class FullRun(unittest.TestCase):
+    """The whole run, offline: collect, merge, alert, prune, write. Catches what rule tests miss (a name clash in main)."""
+
+    def run_main(self, items, state, args=()):
+        tmp = Path(tempfile.mkdtemp())
+        (tmp / "site").mkdir()
+        (tmp / "site" / "data.json").write_text(json.dumps(data(launch("GPT-6.2 Sol", "openai", "2026-11-01"))), encoding="utf-8")
+        (tmp / "state.json").write_text(json.dumps(state))
+        src = {"id": "openai-rn", "vendor": "openai", "name": "test", "kind": "fake", "url": "https://help.openai.com/x"}
+        sent = []
+        offline = mock.Mock(side_effect=OSError("offline"))
+        with mock.patch.object(track, "SOURCES", [src]), mock.patch.dict(track.COLLECT, {"fake": lambda s: items}), \
+                mock.patch.object(track, "SITE", tmp / "site"), mock.patch.object(track, "STATE", tmp / "state.json"), \
+                mock.patch.object(track, "get", offline), mock.patch.object(track.translate, "ko", lambda *a, **k: None), \
+                mock.patch.object(track, "notify", lambda added, url, test=False: sent.extend(added) or ["ntfy"]), \
+                mock.patch.object(track.time, "sleep", lambda s: None), mock.patch.dict(os.environ, {"NTFY_TOPIC": "x"}), \
+                mock.patch.object(sys, "argv", ["track.py", *args]):
+            track.main()
+        return json.loads((tmp / "site" / "data.json").read_text(encoding="utf-8")), json.loads((tmp / "state.json").read_text()), sent
+
+    def test_new_launch_and_late_feature(self):
+        today = dt.datetime.now(track.KST).date()
+        new = cand("Introducing GPT-6.4 Nova", source="openai-rn", date=today.isoformat())
+        late = cand("Skydive in ChatGPT for Mac", source="openai-rn", app="ChatGPT", date=(today - dt.timedelta(days=8)).isoformat())
+        d, st, sent = self.run_main([new, late], {"seen": [], "sources": ["openai-rn"]})
+        self.assertEqual(sorted(e["type"] for e in d["events"]), ["feature", "launch", "launch"])
+        self.assertEqual([e["model"] for e in sent], ["GPT-6.4 Nova"])  # the late feature is on the site, not alerted
+        self.assertEqual(set(st["seen"]), {new["key"], late["key"]})
+        self.assertEqual(st["pending"], [])
+
+    def test_a_new_source_starts_quietly(self):
+        d, st, sent = self.run_main([cand("Introducing GPT-6.4 Nova", source="openai-rn")], {"seen": [], "sources": ["other"]})
+        self.assertEqual((len(d["events"]), sent), (1, []))
+        self.assertIn("openai-rn", st["sources"])
 
 
 class Translation(unittest.TestCase):

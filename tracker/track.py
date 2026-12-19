@@ -768,7 +768,7 @@ def write_feed(data, site_url):
              f"<description>{html.escape(e['summary'])}</description></item>" for e in items]
     (SITE / "feed.xml").write_text(
         '<?xml version="1.0" encoding="utf-8"?><rss version="2.0"><channel><title>프런티어 모델 레이더</title>'
-        f"<link>{html.escape(site_url)}</link><description>Gemini·GPT·Claude 신규 모델과 퇴역 공지</description>{''.join(parts)}</channel></rss>",
+        f"<link>{html.escape(site_url)}</link><description>Gemini·ChatGPT·Claude 새 모델, 기능, 퇴역 소식</description>{''.join(parts)}</channel></rss>",
         encoding="utf-8")
 
 

@@ -252,8 +252,8 @@ HEAD_RULES = [
     (rf"^{_X} adds (?P<y>.+)$", "{x}에 {y} 추가"),
     (rf"^{_X} now works with (?P<y>.+)$", "{x}, {y} 지원"),
     (rf"^{_X} now in (?P<y>(?:ChatGPT|Claude|Codex|Gemini)[\w ()3P-]*)$", "{y}에 {x} 추가"),
-    (rf"^Use (?P<x>.+?) on (?P<y>.+)$", "{y}에서 {x} 사용"),
-    (rf"^Your (?P<x>.+?) on (?P<y>.+)$", "{y}에서 {x} 사용"),
+    (r"^Use (?P<x>.+?) on (?P<y>.+)$", "{y}에서 {x} 사용"),
+    (r"^Your (?P<x>.+?) on (?P<y>.+)$", "{y}에서 {x} 사용"),
     (rf"^{_X} in (?P<y>.+?) for (?P<z>Mac|Windows|iOS|Android|Linux)$", "{z}용 {y}에 {x} 추가"),
     # "Real Estate Agent in ChatGPT", not "Connect your lab results ... in ChatGPT" (a headline that opens with a verb)
     (r"^(?!(?:Connect|Use|Ask|Move|Find|Email|Shop|Accept|Sign|Dictate|Send|Get|Try|Turn|Set|Share|Create|Make|Build|Plan|Book|Learn)\b)(?P<x>.+?) in (?P<y>(?:ChatGPT|Claude|Codex|Gemini)[\w ]*)$", "{y}에 {x} 추가"),
