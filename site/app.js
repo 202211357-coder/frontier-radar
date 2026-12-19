@@ -417,8 +417,11 @@ function dexOf(v) {
   // of each; earlier versions and earlier generations drop out, and a lineup model's retirement still shows
   const F = window.FMR_EMBLEM, ver = x => parseFloat(F ? F.versionOf(x.name) : '') || 0, best = new Map();
   list.forEach(x => { const fam = F ? F.familyOf(x.name, v) : ''; if (!fam) return; const b = best.get(fam); if (!b || ver(x) > ver(b) || (ver(x) === ver(b) && x.launch && !b.launch)) best.set(fam, x); });
-  const replaced = new Set(D.events.filter(e => e.vendor === v && e.type === 'launch' && Array.isArray(e.replaces)).flatMap(e => e.replaces.map(n => n.toLowerCase())));
-  list.length = 0; list.push(...[...best.values()].filter(x => !replaced.has(x.name.toLowerCase())));
+  // a model a newer launch succeeds (Hydrogen, once Helium is out) stays in the lineup until a retirement is announced,
+  // marked with its successor
+  const succ = new Map(D.events.filter(e => e.vendor === v && e.type === 'launch' && Array.isArray(e.replaces)).flatMap(e => e.replaces.map(n => [n.toLowerCase(), short(e.model)])));
+  list.length = 0; list.push(...best.values());
+  list.forEach(x => { x.succ = succ.get(x.name.toLowerCase()) || ''; });
   list.sort((a, b) => (a.launch ? 1 : 0) - (b.launch ? 1 : 0) || (a.launch ? a.launch.date.localeCompare(b.launch.date) : a.name.localeCompare(b.name)));
   list.forEach((x, i) => { x.no = 'No.' + String(i + 1).padStart(3, '0'); });
   return list;
@@ -444,7 +447,7 @@ function renderDex() {
     <span class="no num">${x.no}</span><h3>${esc(x.name)}</h3>
     <div class="chips2">${code ? `<span class="pill">${esc(code)}</span>` : ''}${x.spec && SPEC_KO[x.spec] ? `<span class="pill">특화 · ${esc(SPEC_KO[x.spec])}</span>` : ''}<span class="tg ${x.state === 'live' ? 'ok' : 't-retire'}">${esc(stateLabel(x))}</span></div>
     ${desc ? `<p class="dsc">${esc(desc)}</p>` : ''}
-    <div class="facts">${fact('첫 출시', x.launch ? `${esc(md(x.launch.date))} <small>${esc(ago(x.launch.date))}</small>` : '추적 이전')}${fact('가격 · 입력 / 출력', x.price ? `$${esc(x.price[2])} / $${esc(x.price[3])}` : '—')}${fact('컨텍스트', esc((x.flag && x.flag.ctx) || (x.launch && x.launch.facts && x.launch.facts.ctx) || ''))}${fact('이전 모델', esc((x.flag && x.flag.prev) || (x.launch && Array.isArray(x.launch.replaces) ? x.launch.replaces.join(', ') : '')))}${x.up ? fact('예정 변경', `${esc(md(x.up.date))} <small>${esc(x.up.title)}</small>`) : ''}</div>
+    <div class="facts">${fact('첫 출시', x.launch ? `${esc(md(x.launch.date))} <small>${esc(ago(x.launch.date))}</small>` : '추적 이전')}${fact('가격 · 입력 / 출력', x.price ? `$${esc(x.price[2])} / $${esc(x.price[3])}` : '—')}${fact('컨텍스트', esc((x.flag && x.flag.ctx) || (x.launch && x.launch.facts && x.launch.facts.ctx) || ''))}${fact('이전 모델', esc((x.flag && x.flag.prev) || (x.launch && Array.isArray(x.launch.replaces) ? x.launch.replaces.join(', ') : '')))}${fact('후속 모델', esc(x.succ ? x.succ + ' 출시됨 · 종료일 미정' : ''))}${x.up ? fact('예정 변경', `${esc(md(x.up.date))} <small>${esc(x.up.title)}</small>`) : ''}</div>
     <h4>기록</h4><ol>${x.evs.map(e => { const so = src(e.src); return `<li><span class="num d">${esc(e.date.replace(/-/g, '.'))}</span><span class="tg t-${e.type}">${esc(typeLabel(e))}</span><span class="t">${esc(e.title)}</span>${so ? extLink(so.url, '출처 ↗', 'lnk2') : ''}</li>`; }).join('')}</ol></div>`;
   if (dexFx) dexFx.set($('#dexd .art fmr-emblem'));
 }
@@ -769,15 +772,14 @@ const ro = new ResizeObserver(() => { syncNav(); if (view === 'dash') goSpot(spo
 
 /* ---------- boot / refresh ---------- */
 // only the current generation stays on the page: when a newer version of the same family (an element, sky body or
-// literary form) or a model announced as its successor (Helium succeeding Hydrogen) has launched, the older one's
-// records are history and leave the news and timelines, and so does a retirement notice for a model that never
-// launched here
+// literary form) has launched, the older one's records are history and leave the news and timelines, and so does a
+// retirement notice for a model that never launched here. A model announced as a successor's predecessor (Hydrogen,
+// once Helium is out) stays until its own retirement is announced
 function pruneOld(d) {
   const F = window.FMR_EMBLEM; if (!F) return d;
   const ver = n => parseFloat(F.versionOf(n)) || 0, newest = new Map(), launched = new Set();
   d.events.forEach(e => { if (e.type === 'launch') expand(e.model).forEach(n => { launched.add(n.toLowerCase()); const f = F.familyOf(n, e.vendor); if (f) newest.set(e.vendor + f, Math.max(newest.get(e.vendor + f) || 0, ver(n))); }); });
-  const replaced = new Set(d.events.filter(e => e.type === 'launch' && Array.isArray(e.replaces)).flatMap(e => e.replaces.map(n => e.vendor + n.toLowerCase())));
-  const current = (n, e) => { if (replaced.has(e.vendor + n.toLowerCase())) return false; const f = F.familyOf(n, e.vendor); return f ? ver(n) >= (newest.get(e.vendor + f) || 0) : e.type === 'launch' || launched.has(n.toLowerCase()); };
+  const current = (n, e) => { const f = F.familyOf(n, e.vendor); return f ? ver(n) >= (newest.get(e.vendor + f) || 0) : e.type === 'launch' || launched.has(n.toLowerCase()); };
   const gone = new Set(d.events.filter(e => e.type !== 'feature' && !expand(e.model).some(n => current(n, e))).map(e => e.id));
   d.events = d.events.filter(e => !gone.has(e.id)); d.upcoming = (d.upcoming || []).filter(u => !gone.has(u.src));
   return d;

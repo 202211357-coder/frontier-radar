@@ -632,9 +632,8 @@ def prune(data, today: str) -> list[str]:
     def keep(e):
         if e["date"] >= old:
             return True
-        if e["type"] == "launch":  # a model a newer launch succeeds (Hydrogen, once Helium is out) is history too
-            taken = {(x["vendor"], _parts(n)) for x in data["events"] if x["type"] == "launch" for n in x.get("replaces") or []}
-            return not superseded(data, e) and (e["vendor"], _parts(e["model"])) not in taken
+        if e["type"] == "launch":  # a lineup model stays, even once a successor is out (Hydrogen after Helium), until it retires
+            return not superseded(data, e)
         if e["type"] == "retire" or e.get("change") == "end":
             return due.get(e["id"], "") >= grace
         return False

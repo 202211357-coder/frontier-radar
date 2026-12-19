@@ -139,9 +139,13 @@ class Merge(unittest.TestCase):
         self.assertEqual([(e["type"], e["model"]) for e in added], [("retire", "Claude Opus 5.5")])
         self.assertEqual(d["upcoming"][0]["date"], "2027-03-01")
 
-    def test_successor_leaves_lineup_records(self):
+    def test_succeeded_model_stays_until_it_retires(self):  # Helium succeeds Hydrogen; Hydrogen has no shutdown date
         d = data(launch("Gemini 4 Hydrogen", "google", "2026-11-01"), launch("Gemini Helium", "google", "2026-12-18", replaces=["Gemini 4 Hydrogen"]))
-        self.assertIn("x-Gemini 4 Hydrogen", track.prune(d, "2026-12-19"))
+        self.assertEqual(track.prune(d, "2027-03-01"), [])
+
+    def test_newer_version_of_a_family_ages_out(self):
+        d = data(launch("Gemini 4 Neon", "google", "2026-10-01"), launch("Gemini 5 Neon", "google", "2026-12-18"))
+        self.assertEqual(track.prune(d, "2026-12-19"), ["x-Gemini 4 Neon"])
 
 
 class Collectors(unittest.TestCase):

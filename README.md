@@ -22,7 +22,7 @@ GitHub Actions (cron-job.org가 3시간마다 실행, GitHub 자체 예약은 12
 ### 추적 규칙 (`tracker/track.py`, 회귀 테스트 `tracker/test_track.py`)
 
 - **모델 이름:** 회사의 작명 규칙을 따릅니다. Gemini는 원소 이름(버전 숫자가 없어도: `Gemini Helium`), GPT는 하늘 단어(`GPT-6.4 Nova` 등 새 단어도), Claude는 문학 형식(`Claude Ode 1` 등 새 형식도)과 등급 이름(Opus·Sonnet·Haiku)입니다. `Gemini 앱`, `Claude Code`처럼 숫자도 원소도 없는 이름은 제품으로 봅니다.
-- **출시로 보는 문구:** Introducing, Meet, Announcing, Say hello to, … is here, … now available, generally available 등. 설정·가격 공지에 모델 이름이 나오는 것만으로는 출시로 세지 않고, 공지 제목에 나온 모델을 본문의 다른 모델보다 먼저 고릅니다. "Succeeding / successor to / replaces X"가 있으면 이전 모델로 저장합니다.
+- **출시로 보는 문구:** Introducing, Meet, Announcing, Say hello to, … is here, … now available, generally available 등. 설정·가격 공지에 모델 이름이 나오는 것만으로는 출시로 세지 않고, 공지 제목에 나온 모델을 본문의 다른 모델보다 먼저 고릅니다. "Succeeding / successor to / replaces X"가 있으면 이전 모델로 저장합니다. 후속 모델이 나와도 이전 모델은 종료일이 공지될 때까지 도감·비교에 남고 "후속 모델" 표시만 붙습니다(같은 계열의 새 버전, 예: Gemini 4 Neon → Gemini 5 Neon이 나오면 이전 버전은 빠집니다).
 - **퇴역 표:** 세 회사의 공식 deprecations 표를 행 단위로 읽습니다. 실제 종료일이 적힌 행만 퇴역 일정으로 받고("Not sooner than", "TBD"는 제외), 이 사이트 라인업에 있는 모델만 알립니다. 표에만 있고 출시 기록이 없는 새 모델은 출시 기록을 채웁니다.
 - **같은 소식 합치기:** 여러 출처에서 같은 모델의 같은 종류 소식(출시 / 기능 / 퇴역·변경)이 4일 안에 다시 보이면 하나로 합칩니다. 종류가 다르면(같은 날 가격 공지와 퇴역 공지) 따로 남깁니다.
 - **새 출처:** 출처를 추가하면 첫 실행에서 그 출처의 지난 항목은 조용히 기억만 하고 알리지 않습니다. 이후 새 항목부터 알립니다.
