@@ -153,7 +153,7 @@ class Alerts(unittest.TestCase):
         today = dt.date(2026, 12, 19)
         evs = [{"id": "a", "type": "feature", "date": "2026-12-09"}, {"id": "b", "type": "feature", "date": "2026-12-18"},
                {"id": "c", "type": "launch", "date": "2026-12-01"}, {"id": "d", "type": "retire", "date": "2026-12-02"}]
-        self.assertEqual([e["id"] for e in track.fresh(evs, today)], ["b", "c", "d"])
+        self.assertEqual([e["id"] for e in track.alert_worthy(evs, today)], ["b", "c", "d"])
 
 
 class Collectors(unittest.TestCase):

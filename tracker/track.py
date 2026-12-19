@@ -844,7 +844,7 @@ def notify_text(title, body, site_url):
         return False
 
 
-def fresh(added, today=None):
+def alert_worthy(added, today=None):
     """What is worth an alert now: every launch and retirement, and feature news from the last FRESH_DAYS days."""
     cut = ((today or dt.datetime.now(KST).date()) - dt.timedelta(days=FRESH_DAYS)).isoformat()
     return [e for e in added if e["type"] in ("launch", "retire") or e["date"] >= cut]
@@ -981,9 +981,9 @@ def main():
         return
     # alerts that no channel accepted last time go out with this run's
     pending = [e for e in data["events"] if e["id"] in set(state.get("pending") or []) and e["id"] not in {a["id"] for a in added}]
-    sent = notify(pending + fresh(added), site_url)
+    sent = notify(pending + alert_worthy(added), site_url)
     channels = any(os.environ.get(k) for k in ("NTFY_TOPIC", "TELEGRAM_BOT_TOKEN", "WEBHOOK_URL"))
-    state["pending"] = [e["id"] for e in pending + fresh(added)] if channels and (pending or added) and not sent else []
+    state["pending"] = [e["id"] for e in pending + alert_worthy(added)] if channels and (pending or added) and not sent else []
     if sick:
         notify_text("추적기 출처 확인 필요", "\n".join(sick) + "\n세 번 연속 실패하거나 비어 있었어요. 다음 성공 때까지 다시 알리지 않아요.", site_url)
     if added:
