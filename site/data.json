@@ -3605,7 +3605,7 @@
    7.5
   ]
  ],
- "checked": "2026-12-19 12:07 KST",
+ "checked": "2026-12-19 12:22 KST",
  "errors": [],
  "watch": [
   {
@@ -3706,6 +3706,51 @@
    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCP7jMXSY2xbc3KCAE0MHQ-A",
    "ok": true,
    "items": 15
+  },
+  {
+   "id": "openai-api",
+   "vendor": "openai",
+   "name": "OpenAI API 변경 기록",
+   "kind": "md",
+   "url": "https://developers.openai.com/api/docs/changelog.md",
+   "ok": true,
+   "items": 80
+  },
+  {
+   "id": "openai-life",
+   "vendor": "openai",
+   "name": "OpenAI 모델 지원 종료 표",
+   "kind": "lifecycle",
+   "url": "https://developers.openai.com/api/docs/deprecations.md",
+   "ok": true,
+   "items": 82
+  },
+  {
+   "id": "claude-life",
+   "vendor": "anthropic",
+   "name": "Claude 모델 지원 종료 표",
+   "kind": "lifecycle",
+   "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations.md",
+   "ok": true,
+   "items": 45
+  },
+  {
+   "id": "gemini-life",
+   "vendor": "google",
+   "name": "Gemini 모델 지원 종료 표",
+   "kind": "lifecycle",
+   "url": "https://aistudio.google.com/docs/deprecations.md",
+   "ok": true,
+   "items": 112
+  },
+  {
+   "id": "gemini-rn",
+   "vendor": "google",
+   "name": "Gemini 앱 릴리스 노트",
+   "kind": "notes",
+   "url": "https://gemini.google/release-notes/",
+   "ok": true,
+   "items": 178
   },
   {
    "id": "anthropic-news",
