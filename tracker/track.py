@@ -57,30 +57,53 @@ SOURCES = [
     {"id": "openai-yt", "name": "OpenAI YouTube", "vendor": "openai", "kind": "atom", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCXZCJLdBC09xxGZ6gcdrc6A"},
     {"id": "anthropic-yt", "name": "Anthropic YouTube", "vendor": "anthropic", "kind": "atom", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCrDwWp7EBBv4NwvScIpBDOA"},
     {"id": "deepmind-yt", "name": "Google DeepMind YouTube", "vendor": "google", "kind": "atom", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCP7jMXSY2xbc3KCAE0MHQ-A"},
+    # the OpenAI API changelog, read as the Markdown the docs site serves (".md")
+    {"id": "openai-api", "name": "OpenAI API 변경 기록", "vendor": "openai", "kind": "md", "url": "https://developers.openai.com/api/docs/changelog.md"},
+    # model lifecycle tables: a retirement date appearing for a lineup model, and a new model's row as a safety net
+    {"id": "openai-life", "name": "OpenAI 모델 지원 종료 표", "vendor": "openai", "kind": "lifecycle", "url": "https://developers.openai.com/api/docs/deprecations.md"},
+    {"id": "claude-life", "name": "Claude 모델 지원 종료 표", "vendor": "anthropic", "kind": "lifecycle", "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations.md"},
+    {"id": "gemini-life", "name": "Gemini 모델 지원 종료 표", "vendor": "google", "kind": "lifecycle", "url": "https://aistudio.google.com/docs/deprecations.md"},
+    # what changes in the Gemini app ("2026.12.15", a headline, then "What: ...")
+    {"id": "gemini-rn", "name": "Gemini 앱 릴리스 노트", "vendor": "google", "kind": "notes", "style": "what-heads", "product": "Gemini",
+     "url": "https://gemini.google/release-notes/"},
     # Anthropic has no news feed: watch article links on the news index
     {"id": "anthropic-news", "name": "Anthropic News", "vendor": "anthropic", "kind": "links", "url": "https://www.anthropic.com/news", "base": "https://www.anthropic.com"},
 ]
+# the sources read before the tracker remembered which sources it knows (state.json without "sources")
+LEGACY_SOURCES = ("gem-changelog", "claude-rn", "openai-rn", "openai-news", "google-ai", "deepmind", "chatgpt-rn", "claude-changelog",
+                  "openai-yt", "anthropic-yt", "deepmind-yt", "anthropic-news")
 MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December"
 DATE_RE = re.compile(rf"\b({MONTHS}) (\d{{1,2}}), (20\d\d)\b")
+SHORT = "Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec"
+ANY_DATE_RE = re.compile(rf"\b({MONTHS}|{SHORT})\.? (\d{{1,2}}), (20\d\d)\b")
+
+
+def any_iso(m: re.Match) -> str:
+    return dt.date(int(m.group(3)), [x[:3] for x in MONTHS.split("|")].index(m.group(1)[:3].title()) + 1, int(m.group(2))).isoformat()
 # Gemini tiers are named after chemical elements (Hydrogen, Helium, Carbon, Neon, Argon...), with or without a version
 ELEMENTS = ("Hydrogen|Helium|Lithium|Beryllium|Boron|Carbon|Nitrogen|Oxygen|Fluorine|Neon|Sodium|Magnesium|Aluminium|Aluminum|Silicon|"
             "Phosphorus|Sulfur|Chlorine|Argon|Potassium|Calcium|Scandium|Titanium|Vanadium|Chromium|Manganese|Iron|Cobalt|Nickel|Copper|"
             "Zinc|Gallium|Germanium|Arsenic|Selenium|Bromine|Krypton|Rubidium|Strontium|Yttrium|Zirconium|Niobium|Molybdenum|"
             "Technetium|Ruthenium|Rhodium|Palladium|Silver|Cadmium|Indium|Tin|Antimony|Tellurium|Iodine|Xenon")
+# OpenAI names tiers after sky bodies (Sol, Terra, Luna, Astra...), Anthropic after literary forms (Haiku, Sonnet, Opus...)
+SKY = "Sol|Helios|Terra|Gaia|Luna|Selene|Astra|Stella|Nova|Vega|Sirius|Polaris|Orion|Mars|Venus|Jupiter|Saturn|Mercury|Neptune|Comet|Aurora"
+LIT = "Opus|Sonnet|Haiku|Fable|Mythos|Ode|Elegy|Ballad|Villanelle|Tanka|Senryu|Saga|Epic|Legend|Parable|Tale|Myth|Magnum"
 NAME_RE = re.compile(
-    r"(GPT[-‑ ]?\d[\w.\-]*(?: (?:Astra|Sol|Terra|Luna|Cyber|Chat|Pro|mini|nano|Codex|Live|Rosalind)\b)*"
+    rf"(GPT[-‑ ]?\d[\w.\-]*(?: (?:{SKY}|Cyber|Chat|Pro|mini|nano|Codex|Live|Rosalind)\b)*"
     r"|gpt-[\w.\-]+|o\d(?:-[\w]+)?\b"
     rf"|Gemini(?: \d[\d.]*)?(?: (?:Pro|Flash|Flash-Lite|Ultra|{ELEMENTS}|Omni|Decision|Robotics|Nano)\b)+(?: [\d.]+)?(?: Flash)?"
     r"|gemini-[\w.\-]+|Gemma \d[\w.]*|Genie \d|Veo \d[\w.]*|Imagen \d[\w.]*|GPT Image [\d.]+"
-    r"|Claude (?:Opus|Sonnet|Haiku|Fable|Mythos) [\d.]+|claude-(?:opus|sonnet|haiku|fable|mythos)-[\d\-]+)", re.I)
-ACTION_RE = re.compile(r"introduc|launch|releas|now available|generally available|\bGA\b|preview|experimental|rolling out|new model"
+    rf"|Claude (?:{LIT}) \d[\d.]*|claude-(?:{LIT.lower()})-\d[\d\-]*|Claude \d[\d.]*(?: (?:{LIT})\b)?)", re.I)
+LAUNCH_WORDS = (r"\bintroduc(?:e|es|ed|ing)\b|launch|releas|now available|generally available|\bGA\b|preview|experimental|rolling out|new model"
+                r"|available (?:in|on|to)|\bmeet\b|announc|unveil|say hello|\b(?:is|are) here\b|\bdebut|available today|now live")
+ACTION_RE = re.compile(LAUNCH_WORDS + r"|introduc"
                        r"|deprecat|retir|sunset|shut ?down|discontinu|routes? to|routing|removal|removed", re.I)
 RETIRE_RE = re.compile(r"deprecat|retir|sunset|shut ?down|discontinu|routes? to|routing|removal|removed", re.I)
 # a launch has to be announced as one: a note that only changes settings of a model (e.g. "update each agent that sets
 # speed on Claude Opus 4.8") is not a new model
 # pricing notes ("introductory pricing ended", "standard pricing") are a change, not a launch
 PRICE_RE = re.compile(r"\bpric(?:e|es|ing)\b|\brate limits?\b|\bdiscount", re.I)
-LAUNCH_RE = re.compile(r"\bintroduc(?:e|es|ed|ing)\b|launch|releas|now available|generally available|\bGA\b|preview|experimental|rolling out|new model|available (?:in|on|to)", re.I)
+LAUNCH_RE = re.compile(LAUNCH_WORDS, re.I)
 # specialised variants and product features (decision, research, image, voice, video, world, security, chat tab...):
 # reported briefly as a feature, not as a new model
 FEATURE_RE = re.compile(r"\b(decision|rosalind|research|image|imagen|genie|omni|live|voice|audio|tts|realtime|transcribe|cyber"
@@ -171,6 +194,7 @@ def collect_dated(src):
 
 SHORT_MONTHS = "Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec"
 NOTE_DATE_RE = re.compile(rf"^((?:{MONTHS})|(?:{SHORT_MONTHS}))\.? (\d{{1,2}}), (20\d\d)\s*(.*)$")
+NOTE_DOT_RE = re.compile(r"^(20\d\d)\.(\d\d)\.(\d\d)$")  # Gemini app release notes: "2026.12.15"
 # Claude changelog tags: an entry for the apps names a Claude product; one only for the developer platform does not
 CLAUDE_APP_TAG = re.compile(r"\bClaude\b(?! Platform| Managed| API)|Claude Code|Claude Duet|Claude Science|Claude Tag|Artifacts|Voice|Claude Individual")
 
@@ -203,6 +227,11 @@ def collect_notes(src):
         cur = None
 
     for i, line in enumerate(lines):
+        d = NOTE_DOT_RE.match(line)
+        if d:
+            flush()
+            date = f"{d.group(1)}-{d.group(2)}-{d.group(3)}"
+            continue
         m = NOTE_DATE_RE.match(line)
         if m:
             mon = m.group(1)[:3].title()
@@ -216,6 +245,13 @@ def collect_notes(src):
         if date is None or line.startswith(("©", "View more", "Was this article helpful")):
             continue
         nxt = lines[i + 1] if i + 1 < len(lines) else ""
+        if src.get("style") == "what-heads":  # a headline is the line right above its "What:" line
+            if nxt.startswith("What:") and len(line) <= 160:
+                flush()
+                cur = {"date": date, "title": line, "body": []}
+            elif cur is not None and not line.startswith("Why:"):
+                cur["body"].append(re.sub(r"^What:\s*", "", line))
+            continue
         if (src.get("style") == "headings" and len(line) <= 90 and not re.search(r"[.!?:;,)]$", line)
                 and len(nxt) > len(line) and not NOTE_DATE_RE.match(nxt)):
             flush()
@@ -225,6 +261,101 @@ def collect_notes(src):
         if len(out) >= 120:
             break
     flush()
+    return out
+
+
+def collect_md(src):
+    """A changelog served as Markdown: "## December, 2026", then one "### Dec 18" section per entry, whose first line
+    is its tags ("Feature · Model: gpt-live-1.2 · API: ...") and the rest its text."""
+    out, year, date, buf = [], None, None, []
+
+    def flush():
+        if date and buf:
+            tags = buf[0] if re.match(r"^(Feature|Update|Deprecation|Fix|Change)\b", buf[0]) else ""
+            body = unmark(" ".join(buf[1:] if tags else buf)).strip()
+            if len(body) >= 25:
+                title = re.split(r"(?<=[.!?])\s", body, maxsplit=1)[0][:160]
+                out.append({"key": key_of(src["id"], date, body[:200]), "vendor": src["vendor"], "source": src["id"],
+                            "date": date, "title": title, "text": f"{title} {body[len(title):]} {tags}".strip()[:1500], "url": src["url"][:-3]})
+    for raw in get(src["url"]).text.splitlines():
+        line = raw.strip()
+        y = re.match(rf"^##\s+(?:{MONTHS}),?\s+(20\d\d)\s*$", line)
+        if y:
+            flush(); buf = []; date = None; year = y.group(1)
+            continue
+        h = re.match(rf"^###\s+({SHORT}|{MONTHS})\.?\s+(\d{{1,2}})\s*$", line)
+        if h and year:
+            flush(); buf = []
+            date = any_iso(re.match(r"(\w+) (\d+) (\d+)", f"{h.group(1)} {h.group(2)} {year}"))
+            continue
+        if line.startswith("#"):
+            flush(); buf = []; date = None
+            continue
+        if line and date:
+            buf.append(re.sub(r"^[-*]\s+", "", line))
+        if len(out) >= 80:
+            break
+    flush()
+    return out
+
+
+def pretty(model_id: str) -> str:
+    """An API id read as a name: claude-opus-5-5 -> Claude Opus 5.5, gemini-4-hydrogen -> Gemini 4 Hydrogen, gpt-6.2-sol -> GPT-6.2 Sol."""
+    n = re.sub(r"-(?:20\d{6}|\d{4}-\d\d-\d\d)$", "", model_id.strip("`").lower())
+    if n.startswith("gpt-"):
+        head, _, rest = n[4:].partition("-")
+        return "GPT-" + head + "".join(" " + w.title() for w in rest.split("-") if w)
+    n = re.sub(r"(\d)-(\d)", r"\1.\2", n)
+    return " ".join(w if re.match(r"\d", w) else w.title() for w in n.split("-"))
+
+
+def _cells(row: str) -> list[str]:
+    if row.lstrip().startswith("|"):
+        return [unmark(html_text(c)).strip() for c in row.strip().strip("|").split("|")]
+    return [unmark(html_text(c)).strip() for c in re.findall(r"(?is)<t[hd][^>]*>(.*?)</t[hd]>", row)]
+
+
+def collect_lifecycle(src):
+    """A model lifecycle (deprecations) table. Each row: the model, and its release date, state and retirement date where
+    the table has them. A row yields a retirement when it carries a real retirement date (not "not sooner than", "to be
+    announced", "no shutdown date"), and a release when it has a release date; a table with neither (Claude's) yields
+    each row as a model that exists, so a model whose launch no other source reported still shows up."""
+    page = get(src["url"]).text
+    rows = [r for r in page.splitlines() if r.strip().startswith("|")] + re.findall(r"(?is)<tr[^>]*>.*?</tr>", page)
+    out, head, today = [], [], dt.datetime.now(KST).date().isoformat()
+    for row in rows:
+        cells = _cells(row)
+        if not cells or all(re.fullmatch(r":?-+:?", c) for c in cells if c):
+            continue
+        raw = row  # backticks (ids) and digits (dates) survive in the raw row
+        if not re.search(r"`|\d", raw):  # a header row (no ids, no dates): remember what each column holds
+            head = [c.lower() for c in cells]
+            continue
+        ids = [i for c in cells[:2] for i in re.findall(r"(?<![\w.-])((?:gpt|gemini|claude)-[\w.\-]*\w|o\d(?:-[\w]+)?)(?![\w.-])", c, re.I)]
+        if not ids:  # a model outside the three families' naming (tts-1, whisper-1): not tracked
+            continue
+        col = lambda *words: next((i for i, h in enumerate(head) if any(w in h for w in words)), None)
+        def date_in(i):
+            if i is None or i >= len(cells) or re.search(r"not sooner|to be announced|tbd|no shutdown|n/a|tentative", cells[i], re.I):
+                return None
+            m = ANY_DATE_RE.search(cells[i])
+            return any_iso(m) if m else None
+        name, mid = pretty(ids[0]), ids[0]
+        state = cells[col("state", "status")] if col("state", "status") is not None and col("state", "status") < len(cells) else ""
+        repl = cells[col("replacement")] if col("replacement") is not None and col("replacement") < len(cells) else ""
+        rdate, out_date = date_in(col("release")), date_in(col("shutdown", "retire"))
+        base = {"vendor": src["vendor"], "source": src["id"], "url": src["url"][:-3], "lifecycle": True}
+        if out_date and not re.search(r"\bactive\b", state, re.I):
+            day = dt.date.fromisoformat(out_date)
+            text = (f"{name} ({mid}) is deprecated. Shutdown date: {day.strftime('%B')} {day.day}, {day.year}."
+                    + (f" Recommended replacement: {repl}." if repl and not ANY_DATE_RE.search(repl) else ""))
+            out.append({**base, "key": key_of(src["id"], mid, "retire", out_date), "date": today, "title": f"{name} deprecated", "text": text})
+        if rdate:
+            out.append({**base, "key": key_of(src["id"], mid, "release"), "date": rdate, "title": f"{name} released",
+                        "text": f"{name} ({mid}) released."})
+        elif col("release") is None and re.search(r"\bactive\b", state, re.I):
+            out.append({**base, "key": key_of(src["id"], mid, "row"), "date": today, "title": f"{name} released",
+                        "text": f"{name} ({mid}) is now available."})
     return out
 
 
@@ -275,7 +406,8 @@ def collect_links(src):
     return out
 
 
-COLLECT = {"dated": collect_dated, "rss": collect_rss, "links": collect_links, "notes": collect_notes, "atom": collect_atom}
+COLLECT = {"dated": collect_dated, "rss": collect_rss, "links": collect_links, "notes": collect_notes, "atom": collect_atom,
+           "md": collect_md, "lifecycle": collect_lifecycle}
 
 
 ELEMENT_MODEL_RE = re.compile(rf"(?:Gemini(?: \d[\d.]*)? |gemini-(?:[\d.]+-)?)(?:{ELEMENTS})\b", re.I)
@@ -566,16 +698,26 @@ def announcement_tables(data, cands, today: str) -> list[str]:
 
 def merge(data, cands):
     added = []
-    known = [(e["vendor"], norm(e["model"]), e["date"]) for e in data["events"]]
+    kind = lambda e: "retire" if e["type"] == "retire" or e.get("change") == "end" else "feature" if e["type"] == "feature" else "model"
+    known = [(e["vendor"], norm(e["model"]), e["date"], kind(e)) for e in data["events"]]
 
-    def dup(ev):  # same vendor, overlapping model name, within 4 days = same release seen from another source
+    def dup(ev):  # same vendor, same kind of record, overlapping model name, within 4 days = one release seen twice
         a = norm(ev["model"])
         d0 = dt.date.fromisoformat(ev["date"])
-        return any(v == ev["vendor"] and (a in b or b in a) and abs((dt.date.fromisoformat(d) - d0).days) <= 4
-                   for v, b, d in known if b)
+        return any(v == ev["vendor"] and k == kind(ev) and (a in b or b in a) and abs((dt.date.fromisoformat(d) - d0).days) <= 4
+                   for v, b, d, k in known if b)
+
+    def recorded(ev, kinds):  # any record of this model, of these kinds, at any date
+        want = [_parts(m) for m in expand(ev["model"])]
+        return any(e["vendor"] == ev["vendor"] and kind(e) in kinds and any(_parts(n) in want for n in expand(e["model"])) for e in data["events"])
     ids = {e["id"] for e in data["events"]}
     for c in sorted(cands, key=lambda x: x["date"]):
         ev = to_event(c)
+        if c.get("lifecycle"):  # a table row only fills what the announcements missed
+            if ev["type"] == "feature" or (ev["type"] == "launch" and recorded(ev, ("model", "feature", "retire"))):
+                continue
+            if ev["type"] == "retire" and (recorded(ev, ("retire",)) or not launched_here(data, ev)):
+                continue
         if ev["type"] == "launch":
             rep_ = successor_of(data, ev, unmark(c["title"] + " " + c["text"]))
             if rep_:
@@ -608,10 +750,10 @@ def merge(data, cands):
         ev.pop("url")
         data["events"].append(ev)
         ids.add(ev["id"])
-        known.append((ev["vendor"], norm(ev["model"]), ev["date"]))
+        known.append((ev["vendor"], norm(ev["model"]), ev["date"], kind(ev)))
         added.append(ev)
         if ev["type"] == "retire" or ev.get("change") == "end":  # a dated deadline in a retirement notice becomes an upcoming item
-            for d in sorted({iso(m) for m in DATE_RE.finditer(c["text"]) if iso(m) > c["date"]})[:2]:
+            for d in sorted({any_iso(m) for m in ANY_DATE_RE.finditer(c["text"]) if any_iso(m) > c["date"]})[:2]:
                 data["upcoming"].append({"date": d, "vendor": ev["vendor"], "title": f"{ev['model']} 변경 적용",
                                          "detail": ev["summary"][:80], "src": ev["src"]})
     return added
@@ -688,6 +830,19 @@ def compose(added):
     return title, "\n".join(lines), not models
 
 
+def notify_text(title, body, site_url):
+    """A plain low-priority message on ntfy (source health); other channels are left out of these."""
+    if not os.environ.get("NTFY_TOPIC"):
+        return False
+    server = os.environ.get("NTFY_SERVER", "https://ntfy.sh").rstrip("/")
+    try:
+        return requests.post(f"{server}/{os.environ['NTFY_TOPIC']}", data=body.encode(),
+                             headers={"Title": title.encode(), "Click": site_url, "Tags": "warning", "Priority": "low"}, timeout=20).ok
+    except Exception as e:  # noqa: BLE001
+        print(f"[warn] ntfy: {e}", file=sys.stderr)
+        return False
+
+
 def notify(added, site_url, test=False):
     """Send alerts; return the names of channels that accepted the message."""
     sent = []
@@ -739,6 +894,8 @@ def main():
         return
     state = json.loads(STATE.read_text()) if STATE.exists() else {"seen": []}
     seen = set(state["seen"])
+    known_sources = set(state.get("sources") or [])
+    health = state.get("health") or {}
     bootstrap = args.bootstrap or not STATE.exists()
 
     cands, errors, watch = [], [], []
@@ -758,6 +915,13 @@ def main():
                 else:
                     time.sleep(5 * attempt)
         watch.append(row)
+    # a source added to SOURCES since the last run: what it lists now is its past, remembered without news
+    if "sources" not in state:  # state written before sources were remembered: these were already being read
+        known_sources = set(LEGACY_SOURCES)
+    quiet = {r["id"] for r in watch if r.get("ok") and r["id"] not in known_sources}
+    if quiet:
+        print(f"new source(s), remembered quietly: {', '.join(sorted(quiet))}")
+        seen |= {c["key"] for c in cands if c["source"] in quiet}
     fresh = [c for c in cands if c["key"] not in seen]
     rel = [c for c in fresh if relevant(c)]
     print(f"collected {len(cands)} items, {len(fresh)} unseen, {len(rel)} model-related; errors: {errors or 'none'}")
@@ -792,17 +956,37 @@ def main():
     data["errors"] = errors
     data["watch"] = watch
 
+    # a source that failed or came back empty three runs in a row (about nine hours) is reported once
+    sick = []
+    for r in watch:
+        h = health.get(r["id"], {"bad": 0, "told": False})
+        if r.get("ok") and r.get("items"):
+            h = {"bad": 0, "told": False}
+        else:
+            h["bad"] += 1
+            if h["bad"] >= 3 and not h["told"]:
+                sick.append(f"• {r['name']}: {r.get('error') or '항목 0개 (페이지 구조가 바뀌었을 수 있어요)'}")
+                h["told"] = True
+        health[r["id"]] = h
+
     if args.dry_run:
-        print("dry run: nothing written")
+        print("dry run: nothing written" + (f"; would report sources: {sick}" if sick else ""))
         return
-    sent = notify(added, site_url)
+    # alerts that no channel accepted last time go out with this run's
+    pending = [e for e in data["events"] if e["id"] in set(state.get("pending") or []) and e["id"] not in {a["id"] for a in added}]
+    sent = notify(pending + added, site_url)
+    channels = any(os.environ.get(k) for k in ("NTFY_TOPIC", "TELEGRAM_BOT_TOKEN", "WEBHOOK_URL"))
+    state["pending"] = [e["id"] for e in pending + added] if channels and (pending or added) and not sent else []
+    if sick:
+        notify_text("추적기 출처 확인 필요", "\n".join(sick) + "\n세 번 연속 실패하거나 비어 있었어요. 다음 성공 때까지 다시 알리지 않아요.", site_url)
     if added:
         data.setdefault("alerts", []).insert(0, {"at": data["checked"], "count": len(added), "channels": sent,
                                                  "items": [e["id"] for e in added][:20]})
         data["alerts"] = data["alerts"][:100]
     (SITE / "data.json").write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
     write_feed(data, site_url)
-    STATE.write_text(json.dumps({"seen": sorted(seen | {c["key"] for c in cands})}, indent=0))
+    STATE.write_text(json.dumps({"seen": sorted(seen | {c["key"] for c in cands}), "sources": sorted(known_sources | {r["id"] for r in watch if r.get("ok")}),
+                                 "health": health, "pending": state.get("pending") or []}, indent=0))
     if bootstrap:
         print(f"bootstrap: remembered {len(cands)} items; next runs report only new ones")
 

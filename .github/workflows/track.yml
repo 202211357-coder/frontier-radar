@@ -39,6 +39,10 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r tracker/requirements.txt
+      # how the tracker reads announcements; if a change breaks it, the run fails before writing anything and the
+      # failure alert says so
+      - name: Test the tracker's rules
+        run: python -m unittest discover -s tracker
       - name: Check official sources
         env:
           SITE_URL: ${{ vars.SITE_URL }}

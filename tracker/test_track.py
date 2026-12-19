@@ -1,0 +1,192 @@
+"""Regression tests for the tracker's reading of official announcements. No network.
+
+Each case is a headline the companies have used, or will plausibly use, and what the site must make of it.
+Run: python -m unittest discover -s tracker -v
+"""
+from __future__ import annotations
+
+import datetime as dt
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import track  # noqa: E402
+import translate  # noqa: E402
+
+
+def cand(title, text="", source="openai-news", vendor="openai", date=None, **kw):
+    text = text or title
+    return {"key": track.key_of(source, title), "vendor": vendor, "source": source, "date": date or "2026-12-18",
+            "title": title, "text": f"{title}. {text}" if text != title else title, "url": "https://openai.com/index/x/", **kw}
+
+
+def ev(c):
+    return track.to_event(c)
+
+
+def data(*events):
+    return {"events": list(events), "sources": {}, "upcoming": [], "benchTables": []}
+
+
+def launch(model, vendor, date="2026-11-18", **kw):
+    return {"id": f"x-{model}", "date": date, "vendor": vendor, "type": "launch", "model": model, "title": model, "summary": "", **kw}
+
+
+class Names(unittest.TestCase):
+    def test_naming_families(self):
+        for text, name in [("Introducing GPT-6.4 Nova", "GPT-6.4 Nova"), ("GPT-6.2 Sol", "GPT-6.2 Sol"), ("gpt-6.3-astra", "gpt-6.3-astra"),
+                           ("Meet Gemini Lithium", "Gemini Lithium"), ("Gemini 5 Neon", "Gemini 5 Neon"), ("gemini-helium", "gemini-helium"),
+                           ("Claude Opus 6", "Claude Opus 6"), ("Claude Ode 1 is here", "Claude Ode 1"), ("claude-haiku-5-5", "claude-haiku-5-5")]:
+            self.assertEqual(track.NAME_RE.search(text).group(0), name, text)
+
+    def test_products_are_not_models(self):
+        for t in ["Gemini app gets a new look", "Gemini Notebook is here", "Claude Code is now available on Windows", "ChatGPT for Mac"]:
+            self.assertFalse(track._model_in(t), t)
+
+    def test_pretty_ids(self):
+        self.assertEqual(track.pretty("claude-opus-5-5"), "Claude Opus 5.5")
+        self.assertEqual(track.pretty("claude-opus-4-5-20251101"), "Claude Opus 4.5")
+        self.assertEqual(track.pretty("gemini-4-hydrogen"), "Gemini 4 Hydrogen")
+        self.assertEqual(track.pretty("gpt-6.2-sol"), "GPT-6.2 Sol")
+        self.assertEqual(track.pretty("`gemini-helium`"), "Gemini Helium")
+
+
+class Launches(unittest.TestCase):
+    def check(self, c, typ, model=None):
+        self.assertTrue(track.relevant(c), c["title"])
+        e = ev(c)
+        self.assertEqual(e["type"], typ, c["title"])
+        if model:
+            self.assertEqual(e["model"], model, c["title"])
+        return e
+
+    def test_launch_wordings(self):
+        self.check(cand("Introducing GPT-6.4 Nova"), "launch", "GPT-6.4 Nova")
+        self.check(cand("Meet Gemini Lithium", source="deepmind", vendor="google"), "launch", "Gemini Lithium")
+        self.check(cand("Say hello to Claude Opus 6", source="anthropic-news", vendor="anthropic"), "launch", "Claude Opus 6")
+        self.check(cand("Claude Sonnet 6 is here", source="anthropic-yt", vendor="anthropic"), "launch", "Claude Sonnet 6")
+        self.check(cand("Announcing Gemini 5 Neon", source="google-ai", vendor="google"), "launch", "Gemini 5 Neon")
+
+    def test_headline_model_wins(self):  # the Helium GA note names Hydrogen in its text
+        c = cand("Gemini Helium (gemini-helium) generally available (GA):", "Released Gemini Helium on both tiers. Succeeding gemini-4-hydrogen, Helium is fast.",
+                 source="gem-changelog", vendor="google")
+        e = self.check(c, "launch", "Gemini Helium")
+        d = data(launch("Gemini 4 Hydrogen", "google"))
+        self.assertEqual(track.successor_of(d, e, c["text"]), ["Gemini 4 Hydrogen"])
+
+    def test_not_launches(self):
+        # a settings note about an existing model
+        self.assertEqual(ev(cand("Update each agent that sets speed on Claude Opus 4.8", source="claude-rn", vendor="anthropic"))["type"], "other")
+        # a price note
+        self.assertEqual(ev(cand("Introductory pricing for Gemini 4 Carbon ended", "The introductory pricing period for Gemini 4 Carbon ended on November 30.",
+                                 source="gem-changelog", vendor="google"))["type"], "update")
+        # customer stories in news feeds
+        self.assertFalse(track.relevant(cand("How Acme uses GPT-6.2 Sol to answer customers")))
+
+    def test_specialised_models_are_features(self):
+        for c in [cand("Gemini Nano Banana 3 generally available", "Released for image generation and editing.", source="gem-changelog", vendor="google"),
+                  cand("Introducing GPT-6.4 Codex"), cand("gpt-live-1.2 is now available", source="openai-api")]:
+            self.assertEqual(ev(c)["type"], "feature", c["title"])
+
+    def test_retirements(self):
+        e = ev(cand("gemini-4-argon is deprecated", "API requests route to gemini-4-carbon from December 15, 2026.", source="gem-changelog", vendor="google"))
+        self.assertEqual(e["type"], "retire")
+
+
+class AppNews(unittest.TestCase):
+    def test_app_headlines(self):
+        c = cand("Skydive in ChatGPT for Mac", "Skydive lets ChatGPT show you how.", source="chatgpt-rn", app="ChatGPT")
+        self.assertTrue(track.relevant(c))
+        self.assertEqual(ev(c)["type"], "feature")
+
+    def test_product_news_without_a_model(self):
+        c = cand("Bringing dots to more people in ChatGPT")
+        self.assertTrue(track.relevant(c))
+        self.assertEqual(ev(c)["type"], "feature")
+
+    def test_skipped_products(self):
+        for t in ["Claude for Excel adds charts", "Cowork usage tags", "Request full Microsoft 365 files"]:
+            self.assertFalse(track.relevant(cand(t, source="claude-changelog", vendor="anthropic", app="Claude")), t)
+
+
+class Merge(unittest.TestCase):
+    def test_kinds_do_not_swallow_each_other(self):  # a price note and a retirement of one model, the same day
+        d = data(launch("Gemini 4 Argon", "google", "2026-10-01"))
+        cs = [cand("Introductory pricing for Gemini 4 Argon ended", source="gem-changelog", vendor="google", date="2026-12-01"),
+              cand("gemini-4-argon is deprecated", "Requests route to gemini-4-carbon from December 15, 2026.", source="gem-changelog", vendor="google", date="2026-12-01")]
+        added = track.merge(d, cs)
+        self.assertEqual(sorted(e["type"] for e in added), ["retire", "update"])
+        self.assertEqual(d["upcoming"][0]["date"], "2026-12-15")
+
+    def test_same_launch_twice_is_one(self):
+        d = data()
+        added = track.merge(d, [cand("Introducing Gemini Helium", source="deepmind", vendor="google"),
+                                cand("Gemini Helium (gemini-helium) generally available (GA):", "Released Gemini Helium.", source="gem-changelog", vendor="google")])
+        self.assertEqual([e["type"] for e in added], ["launch"])
+
+    def test_lifecycle_row_fills_a_gap_only(self):
+        row = cand("Gemini Lithium released", "Gemini Lithium (gemini-lithium) released.", source="gemini-life", vendor="google", lifecycle=True)
+        self.assertEqual([e["model"] for e in track.merge(data(), [row])], ["Gemini Lithium"])
+        self.assertEqual(track.merge(data(launch("Gemini Lithium", "google", "2026-12-10")), [row]), [])
+
+    def test_lifecycle_retirement_of_a_lineup_model_only(self):
+        txt = "{n} ({i}) is deprecated. Shutdown date: March 1, 2027."
+        row = cand("Claude Opus 5.5 deprecated", txt.format(n="Claude Opus 5.5", i="claude-opus-5-5"), source="claude-life", vendor="anthropic", lifecycle=True)
+        old = cand("Claude Opus 4.5 deprecated", txt.format(n="Claude Opus 4.5", i="claude-opus-4-5"), source="claude-life", vendor="anthropic", lifecycle=True)
+        d = data(launch("Claude Opus 5.5", "anthropic"))
+        added = track.merge(d, [row, old])
+        self.assertEqual([(e["type"], e["model"]) for e in added], [("retire", "Claude Opus 5.5")])
+        self.assertEqual(d["upcoming"][0]["date"], "2027-03-01")
+
+    def test_successor_leaves_lineup_records(self):
+        d = data(launch("Gemini 4 Hydrogen", "google", "2026-11-01"), launch("Gemini Helium", "google", "2026-12-18", replaces=["Gemini 4 Hydrogen"]))
+        self.assertIn("x-Gemini 4 Hydrogen", track.prune(d, "2026-12-19"))
+
+
+class Collectors(unittest.TestCase):
+    def fake(self, body):
+        class R:
+            text = body
+        track_get = track.get
+        track.get = lambda url, **kw: R()
+        self.addCleanup(setattr, track, "get", track_get)
+
+    def test_markdown_changelog(self):
+        self.fake("# Changelog\n\n## December, 2026\n\n### Dec 18\n\nFeature · Model: gpt-6.4-nova · API: v1/responses\n\n"
+                  "[GPT-6.4 Nova](https://x) is available in the Responses API for coding.\n\n### Dec 15\n\nUpdate\n\nReleased OpenAI Java SDK 5.0 with fixes.\n")
+        got = track.collect_md({"id": "openai-api", "vendor": "openai", "url": "https://developers.openai.com/api/docs/changelog.md"})
+        self.assertEqual([(c["date"], c["title"][:24]) for c in got], [("2026-12-18", "GPT-6.4 Nova is availabl"), ("2026-12-15", "Released OpenAI Java SDK")])
+        self.assertEqual(ev(got[0])["type"], "launch")
+        self.assertFalse(track.relevant(got[1]))
+
+    def test_lifecycle_tables(self):
+        self.fake("| API model name | Current state | Deprecated | Tentative retirement date |\n| :-- | :-- | :-- | :-- |\n"
+                  "| claude-opus-6 | Active | N/A | Not sooner than December 1, 2027 |\n"
+                  "| claude-opus-5-5 | Deprecated | December 1, 2026 | March 1, 2027 |\n"
+                  "| Shutdown date | Affected model | Status |\n| --- | --- | --- |\n| **Jan 6, 2027** | `tts-1` | Deprecated |\n")
+        got = track.collect_lifecycle({"id": "claude-life", "vendor": "anthropic", "url": "https://platform.claude.com/x.md"})
+        self.assertEqual(sorted(c["title"] for c in got), ["Claude Opus 5.5 deprecated", "Claude Opus 6 released"])
+        self.assertIn("March 1, 2027", next(c for c in got if "deprecated" in c["title"])["text"])
+
+    def test_gemini_app_notes(self):
+        self.fake("<p>Release Notes</p><p>2026.12.15</p><p>Try computer use in the Gemini app for Mac</p><p>What: Offload desktop chores.</p>"
+                  "<p>Rolling out in English.</p><p>Why: Work spans apps.</p><p>2026.12.14</p><p>Meet the new Gemini agent</p><p>What: One conversation.</p>")
+        got = track.collect_notes({"id": "gemini-rn", "vendor": "google", "style": "what-heads", "product": "Gemini", "url": "https://gemini.google/release-notes/"})
+        self.assertEqual([(c["date"], c["title"]) for c in got], [("2026-12-15", "Try computer use in the Gemini app for Mac"), ("2026-12-14", "Meet the new Gemini agent")])
+        self.assertNotIn("Why", got[0]["text"])
+
+
+class Translation(unittest.TestCase):
+    def test_names_are_kept(self):
+        q, names = translate._protect("Your dot on Apple Watch. Use gemini-4-argon with Claude Code in VS Code.", ("dot",))
+        self.assertEqual(names, ["dot", "Apple Watch", "gemini-4-argon", "Claude Code", "VS Code"])
+        self.assertNotIn("Apple", q)
+
+    def test_particles(self):
+        self.assertEqual([n + translate._josa(n, p) for n, p in [("Mac", "를"), ("Claude", "을"), ("dot", "가"), ("Claude Code", "으로")]],
+                         ["Mac을", "Claude를", "dot이", "Claude Code로"])
+
+
+if __name__ == "__main__":
+    unittest.main()

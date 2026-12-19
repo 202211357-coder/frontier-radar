@@ -239,7 +239,8 @@ HEAD_RULES = [
     (rf"^{_X} (?:is|are) now in one place$", "{x} 한곳으로 통합"),
     (rf"^{_X} (?:is|are) (?:now )?(?:retired|retiring|being retired|deprecated)(?: (?:in|from) (?P<y>.+))?$", "{x} 종료"),
     (rf"^(?:Retiring|Sunsetting) {_X}$", "{x} 종료"),
-    (r"^(?:Introducing|Meet|Announcing) (?P<x>.+)$", "{x} 공개"),
+    # only a name: "Meet Skydive", not "Meet the new Gemini agent: personal, proactive, ..." (a sentence the rules can't say)
+    (r"^(?:Introducing|Meet|Announcing) (?P<x>(?!the\b|a\b|an\b|our\b)(?-i:[A-Z0-9])[^:,;]{0,50})$", "{x} 공개"),
     (rf"^{_X} now supports (?P<y>.+)$", "{x}, {y} 지원"),
     (r"^(?:Updated|Improved) (?P<x>.+?) in (?P<y>.+)$", "{y}의 {x} 개선"),
     (rf"^(?:Updated|Improved) {_X}$", "{x} 개선"),
