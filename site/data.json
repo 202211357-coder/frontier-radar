@@ -440,19 +440,6 @@
    "plain": "Gemini 4 Carbon에 가까운 추론 능력을 작업당 약 32% 낮은 비용으로 쓰는 모델이에요. 100만 토큰 문맥으로 긴 코드와 문서를 한 번에 다루고, Gemini 앱에서는 3.1 Pro를 대신해요."
   },
   {
-   "id": "g-hydrogen",
-   "date": "2026-11-12",
-   "vendor": "google",
-   "type": "launch",
-   "model": "Gemini 4 Hydrogen",
-   "title": "Gemini 4 Hydrogen GA",
-   "summary": "빠른 일상용 모델. xhigh thinking 추가, Antigravity 기본 모델.",
-   "price": "$1.50 / $7.50",
-   "status": "verified",
-   "src": "gemCL",
-   "plain": "Gemini 4 가운데 빠르고 저렴한 일상용 모델이에요. Antigravity 에이전트의 기본 모델로 쓰여요."
-  },
-  {
    "id": "g-carbon",
    "date": "2026-11-10",
    "vendor": "google",
@@ -3618,7 +3605,7 @@
    7.5
   ]
  ],
- "checked": "2026-12-19 09:07 KST",
+ "checked": "2026-12-19 12:07 KST",
  "errors": [],
  "watch": [
   {
