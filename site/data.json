@@ -414,6 +414,18 @@
   "a-transfer-files-with-connectors-1218": {
    "title": "Transfer files with connectors",
    "url": "https://claude.com/changelog"
+  },
+  "a-claude-tag-now-supports-read-only-github-1207": {
+   "title": "Claude Tag now supports read-only GitHub access",
+   "url": "https://claude.com/changelog"
+  },
+  "a-plugins-api-is-now-generally-available-1214": {
+   "title": "Plugins API is now generally available",
+   "url": "https://claude.com/changelog"
+  },
+  "a-skills-from-mcp-servers-are-now-generall-1218": {
+   "title": "Skills from MCP servers are now generally available",
+   "url": "https://claude.com/changelog"
   }
  },
  "events": [
@@ -2397,6 +2409,69 @@
     "body": "이제 정식 출시되었으며 Claude에 지원되는 연결된 앱으로 파일을 보내고 해당 앱의 파일을 저장하도록 요청할 수 있습니다.",
     "title": "커넥터를 사용하여 파일 전송"
    }
+  },
+  {
+   "id": "a-claude-tag-now-supports-read-only-github-1207",
+   "date": "2026-12-07",
+   "vendor": "anthropic",
+   "type": "feature",
+   "change": "add",
+   "app": "Claude",
+   "model": "Claude Tag now supports read-only GitHub access",
+   "title": "Claude 업데이트 · Claude Tag, read-only GitHub access 지원",
+   "summary": "Anthropic이 Claude 변경 기록에 올린 소식이에요. 대상 요금제는 Team, Enterprise예요.",
+   "status": "auto",
+   "src": "a-claude-tag-now-supports-read-only-github-1207",
+   "orig": {
+    "title": "Claude Tag now supports read-only GitHub access",
+    "summary": "Claude Tag now supports read-only GitHub access. Admins on Team and Enterprise plans can now let people in Slack ask Claude about a GitHub repository without letting Claude change it. Admin controls Claude Claude Tag +4 Products Claude Claude Code Claude Cowork Claude Duet"
+   },
+   "plainAuto": true,
+   "ko": {
+    "body": "Team 및 Enterprise 계획의 관리자는 이제 Slack의 사람들이 Claude가 GitHub 저장소를 변경하도록 허용하지 않고 Claude에게 GitHub 저장소에 대해 질문하도록 할 수 있습니다."
+   }
+  },
+  {
+   "id": "a-plugins-api-is-now-generally-available-1214",
+   "date": "2026-12-14",
+   "vendor": "anthropic",
+   "type": "feature",
+   "change": "add",
+   "app": "Claude",
+   "model": "Plugins API is now generally available",
+   "title": "Claude 업데이트 · Plugins API 정식 출시",
+   "summary": "Anthropic이 Claude 변경 기록에 올린 소식이에요.",
+   "status": "auto",
+   "src": "a-plugins-api-is-now-generally-available-1214",
+   "orig": {
+    "title": "Plugins API is now generally available",
+    "summary": "Plugins API is now generally available. Claude Enterprise admins can now manage their organization's plugins from their own tools and release pipelines with the generally available Plugins API. Generally available Admin controls Plugins +3 Products Claude Claude Code Claude Cowork Claude Duet"
+   },
+   "plainAuto": true,
+   "ko": {
+    "body": "Claude Enterprise 관리자는 이제 일반적으로 사용 가능한 Plugins API를 사용하여 자체 도구 및 릴리스 파이프라인에서 조직의 플러그인을 관리할 수 있습니다."
+   }
+  },
+  {
+   "id": "a-skills-from-mcp-servers-are-now-generall-1218",
+   "date": "2026-12-18",
+   "vendor": "anthropic",
+   "type": "feature",
+   "change": "add",
+   "app": "Claude",
+   "model": "Skills from MCP servers are now generally available",
+   "title": "Claude 업데이트 · Skills from MCP servers 정식 출시",
+   "summary": "Anthropic이 Claude 변경 기록에 올린 소식이에요. 대상 요금제는 Pro, Max예요.",
+   "status": "auto",
+   "src": "a-skills-from-mcp-servers-are-now-generall-1218",
+   "orig": {
+    "title": "Skills from MCP servers are now generally available",
+    "summary": "Skills from MCP servers are now generally available. Skills that MCP servers deliver alongside their tools are now generally available, on by default for Pro, Max, and Ultra plans."
+   },
+   "plainAuto": true,
+   "ko": {
+    "body": "MCP servers가 도구와 함께 제공하는 Skills는 이제 Pro, Max 및 Ultra 계획에 대해 기본적으로 일반 공급됩니다."
+   }
   }
  ],
  "upcoming": [],
@@ -3657,7 +3732,7 @@
    7.5
   ]
  ],
- "checked": "2026-12-20 02:16 KST",
+ "checked": "2026-12-20 03:07 KST",
  "errors": [],
  "watch": [
   {
@@ -3730,7 +3805,7 @@
    "kind": "notes",
    "url": "https://claude.com/changelog",
    "ok": true,
-   "items": 51
+   "items": 52
   },
   {
    "id": "openai-yt",
@@ -3815,6 +3890,18 @@
   }
  ],
  "alerts": [
+  {
+   "at": "2026-12-20 03:07 KST",
+   "count": 3,
+   "channels": [
+    "ntfy"
+   ],
+   "items": [
+    "a-claude-tag-now-supports-read-only-github-1207",
+    "a-plugins-api-is-now-generally-available-1214",
+    "a-skills-from-mcp-servers-are-now-generall-1218"
+   ]
+  },
   {
    "at": "2026-12-19 14:44 KST",
    "count": 3,
