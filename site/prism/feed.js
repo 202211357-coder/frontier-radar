@@ -3,7 +3,7 @@ import {currentEvents, expandModels} from './model-versions.js';
 const officialHosts = {
   google: new Set(['blog.google', 'deepmind.google', 'aistudio.google.com', 'ai.google.dev']),
   openai: new Set(['openai.com', 'help.openai.com', 'platform.openai.com']),
-  anthropic: new Set(['www.anthropic.com', 'anthropic.com', 'platform.claude.com', 'docs.anthropic.com'])
+  anthropic: new Set(['www.anthropic.com', 'anthropic.com', 'claude.com', 'platform.claude.com', 'docs.anthropic.com'])
 };
 
 export const sourceLabels = {

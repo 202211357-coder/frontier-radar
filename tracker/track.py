@@ -353,7 +353,8 @@ def collect_lifecycle(src):
             day = dt.date.fromisoformat(out_date)
             text = (f"{name} ({mid}) is deprecated. Shutdown date: {day.strftime('%B')} {day.day}, {day.year}."
                     + (f" Recommended replacement: {repl}." if repl and not ANY_DATE_RE.search(repl) else ""))
-            out.append({**base, "key": key_of(src["id"], mid, "retire", out_date), "date": today, "title": f"{name} deprecated", "text": text})
+            out.append({**base, "key": key_of(src["id"], mid, "retire", out_date), "date": today,
+                        "row": key_of(src["id"], mid), "due": out_date, "title": f"{name} deprecated", "text": text})
         if rdate:
             out.append({**base, "key": key_of(src["id"], mid, "release"), "date": rdate, "title": f"{name} released",
                         "text": f"{name} ({mid}) released."})
@@ -486,9 +487,11 @@ def relevant(c) -> bool:
         return True
     if c["source"] in FEED_IDS:
         # news feeds carry customer stories that mention models: the title itself must announce something
-        return bool(_model_in(c["title"]) and ACTION_RE.search(c["title"])) or product_news(c)
+        title = c["title"]
+        price_note = PRICE_RE.search(title) and not STORY_RE.search(title)
+        return bool(_model_in(title) and (ACTION_RE.search(title) or price_note)) or product_news(c)
     head = c["title"] + " " + c["text"][:400]
-    return bool(_model_in(head) and ACTION_RE.search(head))
+    return bool(_model_in(head) and (ACTION_RE.search(head) or PRICE_RE.search(c["title"])))
 
 
 def norm(model: str) -> str:
@@ -605,13 +608,14 @@ def _parts(n: str) -> frozenset:  # name parts, with API ids read as names: clau
     return frozenset(re.findall(r"[a-z]+|\d+(?:\.\d+)?", n))
 
 
-def superseded(data, ev) -> bool:
+def superseded(data, ev, *, ignore_same_day=False) -> bool:
     """A 'launch' of a version older than one already on the site (Opus 4.8 while Opus 5.5 is here) is old news."""
     def split(n):
         p = _parts(n)
         nums = [tuple(int(y) for y in x.split(".")) for x in p if re.fullmatch(r"\d+(?:\.\d+)?", x)]
         return frozenset(x for x in p if not re.fullmatch(r"[\d.]+", x)), (max(nums) if nums else None)
-    have = [split(n) for e in data["events"] if e["vendor"] == ev["vendor"] and e["type"] == "launch" for n in expand(e["model"])]
+    have = [split(n) for e in data["events"] if e["vendor"] == ev["vendor"] and e["type"] == "launch"
+            and not (ignore_same_day and e["date"] == ev["date"]) for n in expand(e["model"])]
     for n in expand(ev["model"]):
         words, v = split(n)
         if v is None or len(words) < 1 or not any(w == words and hv is not None and hv > v for w, hv in have):
@@ -651,6 +655,14 @@ def prune(data, today: str) -> list[str]:
     gone = [e["id"] for e in data["events"] if not keep(e)]
     if gone:
         g = set(gone)
+        # A notice expires, but a launch can stay indefinitely. A shared launch may lose just one model.
+        retired = {(e["vendor"], _parts(n)) for e in data["events"] if e["id"] in g and e["type"] == "retire"
+                   for n in expand(e["model"])}
+        for e in data["events"]:
+            if e["type"] == "launch":
+                names = [n for n in expand(e["model"]) if (e["vendor"], _parts(n)) in retired]
+                if names:
+                    e["retiredModels"] = sorted(set(e.get("retiredModels", [])) | set(names))
         data["events"] = [e for e in data["events"] if e["id"] not in g]
         for k in g:  # a source entry made for that record alone goes with it
             data["sources"].pop(k, None)
@@ -706,50 +718,95 @@ def announcement_tables(data, cands, today: str) -> list[str]:
     return added
 
 
+def retirement_dates(c):
+    if c.get("due"):  # a lifecycle table provides an explicit shutdown date, including today
+        return [c["due"]]
+    # "Moved from A to B" replaces A, even when B is earlier.
+    text = c["text"]
+    matches = list(ANY_DATE_RE.finditer(text))
+    for old, new in zip(matches, matches[1:]):
+        if re.search(r"\bfrom\s*$", text[:old.start()], re.I) and text[old.end():new.start()].strip().lower() == "to":
+            if any_iso(new):
+                return [any_iso(new)]
+    dates = {any_iso(m) for m in matches}
+    return sorted(d for d in dates if d > c["date"])[:2]
+
+
 def merge(data, cands):
     added = []
-    kind = lambda e: "retire" if e["type"] == "retire" or e.get("change") == "end" else "feature" if e["type"] == "feature" else "model"
-    known = [(e["vendor"], norm(e["model"]), e["date"], kind(e)) for e in data["events"]]
+    window = {"launch": 4, "update": 4, "feature": 14, "retire": 45}
 
-    window = {"model": 4, "feature": 14, "retire": 45}  # days within which the same kind of record about one name is one story
+    def kind(e):
+        return "retire" if e.get("change") == "end" else e["type"]
 
-    def dup(ev):  # same vendor, same kind of record, overlapping model name, close in time = one release seen twice
-        a = norm(ev["model"])
-        d0 = dt.date.fromisoformat(ev["date"])
-        return any(v == ev["vendor"] and k == kind(ev) and (a in b or b in a) and abs((dt.date.fromisoformat(d) - d0).days) <= window[k]
-                   for v, b, d, k in known if b)
+    def matches(ev, kinds):
+        # Compare whole names, including the version and variant. Handle aliases and shared launches.
+        want = {_parts(n) for n in expand(ev["model"])}
+        for e in data["events"]:
+            if e["vendor"] != ev["vendor"] or kind(e) not in kinds:
+                continue
+            if ev["type"] == "feature":
+                if e["type"] == "feature" and norm(e["model"]) == norm(ev["model"]):
+                    yield e
+            elif any(_parts(n) in want for n in expand(e["model"])):
+                yield e
 
-    def recorded(ev, kinds):  # any record of this model, of these kinds, at any date
-        want = [_parts(m) for m in expand(ev["model"])]
-        return any(e["vendor"] == ev["vendor"] and kind(e) in kinds and any(_parts(n) in want for n in expand(e["model"])) for e in data["events"])
     ids = {e["id"] for e in data["events"]}
     for c in sorted(cands, key=lambda x: x["date"]):
         ev = to_event(c)
-        if c.get("lifecycle"):  # a table row only fills what the announcements missed
-            if ev["type"] == "feature" or (ev["type"] == "launch" and recorded(ev, ("model", "feature", "retire"))):
-                continue
-            if ev["type"] == "retire" and (recorded(ev, ("retire",)) or not launched_here(data, ev)):
+        if ev["type"] == "other":
+            continue
+        if c.get("lifecycle"):
+            if ev["type"] == "feature" or (ev["type"] == "launch" and any(matches(ev, ("launch", "feature", "retire")))):
                 continue
         if ev["type"] == "launch":
             rep_ = successor_of(data, ev, unmark(c["title"] + " " + c["text"]))
             if rep_:
                 ev["replaces"] = rep_
-        if dup(ev):
-            if ev["type"] == "launch":  # the same launch from another source: keep what it adds (successor, price)
-                for e in data["events"]:
-                    if e["vendor"] == ev["vendor"] and e["type"] == "launch" and _parts(e["model"]) == _parts(ev["model"]):
-                        for k in ("replaces", "facts"):
-                            if ev.get(k) and not e.get(k):
-                                e[k] = ev[k]
+        dates = []
+        if kind(ev) == "retire":
+            if not launched_here(data, ev):
+                continue
+            # Use the catalog spelling so a notice about an API id attaches to the right card.
+            if ev["type"] == "retire":
+                ev["model"] = next((n for e in matches(ev, ("launch",)) for n in expand(e["model"])
+                                    if _parts(n) == _parts(ev["model"])), ev["model"])
+            dates = retirement_dates(c)
+            if dates:
+                ev["due"] = dates[-1]
+
+        previous = max(matches(ev, (kind(ev),)), key=lambda e: e["date"], default=None)
+        if previous:
+            days = (dt.date.fromisoformat(ev["date"]) - dt.date.fromisoformat(previous["date"])).days
+            if kind(ev) == "retire":
+                refs = {previous["id"], previous.get("src")} - {None, ""}
+                scheduled = sorted(u["date"] for u in data["upcoming"] if u.get("src") in refs)
+                old_due = scheduled[-1] if scheduled else previous.get("due")
+                if days < 0 or (dates and dates[-1] == old_due):
+                    continue
+                if not dates and (old_due or days <= window["retire"]):
+                    continue
+                if dates:
+                    # Keep bookmarks and pending alerts attached to this notice. Replace stale text and dates together.
+                    ev["id"] = previous["id"]
+                    if old_due:
+                        ev["title"] = f"{ev['model']} 종료 일정 변경 · {old_due} → {ev['due']}"
+                        ev["summary"] = f"{ev['model']}의 새 종료일은 {ev['due']}입니다."
+                    data["upcoming"] = [u for u in data["upcoming"] if u.get("src") not in refs]
+                    data["events"].remove(previous)
+                    data["sources"].pop(previous["id"], None)
+                    ids.remove(previous["id"])
+                    if previous in added:
+                        added.remove(previous)
+            elif abs(days) <= window[kind(ev)]:
+                if ev["type"] == "launch":
+                    for k in ("replaces", "facts"):
+                        if ev.get(k) and not previous.get(k):
+                            previous[k] = ev[k]
+                continue
+        if ev["type"] == "launch" and superseded(data, ev, ignore_same_day=True):
             continue
-        if ev["type"] == "other":  # neither a launch nor a retirement: a settings or docs note
-            continue
-        if (ev["type"] == "retire" or ev.get("change") == "end") and not launched_here(data, ev):
-            continue
-        if ev["type"] == "launch" and superseded(data, ev):
-            continue
-        if ev["type"] == "launch" and any(e["vendor"] == ev["vendor"] and e["type"] == "launch" and _parts(n) == _parts(m)
-                                          for e in data["events"] for n in expand(e["model"]) for m in expand(ev["model"])):
+        if ev["type"] == "launch" and previous:
             # a model launched here before is not launched again: this is a change to it
             ev["type"] = "update"
             ev["summary"] = clean(plain_ko({**ev, "title": ev["orig"]["title"]}, ev["orig"]["summary"], NAME_RE), 300)
@@ -762,12 +819,10 @@ def merge(data, cands):
         ev.pop("url")
         data["events"].append(ev)
         ids.add(ev["id"])
-        known.append((ev["vendor"], norm(ev["model"]), ev["date"], kind(ev)))
         added.append(ev)
-        if ev["type"] == "retire" or ev.get("change") == "end":  # a dated deadline in a retirement notice becomes an upcoming item
-            for d in sorted({any_iso(m) for m in ANY_DATE_RE.finditer(c["text"]) if any_iso(m) > c["date"]})[:2]:
-                data["upcoming"].append({"date": d, "vendor": ev["vendor"], "title": f"{ev['model']} 변경 적용",
-                                         "detail": ev["summary"][:80], "src": ev["src"]})
+        for d in dates:
+            data["upcoming"].append({"date": d, "vendor": ev["vendor"], "title": f"{ev['model']} 변경 적용",
+                                     "detail": ev["summary"][:80], "src": ev["id"]})
     return added
 
 
@@ -950,7 +1005,17 @@ def main():
     if quiet:
         print(f"new source(s), remembered quietly: {', '.join(sorted(quiet))}")
         seen |= {c["key"] for c in cands if c["source"] in quiet}
-    fresh = [c for c in cands if c["key"] not in seen]
+    # A table can restore an earlier deadline. Its key is already in seen, but the row changed again.
+    deadlines = state.get("deadlines", {})
+    fresh = []
+    for c in cands:
+        changed = False
+        if c.get("lifecycle") and c.get("row") and c.get("due"):
+            old = deadlines.get(c["row"])
+            changed = old is not None and old != c["due"] and c["source"] not in quiet
+            deadlines[c["row"]] = c["due"]
+        if c["key"] not in seen or changed:
+            fresh.append(c)
     rel = [c for c in fresh if relevant(c)]
     print(f"collected {len(cands)} items, {len(fresh)} unseen, {len(rel)} model-related; errors: {errors or 'none'}")
 
@@ -1014,7 +1079,7 @@ def main():
     (SITE / "data.json").write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
     write_feed(data, site_url)
     STATE.write_text(json.dumps({"seen": sorted(seen | {c["key"] for c in cands}), "sources": sorted(known_sources | {r["id"] for r in watch if r.get("ok")}),
-                                 "health": health, "pending": state.get("pending") or []}, indent=0))
+                                 "health": health, "deadlines": deadlines, "pending": state.get("pending") or []}, indent=0))
     if bootstrap:
         print(f"bootstrap: remembered {len(cands)} items; next runs report only new ones")
 

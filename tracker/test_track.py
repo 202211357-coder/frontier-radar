@@ -197,6 +197,71 @@ class ReviewFixes(unittest.TestCase):  # each case failed before its fix
         again = cand("Reminder: gemini-4-argon is deprecated", "Shutdown December 15, 2026.", source="gem-changelog", vendor="google", date="2026-12-12")
         self.assertEqual(len(track.merge(d, [first, again])), 1)
 
+    def test_same_day_distinct_models_and_price(self):
+        for vendor, a, b in [("anthropic", "Claude Opus 5.1", "Claude Opus 5.10"), ("openai", "GPT-6", "GPT-6 mini")]:
+            for pair in ([a, b], [b, a]):
+                added = track.merge(data(), [cand("Introducing " + name, vendor=vendor) for name in pair])
+                self.assertEqual([e["model"] for e in added], pair)
+        price = cand("GPT-6.4 Nova pricing update")
+        self.assertTrue(track.relevant(price))
+        self.assertFalse(track.relevant(cand("How Acme uses GPT-6.4 Nova for pricing")))
+        new = cand("Introducing GPT-6.4 Nova")
+        for pair in ([price, new], [new, price]):
+            self.assertCountEqual([e["type"] for e in track.merge(data(), pair)], ["launch", "update"])
+
+    def test_same_api_alias_is_one_launch(self):
+        added = track.merge(data(), [cand("Introducing Claude Opus 5.10", vendor="anthropic"),
+                                     cand("Introducing claude-opus-5-10", vendor="anthropic")])
+        self.assertEqual([e["type"] for e in added], ["launch"])
+
+    def test_expired_retirement_marks_only_its_own_model(self):
+        d = data(launch("GPT-6.2 Astra / Sol", "openai"))
+        track.merge(d, [cand("gpt-6.2-sol is deprecated", "Shutdown January 1, 2027.")])
+        track.prune(d, "2027-01-01")
+        d["upcoming"] = []
+        track.prune(d, "2027-02-01")
+        track.prune(d, "2027-02-02")
+        self.assertEqual([e["type"] for e in d["events"]], ["launch"])
+        self.assertEqual(d["events"][0]["retiredModels"], ["GPT-6.2 Sol"])
+
+    def test_deadline_changes_replace_schedule_and_alert_once(self):
+        d = data(launch("Gemini 4 Argon", "google"))
+        def notice(day, due, table=False):
+            return cand("gemini-4-argon is deprecated", "Shutdown date: " + due + ".",
+                        source="gemini-life" if table else "gem-changelog", vendor="google",
+                        date="2026-12-" + day, lifecycle=table)
+        track.merge(d, [notice("01", "December 15, 2026")])
+        track.prune(d, "2026-12-02")
+        for day, due, iso, table in [("05", "January 15, 2027", "2027-01-15", False),
+                                     ("07", "December 20, 2026", "2026-12-20", True)]:
+            change = notice(day, due, table)
+            added = track.merge(d, [change])
+            self.assertEqual(len(added), 1)
+            self.assertEqual(track.alert_worthy(added), added)
+            self.assertEqual(track.merge(d, [change]), [])
+            track.prune(d, "2026-12-08")
+            self.assertEqual([u["date"] for u in d["upcoming"]], [iso])
+            self.assertEqual([e["due"] for e in d["events"] if e["type"] == "retire"], [iso])
+            self.assertIn(due, added[0]["orig"]["summary"])
+            self.assertEqual(d["upcoming"][0]["src"], added[0]["id"])
+        self.assertEqual(track.merge(d, [notice("04", "March 1, 2027")]), [])
+
+    def test_earlier_deadline_quoted_alongside_old_date(self):
+        d = data(launch("GPT-6", "openai"))
+        first = cand("GPT-6 is deprecated", "Shutdown January 15, 2027.")
+        change = cand("GPT-6 is deprecated", "Shutdown moved from January 15, 2027 to December 20, 2026.", date="2026-12-19")
+        added = track.merge(d, [first, change])
+        self.assertEqual([e["due"] for e in added], ["2026-12-20"])
+        self.assertEqual([u["date"] for u in d["upcoming"]], ["2026-12-20"])
+        self.assertIn("2026-12-20", track.compose(added)[1])
+
+    def test_reminder_without_deadline_does_not_cancel_schedule(self):
+        d = data(launch("GPT-6", "openai"))
+        first = cand("GPT-6 is deprecated", "Shutdown January 1, 2027.")
+        again = cand("Reminder: GPT-6 is deprecated", date="2026-12-19")
+        self.assertEqual(len(track.merge(d, [first, again])), 1)
+        self.assertEqual([u["date"] for u in d["upcoming"]], ["2027-01-01"])
+
     def test_secrets_are_scrubbed(self):
         with mock.patch.dict(os.environ, {"NTFY_TOPIC": "fmr-secret-topic"}):
             self.assertEqual(track.scrub("POST https://ntfy.sh/fmr-secret-topic failed"), "POST https://ntfy.sh/*** failed")
@@ -233,7 +298,10 @@ class Collectors(unittest.TestCase):
                   "| Shutdown date | Affected model | Status |\n| --- | --- | --- |\n| **Jan 6, 2027** | `tts-1` | Deprecated |\n")
         got = track.collect_lifecycle({"id": "claude-life", "vendor": "anthropic", "url": "https://platform.claude.com/x.md"})
         self.assertEqual(sorted(c["title"] for c in got), ["Claude Opus 5.5 deprecated", "Claude Opus 6 released"])
-        self.assertIn("March 1, 2027", next(c for c in got if "deprecated" in c["title"])["text"])
+        notice = next(c for c in got if "deprecated" in c["title"])
+        self.assertIn("March 1, 2027", notice["text"])
+        self.assertEqual(notice["due"], "2027-03-01")
+        self.assertTrue(notice["row"])
 
     def test_gemini_app_notes(self):
         self.fake("<p>Release Notes</p><p>2026.12.15</p><p>Try computer use in the Gemini app for Mac</p><p>What: Offload desktop chores.</p>"
@@ -273,10 +341,46 @@ class FullRun(unittest.TestCase):
         self.assertEqual(set(st["seen"]), {new["key"], late["key"]})
         self.assertEqual(st["pending"], [])
 
+    def test_restored_table_deadline_is_fresh_even_if_seen(self):
+        today = dt.datetime.now(track.KST).date()
+        due = (today + dt.timedelta(days=30)).isoformat()
+        row = cand("GPT-6.2 Sol deprecated", source="openai-rn", date=today.isoformat(), lifecycle=True, row="sol", due=due)
+        state = {"sources": ["openai-rn"], "seen": [row["key"]], "deadlines": {"sol": (today + dt.timedelta(days=60)).isoformat()}}
+        d, st, sent = self.run_main([row], state)
+        self.assertEqual([e["due"] for e in sent], [due])
+        self.assertEqual(st["deadlines"], {"sol": due})
+        self.assertEqual([u["date"] for u in d["upcoming"]], [due])
+        self.assertEqual(self.run_main([row], st)[2], [])
+
+    def test_news_test_does_not_collect_or_write(self):
+        state = {"seen": [], "sources": ["openai-rn"]}
+        d, st, sent = self.run_main([cand("Introducing GPT-6.4 Nova")], state, ["--test-alert"])
+        self.assertEqual(st, state)
+        self.assertEqual(d, data(launch("GPT-6.2 Sol", "openai", "2026-11-01")))
+        self.assertEqual(sent, d["events"])
+
     def test_a_new_source_starts_quietly(self):
         d, st, sent = self.run_main([cand("Introducing GPT-6.4 Nova", source="openai-rn")], {"seen": [], "sources": ["other"]})
         self.assertEqual((len(d["events"]), sent), (1, []))
         self.assertIn("openai-rn", st["sources"])
+
+
+class Workflow(unittest.TestCase):
+    def test_test_alerts_are_isolated_from_writes_and_deploy(self):
+        workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/track.yml").read_text(encoding="utf-8")
+        track_job, rest = workflow.split("\n  track:\n", 1)[1].split("\n  test-news:\n", 1)
+        news, rest = rest.split("\n  deploy:\n", 1)
+        deploy, failure = rest.split("\n  notify-failure:\n", 1)
+        self.assertIn("    if: github.event_name != 'push' && !inputs.test_news_alert && !inputs.test_failure_alert\n", track_job)
+        self.assertIn("run: python tracker/track.py\n", track_job)
+        self.assertIn("git push", track_job)
+        self.assertIn("    if: inputs.test_news_alert\n", news)
+        self.assertIn("contents: read", news)
+        self.assertIn("run: python tracker/track.py --test-alert\n", news)
+        self.assertNotIn("run: python tracker/track.py\n", news)
+        self.assertNotIn("git push", news)
+        self.assertIn("    if: always() && (github.event_name == 'push' || needs.track.result == 'success')\n", deploy)
+        self.assertIn("    if: failure() || inputs.test_failure_alert\n", failure)
 
 
 class Translation(unittest.TestCase):

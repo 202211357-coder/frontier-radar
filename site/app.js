@@ -405,7 +405,8 @@ function dexOf(v) {
     const hit = t => { t = t.toLowerCase(); return t.includes(k) || (x.evs.some(e => e.type === 'retire') && base && new RegExp('(^|[^\\w.])' + base.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![\\w.])').test(t)); };
     const ups = D.upcoming.filter(u => u.vendor === v && hit(u.title)).sort((a, b) => a.date < b.date ? -1 : 1);
     x.up = ups.find(u => diff(u.date) >= 0) || ups[ups.length - 1];
-    x.state = !x.retire ? 'live' : x.up && diff(x.up.date) >= 0 ? 'soon' : 'gone';
+    x.retired = x.launch?.retiredModels?.includes(x.name);
+    x.state = x.retire ? (x.up && diff(x.up.date) >= 0 ? 'soon' : 'gone') : x.retired ? 'gone' : 'live';
     x.price = (D.prices || []).find(p => p[0].toLowerCase() === k);
     x.flag = D.flagships.find(f => f.model.toLowerCase() === k);
     const lead = x.launch || x.retire;
@@ -426,7 +427,7 @@ function dexOf(v) {
   list.forEach((x, i) => { x.no = 'No.' + String(i + 1).padStart(3, '0'); });
   return list;
 }
-const stateLabel = x => x.state === 'live' ? '현역' : x.state === 'soon' ? `퇴역 ${dday(x.up.date)}` : x.up ? '퇴역' : '퇴역 공지';
+const stateLabel = x => x.state === 'live' ? '현역' : x.state === 'soon' ? `퇴역 ${dday(x.up.date)}` : x.retired || x.retire?.due ? '퇴역' : '퇴역 공지';
 let dexSel = '', dexF = 'all', dexCo = '';
 function renderDex() {
   const all = dexOf(co), live = all.filter(x => x.state === 'live').length;

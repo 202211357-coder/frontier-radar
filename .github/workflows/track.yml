@@ -23,12 +23,12 @@ on:
 permissions: {}
 
 concurrency:
-  group: track
+  group: ${{ (inputs.test_news_alert || inputs.test_failure_alert) && 'track-test' || 'track' }}
   cancel-in-progress: false
 
 jobs:
   track:
-    if: github.event_name != 'push'
+    if: github.event_name != 'push' && !inputs.test_news_alert && !inputs.test_failure_alert
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -43,6 +43,7 @@ jobs:
       # failure alert says so
       - name: Test the tracker's rules
         run: python -m unittest discover -s tracker
+      - run: node --test tracker/test_site.mjs
       - name: Check official sources
         env:
           SITE_URL: ${{ vars.SITE_URL }}
@@ -51,15 +52,6 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
         run: python tracker/track.py
-      - name: Send a test news alert
-        if: inputs.test_news_alert
-        env:
-          SITE_URL: ${{ vars.SITE_URL }}
-          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
-        run: python tracker/track.py --test-alert
       - name: Commit data changes
         run: |
           git config user.name "frontier-radar-bot"
@@ -75,9 +67,32 @@ jobs:
           done
           exit 1
 
+  test-news:
+    if: inputs.test_news_alert
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: pip install -r tracker/requirements.txt
+      - name: Send a test news alert
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
+        run: python tracker/track.py --test-alert
+
   deploy:
     needs: [track]
-    if: always() && (needs.track.result == 'success' || needs.track.result == 'skipped')
+    if: always() && (github.event_name == 'push' || needs.track.result == 'success')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
