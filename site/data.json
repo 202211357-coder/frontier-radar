@@ -2379,15 +2379,19 @@
    "change": "add",
    "app": "Claude",
    "model": "Async tools let Claude keep working while tools run",
-   "title": "Claude 업데이트 · Async tools let Claude keep working while tools run",
-   "summary": "Anthropic이 Claude에 새 기능을 내놨어요: “Async tools let Claude keep working while tools run”.",
+   "title": "Claude 업데이트 · 비동기 도구를 사용하면 도구가 실행되는 동안 Claude가 계속 작동할 수 있습니다",
+   "summary": "Anthropic이 Claude에 새 기능을 내놨어요: “비동기 도구를 사용하면 도구가 실행되는 동안 Claude가 계속 작동할 수 있습니다”.",
    "status": "auto",
    "src": "a-async-tools-let-claude-keep-working-whil-1209",
    "orig": {
     "title": "Async tools let Claude keep working while tools run",
     "summary": "Async tools let Claude keep working while tools run. Your app can now tell Claude a tool is still running and send the result later, so Claude can keep working while it waits. Generally available Claude Platform Claude Managed Agents +2 Products Claude Claude Code Claude Cowork Claude Duet"
    },
-   "plainAuto": true
+   "plainAuto": true,
+   "ko": {
+    "body": "이제 앱은 Claude에게 도구가 아직 실행 중임을 알리고 나중에 결과를 보낼 수 있으므로 Claude는 기다리는 동안 계속 작업할 수 있습니다.",
+    "title": "비동기 도구를 사용하면 도구가 실행되는 동안 Claude가 계속 작동할 수 있습니다"
+   }
   },
   {
    "id": "a-privacy-mode-for-personal-finance-is-now-1218",
@@ -2405,7 +2409,10 @@
     "title": "Privacy mode for Personal Finance is now available",
     "summary": "Privacy mode for Personal Finance is now available. You can now open Personal Finance, in beta, without showing your balances to everyone nearby."
    },
-   "plainAuto": true
+   "plainAuto": true,
+   "ko": {
+    "body": "이제 근처에 있는 모든 사람에게 잔액을 보여주지 않고도 개인 금융 베타 버전을 열 수 있습니다."
+   }
   },
   {
    "id": "a-transfer-files-with-connectors-1218",
@@ -2415,15 +2422,19 @@
    "change": "add",
    "app": "Claude",
    "model": "Transfer files with connectors",
-   "title": "Claude 업데이트 · Transfer files with connectors",
-   "summary": "Anthropic이 Claude에 새 기능을 내놨어요: “Transfer files with connectors”.",
+   "title": "Claude 업데이트 · 커넥터를 사용하여 파일 전송",
+   "summary": "Anthropic이 Claude에 새 기능을 내놨어요: “커넥터를 사용하여 파일 전송”.",
    "status": "auto",
    "src": "a-transfer-files-with-connectors-1218",
    "orig": {
     "title": "Transfer files with connectors",
     "summary": "Transfer files with connectors. Now generally available, you can ask Claude to send your files to supported connected apps and save files from those apps."
    },
-   "plainAuto": true
+   "plainAuto": true,
+   "ko": {
+    "body": "이제 정식 출시되었으며 Claude에 지원되는 연결된 앱으로 파일을 보내고 해당 앱의 파일을 저장하도록 요청할 수 있습니다.",
+    "title": "커넥터를 사용하여 파일 전송"
+   }
   }
  ],
  "upcoming": [],
@@ -3684,7 +3695,7 @@
    7.5
   ]
  ],
- "checked": "2026-12-19 18:27 KST",
+ "checked": "2026-12-19 18:53 KST",
  "errors": [],
  "watch": [
   {
