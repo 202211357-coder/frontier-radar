@@ -112,7 +112,7 @@ class AppNews(unittest.TestCase):
         self.assertEqual(ev(c)["type"], "feature")
 
     def test_skipped_products(self):
-        for t in ["Claude for Excel adds charts", "Cowork usage tags", "Request full Microsoft 365 files"]:
+        for t in ["Claude for Excel adds charts", "Cowork usage tags", "Request full Microsoft 365 files", "Also shipped this week: December 7–11"]:
             self.assertFalse(track.relevant(cand(t, source="claude-changelog", vendor="anthropic", app="Claude")), t)
 
 

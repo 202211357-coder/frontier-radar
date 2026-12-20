@@ -219,10 +219,6 @@
    "title": "Claude status page uptime now measured by successful requests",
    "url": "https://claude.com/changelog"
   },
-  "a-also-shipped-this-week-december-7-11-1212": {
-   "title": "Also shipped this week: December 7–11",
-   "url": "https://claude.com/changelog"
-  },
   "a-ask-about-your-vs-code-terminal-1213": {
    "title": "Ask about your VS Code terminal",
    "url": "https://claude.com/changelog"
@@ -429,10 +425,6 @@
   },
   "a-home-is-now-available-in-organization-se-1214": {
    "title": "Home is now available in Organization settings",
-   "url": "https://claude.com/changelog"
-  },
-  "a-also-shipped-this-week-december-14-18-1219": {
-   "title": "Also shipped this week: December 14–18",
    "url": "https://claude.com/changelog"
   }
  },
@@ -1349,28 +1341,6 @@
    "ko": {
     "body": "Claude 상태 페이지의 가동 시간은 이제 각 Claude API 모델 클래스, claude.ai 및 Claude Code에 대해 별도로 보고되는 성공한 요청의 점유율을 기준으로 계산됩니다.",
     "title": "Claude 상태 페이지 가동 시간은 이제 성공적인 요청으로 측정됩니다"
-   }
-  },
-  {
-   "id": "a-also-shipped-this-week-december-7-11-1212",
-   "date": "2026-12-12",
-   "vendor": "anthropic",
-   "type": "feature",
-   "change": "add",
-   "app": "Claude",
-   "model": "Also shipped this week: December 7–11",
-   "title": "Claude 업데이트 · 이번 주에도 배송: 12월 7~11일",
-   "summary": "Anthropic이 Claude에 새 기능을 내놨어요: “이번 주에도 배송: 12월 7~11일”.",
-   "status": "auto",
-   "src": "a-also-shipped-this-week-december-7-11-1212",
-   "orig": {
-    "title": "Also shipped this week: December 7–11",
-    "summary": "Also shipped this week: December 7–11. Developers can now pick up where they left off in Claude Code, and admins get new controls for Claude Code and Claude Desktop on third-party (3P)."
-   },
-   "plainAuto": true,
-   "ko": {
-    "body": "이제 개발자는 Claude Code에서 중단한 부분부터 시작할 수 있고 관리자는 타사(3P)에서 Claude Code 및 Claude Desktop에 대한 새로운 제어 기능을 얻을 수 있습니다.",
-    "title": "이번 주에도 배송: 12월 7~11일"
    }
   },
   {
@@ -2500,28 +2470,6 @@
    "plainAuto": true,
    "ko": {
     "body": "홈은 organization의 다음 단계를 한 페이지에 표시합니다."
-   }
-  },
-  {
-   "id": "a-also-shipped-this-week-december-14-18-1219",
-   "date": "2026-12-19",
-   "vendor": "anthropic",
-   "type": "feature",
-   "change": "add",
-   "app": "Claude",
-   "model": "Also shipped this week: December 14–18",
-   "title": "Claude 업데이트 · 이번 주에도 배송: 12월 14~18일",
-   "summary": "Anthropic이 Claude에 새 기능을 내놨어요: “이번 주에도 배송: 12월 14~18일”.",
-   "status": "auto",
-   "src": "a-also-shipped-this-week-december-14-18-1219",
-   "orig": {
-    "title": "Also shipped this week: December 14–18",
-    "summary": "Also shipped this week: December 14–18. Developers can now use the keyboard to select text and open links in Claude Code's fullscreen mode and bring back older messages in VS Code, and admins can set up company sign-in for Claude Code through their LLM gateway."
-   },
-   "plainAuto": true,
-   "ko": {
-    "body": "이제 개발자는 키보드를 사용하여 Claude Code의 전체 화면 모드에서 텍스트를 선택하고 링크를 열 수 있으며 VS Code에서 이전 메시지를 다시 가져올 수 있으며 관리자는 LLM 게이트웨이를 통해 Claude Code에 대한 회사 로그인을 설정할 수 있습니다.",
-    "title": "이번 주에도 배송: 12월 14~18일"
    }
   }
  ],

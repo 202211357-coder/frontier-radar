@@ -204,7 +204,9 @@ CLAUDE_APP_TAG = re.compile(r"\bClaude\b(?! Platform| Managed| API)|Claude Code|
 
 
 # app news the owner does not follow: Claude for Microsoft 365 (Excel, Word, PowerPoint, Outlook) and Claude Cowork
-SKIP_NEWS_RE = re.compile(r"Microsoft 365|\b(?:Claude )?for (?:Microsoft )?(?:Excel|Word|PowerPoint|Outlook)\b|\bin (?:Excel|Word|PowerPoint|Outlook)\b|\bCowork\b", re.I)
+# and weekly roundups ("Also shipped this week: December 7–11"), which only list items already reported one by one
+SKIP_NEWS_RE = re.compile(r"Microsoft 365|\b(?:Claude )?for (?:Microsoft )?(?:Excel|Word|PowerPoint|Outlook)\b|\bin (?:Excel|Word|PowerPoint|Outlook)\b|\bCowork\b"
+                          r"|^(?:also )?shipped this week\b|^(?:this|last) week in\b|^week in review\b", re.I)
 
 
 def collect_notes(src):
