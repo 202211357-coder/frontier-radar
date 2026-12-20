@@ -367,12 +367,12 @@ class FullRun(unittest.TestCase):
         (tmp / "site" / "data.json").write_text(json.dumps(data(launch("GPT-6.2 Sol", "openai", "2026-11-01"))), encoding="utf-8")
         (tmp / "state.json").write_text(json.dumps(state))
         src = {"id": "openai-rn", "vendor": "openai", "name": "test", "kind": "fake", "url": "https://help.openai.com/x"}
-        sent = []
+        sent, self.calls = [], []
         offline = mock.Mock(side_effect=OSError("offline"))
         with mock.patch.object(track, "SOURCES", [src]), mock.patch.dict(track.COLLECT, {"fake": lambda s: items}), \
                 mock.patch.object(track, "SITE", tmp / "site"), mock.patch.object(track, "STATE", tmp / "state.json"), \
                 mock.patch.object(track, "get", offline), mock.patch.object(track.translate, "ko", lambda *a, **k: None), \
-                mock.patch.object(track, "notify", lambda added, url, test=False: sent.extend(added) or ["ntfy"]), \
+                mock.patch.object(track, "notify", lambda added, url, test=False: self.calls.append([e["vendor"] for e in added]) or sent.extend(added) or ["ntfy"]), \
                 mock.patch.object(track.time, "sleep", lambda s: None), mock.patch.dict(os.environ, {"NTFY_TOPIC": "x"}), \
                 mock.patch.object(sys, "argv", ["track.py", *args]):
             track.main()
@@ -438,6 +438,14 @@ class FullRun(unittest.TestCase):
         self.assertEqual(st, state)
         self.assertEqual(d, data(launch("GPT-6.2 Sol", "openai", "2026-11-01")))
         self.assertEqual(sent, d["events"])
+
+    def test_one_alert_per_company(self):
+        today = dt.datetime.now(track.KST).date().isoformat()
+        items = [cand("Introducing GPT-6.4 Nova", source="openai-rn", date=today),
+                 cand("Skydive in ChatGPT for Mac", source="openai-rn", app="ChatGPT", date=today),
+                 cand("Explore is now in beta", source="openai-rn", vendor="anthropic", app="Claude", date=today)]
+        self.run_main(items, {"seen": [], "sources": ["openai-rn"]})
+        self.assertEqual(self.calls, [["openai", "openai"], ["anthropic"]])
 
     def test_a_new_source_starts_quietly(self):
         d, st, sent = self.run_main([cand("Introducing GPT-6.4 Nova", source="openai-rn")], {"seen": [], "sources": ["other"]})

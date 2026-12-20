@@ -932,7 +932,7 @@ def compose(added):
     short = lambda t, n: t if len(t) <= n else t[:n].rsplit(" ", 1)[0] + "…"
     # an app headline is already quoted in its summary: the line says only whose update it is
     # the Korean title, then the summary unless it only repeats the headline
-    item = lambda e: f"• {who(e)} · {e['date'][5:].replace('-', '.')} · {e['title']}" + (
+    item = lambda e: f"• {e['date'][5:].replace('-', '.')} · {e['title']}" + (  # one company per message: no name per line
         "" if e.get("app") and (e["model"] in e.get("summary", "") or (e.get("ko") or {}).get("title", "\0") in e.get("summary", ""))
         else f"\n  {short(e.get('summary', ''), 160)}")
     lines = [item(e) for e in models[:10]] + [item(e) for e in feats[:5]]
@@ -942,7 +942,7 @@ def compose(added):
         head = ", ".join(e["model"] for e in models[:3]) + (f" 외 {len(models) - 3}건" if len(models) > 3 else "")
         title = f"새 AI 모델 소식: {head}" + (f" (+기능·변경 {len(feats)}건)" if feats else "")
     else:
-        title = f"기능·변경 소식 {len(feats)}건" if len(feats) > 1 else f"기능·변경: {feats[0].get('app') or feats[0]['model']}"
+        title = f"{who(feats[0])} 기능·변경 소식 {len(feats)}건" if len(feats) > 1 else f"{who(feats[0])} 기능·변경: {feats[0].get('app') or feats[0]['model']}"
     return title, "\n".join(lines), not models
 
 
@@ -1122,9 +1122,18 @@ def main():
         return
     # alerts that no channel accepted last time go out with this run's
     pending = [e for e in data["events"] if e["id"] in set(state.get("pending") or []) and e["id"] not in {a["id"] for a in added}]
-    sent = notify(pending + alert_worthy(added), site_url)
+    # one message per company, so a run with news from all three is three short alerts, not one long mixed one;
+    # a company's message that no channel accepted is retried on the next run on its own
+    sent, unsent = [], []
+    for v in ("openai", "google", "anthropic"):
+        group = [e for e in pending + alert_worthy(added) if e["vendor"] == v]
+        if group:
+            ch = notify(group, site_url)
+            sent += [c for c in ch if c not in sent]
+            if not ch:
+                unsent += group
     channels = any(os.environ.get(k) for k in ("NTFY_TOPIC", "TELEGRAM_BOT_TOKEN", "WEBHOOK_URL"))
-    state["pending"] = [e["id"] for e in pending + alert_worthy(added)] if channels and (pending or added) and not sent else []
+    state["pending"] = [e["id"] for e in unsent] if channels else []
     if sick:
         notify_text("추적기 출처 확인 필요", "\n".join(sick) + "\n세 번 연속 실패하거나 비어 있었어요. 다음 성공 때까지 다시 알리지 않아요.", site_url)
     if added:
