@@ -3783,10 +3783,8 @@
    7.5
   ]
  ],
- "checked": "2026-12-20 14:38 KST",
- "errors": [
-  "openai-yt: 503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCXZCJLdBC09xxGZ6gcdrc6A"
- ],
+ "checked": "2026-12-20 15:07 KST",
+ "errors": [],
  "watch": [
   {
    "id": "gem-changelog",
@@ -3866,9 +3864,8 @@
    "name": "OpenAI YouTube",
    "kind": "atom",
    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCXZCJLdBC09xxGZ6gcdrc6A",
-   "ok": false,
-   "items": 0,
-   "error": "503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCXZCJLdBC09xxGZ6gcdrc6A"
+   "ok": true,
+   "items": 15
   },
   {
    "id": "anthropic-yt",
