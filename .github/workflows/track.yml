@@ -12,7 +12,7 @@ on:
         type: boolean
         default: false
       test_news_alert:
-        description: "Send the newest news item as a test alert (nothing is written)"
+        description: "Send each company's newest news as test alerts, one per company (nothing is written)"
         type: boolean
         default: false
   push:

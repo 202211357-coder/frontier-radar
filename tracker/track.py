@@ -1021,8 +1021,11 @@ def main():
 
     data = json.loads((SITE / "data.json").read_text(encoding="utf-8"))
     if args.test_alert:  # what an alert looks like, with the newest record; nothing is written
-        newest = sorted(data["events"], key=lambda e: e["date"])[-1:]
-        print("test alert via:", notify([{**e, "title": e["title"]} for e in newest], site_url, test=True) or "no channel set")
+        # each company's newest two records, one message per company, as a real run sends them
+        for v in ("openai", "google", "anthropic"):
+            newest = sorted((e for e in data["events"] if e["vendor"] == v), key=lambda e: e["date"])[-2:]
+            if newest:
+                print(f"test alert ({v}) via:", notify(newest, site_url, test=True) or "no channel set")
         return
     state = json.loads(STATE.read_text()) if STATE.exists() else {"seen": []}
     seen = set(state["seen"])
