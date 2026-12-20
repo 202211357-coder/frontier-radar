@@ -3731,7 +3731,7 @@
    7.5
   ]
  ],
- "checked": "2026-12-21 00:07 KST",
+ "checked": "2026-12-21 01:32 KST",
  "errors": [],
  "watch": [
   {
@@ -3804,7 +3804,7 @@
    "kind": "notes",
    "url": "https://claude.com/changelog",
    "ok": true,
-   "items": 52
+   "items": 50
   },
   {
    "id": "openai-yt",
