@@ -426,6 +426,14 @@
   "a-skills-from-mcp-servers-are-now-generall-1218": {
    "title": "Skills from MCP servers are now generally available",
    "url": "https://claude.com/changelog"
+  },
+  "a-home-is-now-available-in-organization-se-1214": {
+   "title": "Home is now available in Organization settings",
+   "url": "https://claude.com/changelog"
+  },
+  "a-also-shipped-this-week-december-14-18-1219": {
+   "title": "Also shipped this week: December 14–18",
+   "url": "https://claude.com/changelog"
   }
  },
  "events": [
@@ -2472,6 +2480,49 @@
    "ko": {
     "body": "MCP servers가 도구와 함께 제공하는 Skills는 이제 Pro, Max 및 Ultra 계획에 대해 기본적으로 일반 공급됩니다."
    }
+  },
+  {
+   "id": "a-home-is-now-available-in-organization-se-1214",
+   "date": "2026-12-14",
+   "vendor": "anthropic",
+   "type": "feature",
+   "change": "add",
+   "app": "Claude",
+   "model": "Home is now available in Organization settings",
+   "title": "Claude 업데이트 · Organization settings에서 Home 사용 가능",
+   "summary": "Anthropic이 Claude 변경 기록에 올린 소식이에요.",
+   "status": "auto",
+   "src": "a-home-is-now-available-in-organization-se-1214",
+   "orig": {
+    "title": "Home is now available in Organization settings",
+    "summary": "Home is now available in Organization settings. Home puts next steps for your organization on one page. Admin controls Claude Team +1 Products Claude Claude Code Claude Cowork Claude Duet"
+   },
+   "plainAuto": true,
+   "ko": {
+    "body": "홈은 organization의 다음 단계를 한 페이지에 표시합니다."
+   }
+  },
+  {
+   "id": "a-also-shipped-this-week-december-14-18-1219",
+   "date": "2026-12-19",
+   "vendor": "anthropic",
+   "type": "feature",
+   "change": "add",
+   "app": "Claude",
+   "model": "Also shipped this week: December 14–18",
+   "title": "Claude 업데이트 · 이번 주에도 배송: 12월 14~18일",
+   "summary": "Anthropic이 Claude에 새 기능을 내놨어요: “이번 주에도 배송: 12월 14~18일”.",
+   "status": "auto",
+   "src": "a-also-shipped-this-week-december-14-18-1219",
+   "orig": {
+    "title": "Also shipped this week: December 14–18",
+    "summary": "Also shipped this week: December 14–18. Developers can now use the keyboard to select text and open links in Claude Code's fullscreen mode and bring back older messages in VS Code, and admins can set up company sign-in for Claude Code through their LLM gateway."
+   },
+   "plainAuto": true,
+   "ko": {
+    "body": "이제 개발자는 키보드를 사용하여 Claude Code의 전체 화면 모드에서 텍스트를 선택하고 링크를 열 수 있으며 VS Code에서 이전 메시지를 다시 가져올 수 있으며 관리자는 LLM 게이트웨이를 통해 Claude Code에 대한 회사 로그인을 설정할 수 있습니다.",
+    "title": "이번 주에도 배송: 12월 14~18일"
+   }
   }
  ],
  "upcoming": [],
@@ -3732,8 +3783,10 @@
    7.5
   ]
  ],
- "checked": "2026-12-20 12:07 KST",
- "errors": [],
+ "checked": "2026-12-20 14:38 KST",
+ "errors": [
+  "openai-yt: 503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCXZCJLdBC09xxGZ6gcdrc6A"
+ ],
  "watch": [
   {
    "id": "gem-changelog",
@@ -3813,8 +3866,9 @@
    "name": "OpenAI YouTube",
    "kind": "atom",
    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCXZCJLdBC09xxGZ6gcdrc6A",
-   "ok": true,
-   "items": 15
+   "ok": false,
+   "items": 0,
+   "error": "503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCXZCJLdBC09xxGZ6gcdrc6A"
   },
   {
    "id": "anthropic-yt",
@@ -3890,6 +3944,17 @@
   }
  ],
  "alerts": [
+  {
+   "at": "2026-12-20 14:38 KST",
+   "count": 2,
+   "channels": [
+    "ntfy"
+   ],
+   "items": [
+    "a-home-is-now-available-in-organization-se-1214",
+    "a-also-shipped-this-week-december-14-18-1219"
+   ]
+  },
   {
    "at": "2026-12-20 03:07 KST",
    "count": 3,
