@@ -2471,6 +2471,26 @@
    "ko": {
     "body": "홈은 organization의 다음 단계를 한 페이지에 표시합니다."
    }
+  },
+  {
+   "id": "o-skydive-1220",
+   "date": "2026-12-20",
+   "vendor": "openai",
+   "type": "feature",
+   "change": "add",
+   "model": "Skydive",
+   "title": "Skydive 기능 추가",
+   "summary": "OpenAI가 Skydive 기능을 추가했어요.",
+   "status": "auto",
+   "src": null,
+   "orig": {
+    "title": "Introducing Skydive",
+    "summary": "Introducing Skydive. Skydive lets you and ChatGPT work together on your computer in real time. ChatGPT can get started while you’re still talking, and you can change direction at any point.  Watch Cova and Jason use Skydive to caption sign language, play games, and edit the video you’re watching.  00:00 Choosing the opening take 00:40 How Skydive works 01:10 Captioning sign language 01:45 Playing games 01:56 Editing…"
+   },
+   "plainAuto": true,
+   "ko": {
+    "body": "Skydive를 사용하면 귀하와 ChatGPT가 귀하의 컴퓨터에서 실시간으로 함께 작업할 수 있습니다. ChatGPT는 대화 중에도 시작할 수 있으며 언제든지 방향을 변경할 수 있습니다. Cova와 Jason이 Skydive를 사용하여 수화 캡션을 쓰고, 게임을 하고, 시청 중인 비디오를 편집하는 모습을 지켜보세요. 00:00 오프닝 테이크 선택 00:40 Skydive 작동 방식 01:10 수화 캡션 01:45 게임하기 01:56 편집…"
+   }
   }
  ],
  "upcoming": [],
@@ -3731,7 +3751,7 @@
    7.5
   ]
  ],
- "checked": "2026-12-21 03:07 KST",
+ "checked": "2026-12-21 06:07 KST",
  "errors": [],
  "watch": [
   {
@@ -3889,6 +3909,16 @@
   }
  ],
  "alerts": [
+  {
+   "at": "2026-12-21 06:07 KST",
+   "count": 1,
+   "channels": [
+    "ntfy"
+   ],
+   "items": [
+    "o-skydive-1220"
+   ]
+  },
   {
    "at": "2026-12-20 14:38 KST",
    "count": 2,
