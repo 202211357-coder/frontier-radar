@@ -430,6 +430,10 @@
   "o-openai-voyager-1221": {
    "title": "Introducing OpenAI Voyager",
    "url": "https://openai.com/index/voyager"
+  },
+  "a-admin-api-now-returns-claude-academy-enr-1221": {
+   "title": "Admin API now returns Claude Academy enrollments",
+   "url": "https://claude.com/changelog"
   }
  },
  "events": [
@@ -2502,6 +2506,28 @@
    "ko": {
     "body": "OpenAI Voyager는 기업과 연구자들에게 오랜 문제를 해결하고 이전에는 불가능했던 결과를 달성할 수 있는 AI 기능의 한 단계 도약을 제공하는 새로운 프로그램입니다."
    }
+  },
+  {
+   "id": "a-admin-api-now-returns-claude-academy-enr-1221",
+   "date": "2026-12-21",
+   "vendor": "anthropic",
+   "type": "feature",
+   "change": "add",
+   "app": "Claude",
+   "model": "Admin API now returns Claude Academy enrollments",
+   "title": "Claude 업데이트 · 이제 관리자 API가 Claude Academy 등록을 반환합니다",
+   "summary": "Anthropic이 Claude에 새 기능을 내놨어요: “이제 관리자 API가 Claude Academy 등록을 반환합니다”.",
+   "status": "auto",
+   "src": "a-admin-api-now-returns-claude-academy-enr-1221",
+   "orig": {
+    "title": "Admin API now returns Claude Academy enrollments",
+    "summary": "Admin API now returns Claude Academy enrollments. Through the Admin API, eligible Claude Enterprise organizations can now read their current members' Claude Academy enrollments, status, and completion dates for courses that count toward the organization."
+   },
+   "plainAuto": true,
+   "ko": {
+    "body": "관리자 API를 통해 적격 Claude Enterprise 조직은 이제 현재 회원의 Claude Academy 등록, 상태 및 조직에 포함되는 과정 완료 날짜를 읽을 수 있습니다.",
+    "title": "이제 관리자 API가 Claude Academy 등록을 반환합니다"
+   }
   }
  ],
  "upcoming": [],
@@ -3762,7 +3788,7 @@
    7.5
   ]
  ],
- "checked": "2026-12-22 00:07 KST",
+ "checked": "2026-12-22 03:07 KST",
  "errors": [],
  "watch": [
   {
@@ -3781,7 +3807,7 @@
    "kind": "dated",
    "url": "https://platform.claude.com/docs/en/release-notes/overview",
    "ok": true,
-   "items": 445
+   "items": 446
   },
   {
    "id": "openai-rn",
@@ -3835,7 +3861,7 @@
    "kind": "notes",
    "url": "https://claude.com/changelog",
    "ok": true,
-   "items": 50
+   "items": 49
   },
   {
    "id": "openai-yt",
@@ -3871,7 +3897,7 @@
    "kind": "md",
    "url": "https://developers.openai.com/api/docs/changelog.md",
    "ok": true,
-   "items": 80
+   "items": 0
   },
   {
    "id": "openai-life",
@@ -3920,6 +3946,16 @@
   }
  ],
  "alerts": [
+  {
+   "at": "2026-12-22 03:07 KST",
+   "count": 1,
+   "channels": [
+    "ntfy"
+   ],
+   "items": [
+    "a-admin-api-now-returns-claude-academy-enr-1221"
+   ]
+  },
   {
    "at": "2026-12-22 00:07 KST",
    "count": 1,
