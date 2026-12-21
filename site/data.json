@@ -434,6 +434,34 @@
   "a-admin-api-now-returns-claude-academy-enr-1221": {
    "title": "Admin API now returns Claude Academy enrollments",
    "url": "https://claude.com/changelog"
+  },
+  "a-claude-opus-5-6-1221": {
+   "title": "We’ve launched Claude Opus 5.6 ( claude-opus-5-6 ), built for long-running agentic coding and knowledge work.",
+   "url": "https://platform.claude.com/docs/en/release-notes/overview"
+  },
+  "a-claude-opus-5-5-1221": {
+   "title": "Code written for Claude Opus 5.5 can break on Claude Opus 5.6, for example, if it edits a conversation’s system prompt, ",
+   "url": "https://platform.claude.com/docs/en/release-notes/overview"
+  },
+  "a-claude-sonnet-5-6-1221": {
+   "title": "We’ve launched Claude Sonnet 5.6 ( claude-sonnet-5-6 ), built for well-scoped coding, agent, and enterprise workloads.",
+   "url": "https://platform.claude.com/docs/en/release-notes/overview"
+  },
+  "a-claude-sonnet-5-5-1221": {
+   "title": "Code written for Claude Sonnet 5.5 can break on Claude Sonnet 5.6, for example, if it turns thinking off or edits a conv",
+   "url": "https://platform.claude.com/docs/en/release-notes/overview"
+  },
+  "a-claude-4-1221": {
+   "title": "We’ve launched thinking titles in beta on Claude 4 and later models.",
+   "url": "https://platform.claude.com/docs/en/release-notes/overview"
+  },
+  "o-gpt-6-2-cyber-1221": {
+   "title": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
+   "url": "https://openai.com/index/introducing-gpt-6-2-cyber"
+  },
+  "a-claude-3-1221": {
+   "title": "Introducing Claude 3D Builds, now in beta",
+   "url": "https://claude.com/changelog"
   }
  },
  "events": [
@@ -584,33 +612,6 @@
    "summary": "5.5 세대 경량 모델.",
    "status": "record",
    "src": null
-  },
-  {
-   "id": "a-sonnet55",
-   "date": "2026-09-28",
-   "vendor": "anthropic",
-   "type": "launch",
-   "model": "Claude Sonnet 5.5",
-   "title": "Claude Sonnet 5.5",
-   "summary": "5.5 세대 중형 모델.",
-   "status": "record",
-   "src": null
-  },
-  {
-   "id": "a-opus55",
-   "date": "2026-09-22",
-   "vendor": "anthropic",
-   "type": "launch",
-   "flagship": true,
-   "model": "Claude Opus 5.5",
-   "title": "Claude Opus 5.5 출시",
-   "summary": "Opus 5 대비 큰 폭 향상, 기본 설정에서 비용 40% 절감·출력 30% 이상 빠름. thinking 끄기 불가.",
-   "price": "$4 / $20 (Opus 5: $5 / $25)",
-   "context": "1M 토큰",
-   "availability": "claude-opus-5-5, 전 플랫폼",
-   "status": "verified",
-   "src": "opus55",
-   "plain": "Opus 5보다 크게 좋아졌는데 가격은 $5/$25에서 $4/$20으로 내렸어요. 기본 설정에서 비용이 40% 줄고 출력은 30% 넘게 빨라졌다고 발표했어요."
   },
   {
    "id": "g-gemini-4-carbon-1201",
@@ -2528,6 +2529,140 @@
     "body": "관리자 API를 통해 적격 Claude Enterprise 조직은 이제 현재 회원의 Claude Academy 등록, 상태 및 조직에 포함되는 과정 완료 날짜를 읽을 수 있습니다.",
     "title": "이제 관리자 API가 Claude Academy 등록을 반환합니다"
    }
+  },
+  {
+   "id": "a-claude-opus-5-6-1221",
+   "date": "2026-12-21",
+   "vendor": "anthropic",
+   "type": "launch",
+   "model": "Claude Opus 5.6",
+   "title": "Claude Opus 5.6 출시",
+   "summary": "Anthropic이 새로 낸 최상위 모델이에요. AWS, Microsoft Foundry, API에서 쓸 수 있어요.",
+   "status": "auto",
+   "src": "a-claude-opus-5-6-1221",
+   "orig": {
+    "title": "We’ve launched Claude Opus 5.6 ( claude-opus-5-6 ), built for long-running agentic coding and knowledge work.",
+    "summary": "We’ve launched Claude Opus 5.6 ( claude-opus-5-6 ), built for long-running agentic coding and knowledge work. It costs $4 USD per MTok of input and $20 USD per MTok of output. The model is available on the Claude API, Amazon Bedrock ( bedrock-runtime ) , Claude Platform on AWS , Claude Models on Google Cloud (Anthropic managed) , Claude Models on Google Cloud (Google managed) , and Claude in Microsoft Foundry . To…"
+   },
+   "plainAuto": true,
+   "ko": {
+    "body": "입력 MTok당 $4 USD, 출력 MTok당 $20 USD의 비용이 듭니다. 이 모델은 Claude API, Amazon Bedrock(bedrock-runtime), AWS의 Claude Platform, Google Cloud의 Claude Models(Anthropic 관리), Google Cloud의 Claude Models(Google 관리) 및 Microsoft Foundry의 Claude에서 사용할 수 있습니다. 에게…"
+   }
+  },
+  {
+   "id": "a-claude-opus-5-5-1221",
+   "date": "2026-12-21",
+   "vendor": "anthropic",
+   "type": "update",
+   "model": "Claude Opus 5.5",
+   "title": "Claude Opus 5.5 변경 사항",
+   "summary": "Anthropic이 Claude Opus 5.5 관련 변경을 알렸어요.",
+   "status": "auto",
+   "src": "a-claude-opus-5-5-1221",
+   "orig": {
+    "title": "Code written for Claude Opus 5.5 can break on Claude Opus 5.6, for example, if it edits a conversation’s system prompt, ",
+    "summary": "Code written for Claude Opus 5.5 can break on Claude Opus 5.6, for example, if it edits a conversation’s system prompt, tools, or earlier messages. On the new model, thinking summaries arrive after the reasoning ends , so if you show them live, add another progress indicator. Before you switch, work through the Claude Opus 5.6 migration checklist ."
+   },
+   "plainAuto": true,
+   "ko": {
+    "body": "도구 또는 이전 메시지. 새 모델에서는 추론이 끝난 후에 사고 요약이 도착하므로 이를 실시간으로 표시하는 경우 다른 진행률 표시기를 추가하세요. 전환하기 전에 Claude Opus 5.6 마이그레이션 체크리스트를 살펴보세요."
+   }
+  },
+  {
+   "id": "a-claude-sonnet-5-6-1221",
+   "date": "2026-12-21",
+   "vendor": "anthropic",
+   "type": "launch",
+   "model": "Claude Sonnet 5.6",
+   "title": "Claude Sonnet 5.6 출시",
+   "summary": "Anthropic이 새로 낸 성능과 비용의 균형을 맞춘 모델이에요. AWS, Microsoft Foundry, API에서 쓸 수 있어요.",
+   "status": "auto",
+   "src": "a-claude-sonnet-5-6-1221",
+   "orig": {
+    "title": "We’ve launched Claude Sonnet 5.6 ( claude-sonnet-5-6 ), built for well-scoped coding, agent, and enterprise workloads.",
+    "summary": "We’ve launched Claude Sonnet 5.6 ( claude-sonnet-5-6 ), built for well-scoped coding, agent, and enterprise workloads. It costs $2 USD per MTok of input and $10 USD per MTok of output. The model is available on the Claude API, Amazon Bedrock ( bedrock-runtime ) , Claude Platform on AWS , Claude Models on Google Cloud (Anthropic managed) , Claude Models on Google Cloud (Google managed) , and Claude in Microsoft…"
+   },
+   "plainAuto": true,
+   "ko": {
+    "body": "입력 MTok당 $2 USD, 출력 MTok당 $10 USD의 비용이 듭니다. 이 모델은 Claude API, Amazon Bedrock(bedrock-runtime), AWS의 Claude Platform, Google Cloud의 Claude Models(Anthropic 관리), Google Cloud의 Claude Models(Google 관리) 및 Microsoft의 Claude에서 사용할 수 있습니다."
+   }
+  },
+  {
+   "id": "a-claude-sonnet-5-5-1221",
+   "date": "2026-12-21",
+   "vendor": "anthropic",
+   "type": "update",
+   "model": "Claude Sonnet 5.5",
+   "title": "Claude Sonnet 5.5 변경 사항",
+   "summary": "Anthropic이 Claude Sonnet 5.5 관련 변경을 알렸어요.",
+   "status": "auto",
+   "src": "a-claude-sonnet-5-5-1221",
+   "orig": {
+    "title": "Code written for Claude Sonnet 5.5 can break on Claude Sonnet 5.6, for example, if it turns thinking off or edits a conv",
+    "summary": "Code written for Claude Sonnet 5.5 can break on Claude Sonnet 5.6, for example, if it turns thinking off or edits a conversation’s system prompt, tools, or earlier messages. On the new model, thinking summaries arrive after the reasoning ends , so if you show them live, add another progress indicator. Before you switch, work through the Claude Sonnet 5.6 migration checklist ."
+   },
+   "plainAuto": true,
+   "ko": {
+    "body": "ersation의 시스템 프롬프트, 도구 또는 이전 메시지. 새 모델에서는 추론이 끝난 후에 사고 요약이 도착하므로 이를 실시간으로 표시하는 경우 다른 진행률 표시기를 추가하세요. 전환하기 전에 Claude Sonnet 5.6 마이그레이션 체크리스트를 살펴보세요."
+   }
+  },
+  {
+   "id": "a-claude-4-1221",
+   "date": "2026-12-21",
+   "vendor": "anthropic",
+   "type": "launch",
+   "model": "Claude 4",
+   "title": "Claude 4 미리보기 공개",
+   "summary": "Anthropic이 새로 낸 모델이에요. 아직 미리보기 단계예요.",
+   "status": "auto",
+   "src": "a-claude-4-1221",
+   "orig": {
+    "title": "We’ve launched thinking titles in beta on Claude 4 and later models.",
+    "summary": "We’ve launched thinking titles in beta on Claude 4 and later models. These short status lines show your users what Claude is working on while it thinks. To get them in place of the thinking summary, set thinking.display to \"titles\" on a streaming request with the thinking-display-titles-2026-12-01 beta header."
+   },
+   "plainAuto": true,
+   "ko": {
+    "body": "이 짧은 상태 표시줄은 사용자에게 Claude가 생각하는 동안 작업 중인 작업을 보여줍니다. 사고 요약 대신 이를 가져오려면 thinking-display-titles-2026-12-01 베타 헤더가 있는 스트리밍 요청에서 Thinking.display를 \"제목\"으로 설정하세요."
+   }
+  },
+  {
+   "id": "o-gpt-6-2-cyber-1221",
+   "date": "2026-12-21",
+   "vendor": "openai",
+   "type": "feature",
+   "change": "add",
+   "model": "GPT‑6.2 Cyber",
+   "title": "GPT‑6.2 Cyber 기능 추가",
+   "summary": "OpenAI가 GPT‑6.2 Cyber 기능을 추가했어요.",
+   "status": "auto",
+   "src": "o-gpt-6-2-cyber-1221",
+   "orig": {
+    "title": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
+    "summary": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak. Meet GPT-6.2 Cyber, OpenAI’s newest cybersecurity model for vulnerability research and binary reverse engineering, with early access through Daybreak Red."
+   },
+   "plainAuto": true,
+   "ko": {
+    "body": "취약성 연구 및 바이너리 리버스 엔지니어링을 위한 OpenAI의 최신 사이버 보안 모델인 GPT-6.2 Cyber를 Daybreak Red를 통해 미리 체험해 보세요."
+   }
+  },
+  {
+   "id": "a-claude-3-1221",
+   "date": "2026-12-21",
+   "vendor": "anthropic",
+   "type": "launch",
+   "model": "Claude 3",
+   "title": "Claude 3 미리보기 공개",
+   "summary": "Anthropic이 새로 낸 모델이에요. 아직 미리보기 단계예요.",
+   "status": "auto",
+   "src": "a-claude-3-1221",
+   "orig": {
+    "title": "Introducing Claude 3D Builds, now in beta",
+    "summary": "Introducing Claude 3D Builds, now in beta. Describe an object you want to make, and Claude designs a 3D model you can refine, test, and build."
+   },
+   "plainAuto": true,
+   "ko": {
+    "body": "만들고 싶은 물체를 설명하면 Claude가 다듬고, 테스트하고, 만들 수 있는 3D 모델을 디자인합니다."
+   }
   }
  ],
  "upcoming": [],
@@ -3788,7 +3923,7 @@
    7.5
   ]
  ],
- "checked": "2026-12-22 03:07 KST",
+ "checked": "2026-12-22 06:07 KST",
  "errors": [],
  "watch": [
   {
@@ -3807,7 +3942,7 @@
    "kind": "dated",
    "url": "https://platform.claude.com/docs/en/release-notes/overview",
    "ok": true,
-   "items": 446
+   "items": 456
   },
   {
    "id": "openai-rn",
@@ -3861,7 +3996,7 @@
    "kind": "notes",
    "url": "https://claude.com/changelog",
    "ok": true,
-   "items": 49
+   "items": 52
   },
   {
    "id": "openai-yt",
@@ -3915,7 +4050,7 @@
    "kind": "lifecycle",
    "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations.md",
    "ok": true,
-   "items": 37
+   "items": 39
   },
   {
    "id": "gemini-life",
@@ -3942,10 +4077,26 @@
    "kind": "links",
    "url": "https://www.anthropic.com/news",
    "ok": true,
-   "items": 29
+   "items": 28
   }
  ],
  "alerts": [
+  {
+   "at": "2026-12-22 06:07 KST",
+   "count": 7,
+   "channels": [
+    "ntfy"
+   ],
+   "items": [
+    "a-claude-opus-5-6-1221",
+    "a-claude-opus-5-5-1221",
+    "a-claude-sonnet-5-6-1221",
+    "a-claude-sonnet-5-5-1221",
+    "a-claude-4-1221",
+    "o-gpt-6-2-cyber-1221",
+    "a-claude-3-1221"
+   ]
+  },
   {
    "at": "2026-12-22 03:07 KST",
    "count": 1,
