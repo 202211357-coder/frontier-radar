@@ -2329,8 +2329,8 @@
 "told": false
 },
 "openai-api": {
-"bad": 2,
-"told": false
+"bad": 3,
+"told": true
 },
 "openai-life": {
 "bad": 0,
