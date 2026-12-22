@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22",
+ "updated": "2026-12-23",
  "schedule": "3시간마다 자동 점검",
  "vendors": {
   "google": {
@@ -465,6 +465,18 @@
   },
   "a-you-can-now-choose-a-model-and-effort-le-1221": {
    "title": "You can now choose a model and effort level in Claude Duet",
+   "url": "https://claude.com/changelog"
+  },
+  "a-tune-code-review-with-eval-builder-1214": {
+   "title": "Tune code review with /eval-builder",
+   "url": "https://claude.com/changelog"
+  },
+  "a-project-tags-is-now-generally-available-1218": {
+   "title": "Project tags is now generally available",
+   "url": "https://claude.com/changelog"
+  },
+  "a-projects-can-now-message-each-other-1222": {
+   "title": "Projects can now message each other",
    "url": "https://claude.com/changelog"
   }
  },
@@ -2688,6 +2700,71 @@
    "ko": {
     "body": "Pro, Max, and Ultra 플랜의 Claude Duet에 대해 a model and effort level을 선택하세요. 조직에서 허용하는 경우 Team 플랜에서 and를 선택하세요."
    }
+  },
+  {
+   "id": "a-tune-code-review-with-eval-builder-1214",
+   "date": "2026-12-14",
+   "vendor": "anthropic",
+   "type": "feature",
+   "change": "add",
+   "app": "Claude",
+   "model": "Tune code review with /eval-builder",
+   "title": "Claude 업데이트 · /eval-builder를 사용하여 코드 검토 조정",
+   "summary": "Anthropic이 Claude에 새 기능을 내놨어요: “/eval-builder를 사용하여 코드 검토 조정”.",
+   "status": "auto",
+   "src": "a-tune-code-review-with-eval-builder-1214",
+   "orig": {
+    "title": "Tune code review with /eval-builder",
+    "summary": "Tune code review with /eval-builder. /eval-builder, now in beta in Claude Code, shows which of your past bugs /code-review would have caught, so you can tune its rules."
+   },
+   "plainAuto": true,
+   "ko": {
+    "body": "현재 Claude Code의 베타 버전인 /eval-builder는 과거 버그 /code-review 중 어떤 버그가 발견되었는지 표시하므로 규칙을 조정할 수 있습니다.",
+    "title": "/eval-builder를 사용하여 코드 검토 조정"
+   }
+  },
+  {
+   "id": "a-project-tags-is-now-generally-available-1218",
+   "date": "2026-12-18",
+   "vendor": "anthropic",
+   "type": "feature",
+   "change": "add",
+   "app": "Claude",
+   "model": "Project tags is now generally available",
+   "title": "Claude 업데이트 · Project tags 정식 출시",
+   "summary": "Anthropic이 Claude 변경 기록에 올린 소식이에요.",
+   "status": "auto",
+   "src": "a-project-tags-is-now-generally-available-1218",
+   "orig": {
+    "title": "Project tags is now generally available",
+    "summary": "Project tags is now generally available. Project tags is now generally available for eligible Claude Enterprise organizations, so you can tag projects, chats, and sessions with codes your organization already uses and see most of their spend by tag. Generally available Admin controls Usage and billing +5 Products Claude Claude Code Claude Cowork Claude Duet"
+   },
+   "plainAuto": true,
+   "ko": {
+    "body": "Project tags는 이제 자격을 갖춘 Claude Enterprise 조직에서 일반적으로 사용할 수 있으므로 조직에서 이미 사용하고 있는 코드로 프로젝트, 채팅 및 세션에 태그를 지정하고 태그별 지출 대부분을 확인할 수 있습니다."
+   }
+  },
+  {
+   "id": "a-projects-can-now-message-each-other-1222",
+   "date": "2026-12-22",
+   "vendor": "anthropic",
+   "type": "feature",
+   "change": "add",
+   "app": "Claude",
+   "model": "Projects can now message each other",
+   "title": "Claude 업데이트 · 이제 프로젝트는 서로 메시지를 보낼 수 있습니다",
+   "summary": "Anthropic이 Claude에 새 기능을 내놨어요: “이제 프로젝트는 서로 메시지를 보낼 수 있습니다”. 대상 요금제는 Pro, Max예요.",
+   "status": "auto",
+   "src": "a-projects-can-now-message-each-other-1222",
+   "orig": {
+    "title": "Projects can now message each other",
+    "summary": "Projects can now message each other. You can now let one project message your other projects, in beta on Pro, Max, and Ultra plans."
+   },
+   "plainAuto": true,
+   "ko": {
+    "body": "이제 Pro, Max 및 Ultra 플랜의 베타 버전에서 하나의 프로젝트가 다른 프로젝트에 메시지를 보낼 수 있습니다.",
+    "title": "이제 프로젝트는 서로 메시지를 보낼 수 있습니다"
+   }
   }
  ],
  "upcoming": [],
@@ -3948,7 +4025,7 @@
    7.5
   ]
  ],
- "checked": "2026-12-22 21:07 KST",
+ "checked": "2026-12-23 00:07 KST",
  "errors": [],
  "watch": [
   {
@@ -4021,7 +4098,7 @@
    "kind": "notes",
    "url": "https://claude.com/changelog",
    "ok": true,
-   "items": 53
+   "items": 55
   },
   {
    "id": "openai-yt",
@@ -4106,6 +4183,18 @@
   }
  ],
  "alerts": [
+  {
+   "at": "2026-12-23 00:07 KST",
+   "count": 3,
+   "channels": [
+    "ntfy"
+   ],
+   "items": [
+    "a-tune-code-review-with-eval-builder-1214",
+    "a-project-tags-is-now-generally-available-1218",
+    "a-projects-can-now-message-each-other-1222"
+   ]
+  },
   {
    "at": "2026-12-22 09:07 KST",
    "count": 1,
