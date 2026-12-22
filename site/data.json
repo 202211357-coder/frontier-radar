@@ -3948,10 +3948,8 @@
    7.5
   ]
  ],
- "checked": "2026-12-22 16:00 KST",
- "errors": [
-  "anthropic-yt: 503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCrDwWp7EBBv4NwvScIpBDOA"
- ],
+ "checked": "2026-12-22 18:07 KST",
+ "errors": [],
  "watch": [
   {
    "id": "gem-changelog",
@@ -4040,9 +4038,8 @@
    "name": "Anthropic YouTube",
    "kind": "atom",
    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCrDwWp7EBBv4NwvScIpBDOA",
-   "ok": false,
-   "items": 0,
-   "error": "503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCrDwWp7EBBv4NwvScIpBDOA"
+   "ok": true,
+   "items": 15
   },
   {
    "id": "deepmind-yt",
