@@ -2333,7 +2333,7 @@
 "told": false
 },
 "openai-api": {
-"bad": 8,
+"bad": 9,
 "told": true
 },
 "openai-life": {
