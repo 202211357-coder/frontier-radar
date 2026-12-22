@@ -462,6 +462,10 @@
   "a-claude-3-1221": {
    "title": "Introducing Claude 3D Builds, now in beta",
    "url": "https://claude.com/changelog"
+  },
+  "a-you-can-now-choose-a-model-and-effort-le-1221": {
+   "title": "You can now choose a model and effort level in Claude Duet",
+   "url": "https://claude.com/changelog"
   }
  },
  "events": [
@@ -2663,6 +2667,27 @@
    "ko": {
     "body": "만들고 싶은 물체를 설명하면 Claude가 다듬고, 테스트하고, 만들 수 있는 3D 모델을 디자인합니다."
    }
+  },
+  {
+   "id": "a-you-can-now-choose-a-model-and-effort-le-1221",
+   "date": "2026-12-21",
+   "vendor": "anthropic",
+   "type": "feature",
+   "change": "add",
+   "app": "Claude",
+   "model": "You can now choose a model and effort level in Claude Duet",
+   "title": "Claude 업데이트 · Claude Duet에 You can now choose a model and effort level 추가",
+   "summary": "Anthropic이 Claude 변경 기록에 올린 소식이에요. 대상 요금제는 Pro, Max, Team예요.",
+   "status": "auto",
+   "src": "a-you-can-now-choose-a-model-and-effort-le-1221",
+   "orig": {
+    "title": "You can now choose a model and effort level in Claude Duet",
+    "summary": "You can now choose a model and effort level in Claude Duet. Pick a model and effort level for Claude Duet on Pro, Max, and Ultra plans and, where your organization allows it, on Team plans."
+   },
+   "plainAuto": true,
+   "ko": {
+    "body": "Pro, Max, and Ultra 플랜의 Claude Duet에 대해 a model and effort level을 선택하세요. 조직에서 허용하는 경우 Team 플랜에서 and를 선택하세요."
+   }
   }
  ],
  "upcoming": [],
@@ -3923,7 +3948,7 @@
    7.5
   ]
  ],
- "checked": "2026-12-22 06:17 KST",
+ "checked": "2026-12-22 09:07 KST",
  "errors": [],
  "watch": [
   {
@@ -3996,7 +4021,7 @@
    "kind": "notes",
    "url": "https://claude.com/changelog",
    "ok": true,
-   "items": 52
+   "items": 53
   },
   {
    "id": "openai-yt",
@@ -4081,6 +4106,16 @@
   }
  ],
  "alerts": [
+  {
+   "at": "2026-12-22 09:07 KST",
+   "count": 1,
+   "channels": [
+    "ntfy"
+   ],
+   "items": [
+    "a-you-can-now-choose-a-model-and-effort-le-1221"
+   ]
+  },
   {
    "at": "2026-12-22 06:07 KST",
    "count": 7,
