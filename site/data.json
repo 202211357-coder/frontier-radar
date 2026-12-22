@@ -478,6 +478,10 @@
   "a-projects-can-now-message-each-other-1222": {
    "title": "Projects can now message each other",
    "url": "https://claude.com/changelog"
+  },
+  "a-the-experimental-advisor-in-claude-code--1221": {
+   "title": "The experimental advisor in Claude Code turns off in January",
+   "url": "https://claude.com/changelog"
   }
  },
  "events": [
@@ -2765,6 +2769,27 @@
     "body": "이제 Pro, Max 및 Ultra 플랜의 베타 버전에서 하나의 프로젝트가 다른 프로젝트에 메시지를 보낼 수 있습니다.",
     "title": "이제 프로젝트는 서로 메시지를 보낼 수 있습니다"
    }
+  },
+  {
+   "id": "a-the-experimental-advisor-in-claude-code--1221",
+   "date": "2026-12-21",
+   "vendor": "anthropic",
+   "type": "feature",
+   "change": "add",
+   "app": "Claude",
+   "model": "The experimental advisor in Claude Code turns off in January",
+   "title": "Claude 업데이트 · Claude Code turns off in January에 experimental advisor 추가",
+   "summary": "Anthropic이 Claude 변경 기록에 올린 소식이에요.",
+   "status": "auto",
+   "src": "a-the-experimental-advisor-in-claude-code--1221",
+   "orig": {
+    "title": "The experimental advisor in Claude Code turns off in January",
+    "summary": "The experimental advisor in Claude Code turns off in January. Starting January 5, 2027, the experimental advisor feature turns off when you use Claude Code through Anthropic's own API and apps, and for now you can turn it back on with an environment variable."
+   },
+   "plainAuto": true,
+   "ko": {
+    "body": "2027년 1월 5일부터 experimental advisor는 Anthropic 자체 API 및 앱을 통해 Claude Code를 사용할 때 turns를 끄는 기능을 제공하며, 지금은 환경 변수를 통해 다시 켤 수 있습니다."
+   }
   }
  ],
  "upcoming": [],
@@ -4025,7 +4050,7 @@
    7.5
   ]
  ],
- "checked": "2026-12-23 00:07 KST",
+ "checked": "2026-12-23 03:07 KST",
  "errors": [],
  "watch": [
   {
@@ -4044,7 +4069,7 @@
    "kind": "dated",
    "url": "https://platform.claude.com/docs/en/release-notes/overview",
    "ok": true,
-   "items": 456
+   "items": 457
   },
   {
    "id": "openai-rn",
@@ -4183,6 +4208,16 @@
   }
  ],
  "alerts": [
+  {
+   "at": "2026-12-23 03:07 KST",
+   "count": 1,
+   "channels": [
+    "ntfy"
+   ],
+   "items": [
+    "a-the-experimental-advisor-in-claude-code--1221"
+   ]
+  },
   {
    "at": "2026-12-23 00:07 KST",
    "count": 3,
