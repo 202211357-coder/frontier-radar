@@ -4050,7 +4050,7 @@
    7.5
   ]
  ],
- "checked": "2026-12-23 03:07 KST",
+ "checked": "2026-12-23 04:37 KST",
  "errors": [],
  "watch": [
   {
@@ -4069,7 +4069,7 @@
    "kind": "dated",
    "url": "https://platform.claude.com/docs/en/release-notes/overview",
    "ok": true,
-   "items": 457
+   "items": 458
   },
   {
    "id": "openai-rn",
