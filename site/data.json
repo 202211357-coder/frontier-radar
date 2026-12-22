@@ -482,6 +482,10 @@
   "a-the-experimental-advisor-in-claude-code--1221": {
    "title": "The experimental advisor in Claude Code turns off in January",
    "url": "https://claude.com/changelog"
+  },
+  "o-your-dot-can-follow-along-in-meetings-1222": {
+   "title": "Your dot can follow along in meetings",
+   "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
   }
  },
  "events": [
@@ -2790,6 +2794,24 @@
    "ko": {
     "body": "2027년 1월 5일부터 experimental advisor는 Anthropic 자체 API 및 앱을 통해 Claude Code를 사용할 때 turns를 끄는 기능을 제공하며, 지금은 환경 변수를 통해 다시 켤 수 있습니다."
    }
+  },
+  {
+   "id": "o-your-dot-can-follow-along-in-meetings-1222",
+   "date": "2026-12-22",
+   "vendor": "openai",
+   "type": "feature",
+   "change": "add",
+   "app": "ChatGPT",
+   "model": "Your dot can follow along in meetings",
+   "title": "ChatGPT 업데이트 · Your dot can follow along in meetings",
+   "summary": "OpenAI가 ChatGPT에 새 기능을 내놨어요: “Your dot can follow along in meetings”. 대상 요금제는 Business, Enterprise예요.",
+   "status": "auto",
+   "src": "o-your-dot-can-follow-along-in-meetings-1222",
+   "orig": {
+    "title": "Your dot can follow along in meetings",
+    "summary": "Your dot can follow along in meetings. With everyone’s permission, your dot can now follow along and transcribe meetings, so it can help with action items. Your dot uses your computer’s audio, so it doesn’t join the meeting as a participant. While you’re talking, you can message your dot privately to ask questions like “Did we agree to send the whole deck to the client or just the pricing slide?” Your dot can also…"
+   },
+   "plainAuto": true
   }
  ],
  "upcoming": [],
@@ -4050,7 +4072,7 @@
    7.5
   ]
  ],
- "checked": "2026-12-23 04:37 KST",
+ "checked": "2026-12-23 06:08 KST",
  "errors": [],
  "watch": [
   {
@@ -4069,7 +4091,7 @@
    "kind": "dated",
    "url": "https://platform.claude.com/docs/en/release-notes/overview",
    "ok": true,
-   "items": 458
+   "items": 460
   },
   {
    "id": "openai-rn",
@@ -4208,6 +4230,16 @@
   }
  ],
  "alerts": [
+  {
+   "at": "2026-12-23 06:08 KST",
+   "count": 1,
+   "channels": [
+    "ntfy"
+   ],
+   "items": [
+    "o-your-dot-can-follow-along-in-meetings-1222"
+   ]
+  },
   {
    "at": "2026-12-23 03:07 KST",
    "count": 1,
