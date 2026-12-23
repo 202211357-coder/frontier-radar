@@ -2803,15 +2803,19 @@
    "change": "add",
    "app": "ChatGPT",
    "model": "Your dot can follow along in meetings",
-   "title": "ChatGPT 업데이트 · Your dot can follow along in meetings",
-   "summary": "OpenAI가 ChatGPT에 새 기능을 내놨어요: “Your dot can follow along in meetings”. 대상 요금제는 Business, Enterprise예요.",
+   "title": "ChatGPT 업데이트 · 귀하의 dot은 회의를 따라갈 수 있습니다",
+   "summary": "OpenAI가 ChatGPT에 새 기능을 내놨어요: “귀하의 dot은 회의를 따라갈 수 있습니다”. 대상 요금제는 Business, Enterprise예요.",
    "status": "auto",
    "src": "o-your-dot-can-follow-along-in-meetings-1222",
    "orig": {
     "title": "Your dot can follow along in meetings",
     "summary": "Your dot can follow along in meetings. With everyone’s permission, your dot can now follow along and transcribe meetings, so it can help with action items. Your dot uses your computer’s audio, so it doesn’t join the meeting as a participant. While you’re talking, you can message your dot privately to ask questions like “Did we agree to send the whole deck to the client or just the pricing slide?” Your dot can also…"
    },
-   "plainAuto": true
+   "plainAuto": true,
+   "ko": {
+    "body": "모든 사람의 허락을 받아 이제 dot은 회의를 진행하고 기록할 수 있으므로 작업 항목에 도움이 될 수 있습니다. dot은 컴퓨터의 오디오를 사용하므로 회의에 참가자로 참여하지 않습니다. 대화하는 동안 dot에 비공개로 메시지를 보내 \"고객에게 전체 자료를 보내는 데 동의했나요, 아니면 가격 슬라이드만 보내는 데 동의했나요?\"와 같은 질문을 할 수 있습니다. dot은 또한…",
+    "title": "귀하의 dot은 회의를 따라갈 수 있습니다"
+   }
   }
  ],
  "upcoming": [],
@@ -4072,7 +4076,7 @@
    7.5
   ]
  ],
- "checked": "2026-12-23 06:08 KST",
+ "checked": "2026-12-23 09:07 KST",
  "errors": [],
  "watch": [
   {
