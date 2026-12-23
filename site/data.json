@@ -4076,8 +4076,10 @@
    7.5
   ]
  ],
- "checked": "2026-12-23 12:07 KST",
- "errors": [],
+ "checked": "2026-12-23 15:07 KST",
+ "errors": [
+  "deepmind-yt: 503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCP7jMXSY2xbc3KCAE0MHQ-A"
+ ],
  "watch": [
   {
    "id": "gem-changelog",
@@ -4175,8 +4177,9 @@
    "name": "Google DeepMind YouTube",
    "kind": "atom",
    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCP7jMXSY2xbc3KCAE0MHQ-A",
-   "ok": true,
-   "items": 15
+   "ok": false,
+   "items": 0,
+   "error": "503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCP7jMXSY2xbc3KCAE0MHQ-A"
   },
   {
    "id": "openai-api",
