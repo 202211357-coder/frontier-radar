@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "schedule": "3시간마다 자동 점검",
  "vendors": {
   "google": {
@@ -555,19 +555,6 @@
    "summary": "Astra·Sol을 의료 용도로 맞춘 구성, Responses API 제공.",
    "status": "verified",
    "src": "oaiRN",
-   "change": "add"
-  },
-  {
-   "id": "o-62chat",
-   "date": "2026-11-23",
-   "vendor": "openai",
-   "type": "feature",
-   "model": "GPT-6.2 (Chat)",
-   "title": "ChatGPT Chat 탭에 GPT-6.2",
-   "summary": "GPT-6.2 Sol 기반. Plus/Pro/Business/Enterprise.",
-   "status": "record",
-   "src": null,
-   "plain": "ChatGPT 채팅 화면의 기본 모델이 GPT-6.2(Sol 기반)로 바뀌었어요. Plus, Pro, Business, Enterprise 사용자 대상이에요.",
    "change": "add"
   },
   {
@@ -4076,7 +4063,7 @@
    7.5
   ]
  ],
- "checked": "2026-12-23 21:07 KST",
+ "checked": "2026-12-24 00:07 KST",
  "errors": [],
  "watch": [
   {
