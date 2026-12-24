@@ -67,6 +67,7 @@ function keyMetric(e) { // the one number that best sums up a release, from the 
 /* ---------- emblems (emblem.js): drawn from each company's naming motif, generated for new models too ---------- */
 const emblem = (model, vendor, cls = '', text = '') => window.FMR_EMBLEM ? window.FMR_EMBLEM.emblem(model, vendor, cls, text) : '';
 const logoOf = v => window.FMR_EMBLEM ? window.FMR_EMBLEM.logoOf(v, D.vendors[v].name) : '';
+if (window.FMR_EMBLEM) $$('.nv.sub[data-nav]').forEach(a => a.insertAdjacentHTML('afterbegin', window.FMR_EMBLEM.markOf(a.dataset.nav))); // sidebar: each company's mark
 const codeOf = m => window.FMR_EMBLEM ? window.FMR_EMBLEM.codeOf(m) : '';
 
 /* ---------- preferences ---------- */

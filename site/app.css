@@ -71,7 +71,8 @@ button{cursor:pointer}
 .nv .cnt{margin-left:auto;min-width:24px;text-align:center;font-size:13px;color:#fff;background:var(--bad);border-radius:99px;padding:1px 7px}
 .nv .cnt:empty{display:none}
 .sub{min-height:42px;padding-left:20px;font-size:15px;font-weight:500;color:var(--mute)}
-.sub::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--v);margin-right:-2px}
+.nv.sub{padding-left:17px;gap:17px}.nv.sub .mk{opacity:1}
+.sub:not(:has(.mk))::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--v);margin:0 4px 0 5px}
 .sub[aria-current=page]{color:var(--ink);font-weight:700}
 .sep{height:1px;background:var(--line);margin:8px 12px}
 .side small{display:block;padding:8px 14px 4px;font-size:13px;color:var(--mute);font-weight:600}

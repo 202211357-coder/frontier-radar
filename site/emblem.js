@@ -670,6 +670,14 @@ function emblem(model, vendor, cls = '', text = '') {
 }
 // the company's own logo, for places that stand for the company rather than one model
 function logoOf(vendor, label) { return `<fmr-emblem class="emb" role="img" aria-label="${escx(label)} 로고" data-m="${LOGO}" data-v="${escx(vendor)}" data-t=""></fmr-emblem>`; }
+// the bare mark as a small inline icon, in the company's text colour (the Gemini star in its rainbow)
+function markOf(vendor) {
+  const L = LOGOS[vendor]; if (!L) return '';
+  if (L.d) return `<svg class="mk" width="18" height="18" viewBox="0 0 24 24" fill="var(--v)" aria-hidden="true"><path d="${L.d}"/></svg>`;
+  const d = 'M' + starLine().filter((_, i) => i % 6 === 0).map(q => `${(12 + q[0] * 12.2).toFixed(2)} ${(12 + q[1] * 12.2).toFixed(2)}`).join('L') + 'Z';
+  const pools = [['r', 12, 1.5, '#f2453a'], ['y', 1.5, 12, '#f9b916'], ['g', 12, 22.5, '#1fa855']];
+  return `<svg class="mk" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><defs>${pools.map(([k, x, y, c]) => `<radialGradient id="mk-${k}" gradientUnits="userSpaceOnUse" cx="${x}" cy="${y}" r="10.5"><stop offset=".35" stop-color="${c}"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`).join('')}</defs><path d="${d}" fill="var(--v)"/>${pools.map(([k]) => `<path d="${d}" fill="url(#mk-${k})"/>`).join('')}</svg>`;
+}
 // what the codename means, for the chip under the spotlight emblem
 function codeOf(model) {
   const name = short(model), el = elementOf(name); if (el) return `${el.z} ${el.sym} · ${el.ko}`;
@@ -681,5 +689,5 @@ function codeOf(model) {
 // a model's colours, for effects around its emblem
 const palCache = new Map();
 function paletteOf(model, vendor) { const n = short(model), k = vendor + '|' + n; if (!palCache.has(k)) palCache.set(k, formationOf(n, vendor, 8).pal); return palCache.get(k); }
-window.FMR_EMBLEM = {emblem, logoOf, codeOf, elementOf, placeOf, specOf, familyOf, versionOf, paletteOf, SPEC_KO};
+window.FMR_EMBLEM = {emblem, logoOf, markOf, codeOf, elementOf, placeOf, specOf, familyOf, versionOf, paletteOf, SPEC_KO};
 })();
