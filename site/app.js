@@ -109,17 +109,18 @@ function renderBadge() {
 /* ---------- one expandable item, used everywhere ---------- */
 const FX_ICON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.4 2.4M15.3 15.3l2.4 2.4M6.3 17.7l2.4-2.4M15.3 8.7l2.4-2.4"/></svg>';
 const STAR = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.5 5.3 5.8.7-4.3 4 1.1 5.8L12 16.6l-5.1 2.8 1.1-5.8-4.3-4 5.8-.7z"/></svg>';
+const vtag = v => `<span class="vt">${window.FMR_EMBLEM ? window.FMR_EMBLEM.markOf(v, 15) : ''}${esc(D.vendors[v].short)}</span>`; // the company's mark and name
 function item(e, o = {}) {
   const so = src(e.src), on = marks.includes(e.id);
   if (e.type === 'feature') return `<details class="it fx ${VC[e.vendor]}${o.icon ? ' has-ic' : ''}" data-id="${esc(e.id)}"><summary>${o.icon ? `<span class="ic fxi" aria-hidden="true">${FX_ICON}</span>` : ''}<span class="tx">
-    <span class="meta">${o.noVendor ? '' : `<span class="vt">${esc(D.vendors[e.vendor].short)}</span>`}${o.noDate ? '' : `<span class="num">${esc(md(e.date))}</span>`}<span class="tg t-feature">${esc(typeLabel(e))}</span></span>
+    <span class="meta">${o.noVendor ? '' : vtag(e.vendor)}${o.noDate ? '' : `<span class="num">${esc(md(e.date))}</span>`}<span class="tg t-feature">${esc(typeLabel(e))}</span></span>
     <b class="t">${esc(e.app ? e.title : featName(e))}<span class="chev" aria-hidden="true">›</span></b><p class="s">${esc(e.plain || e.summary)}</p></span>
     <span class="side2">${badge(e)}<button type="button" class="star" data-star="${esc(e.id)}" aria-pressed="${on}" aria-label="${on ? '북마크 해제' : '북마크'}">${STAR}</button></span></summary>
     <div class="ex">${e.app || (e.type === 'feature' && e.ko) ? '' : `<p class="s2">${esc(e.title)}${e.summary && e.summary !== (e.plain || e.summary) ? ` · ${esc(e.summary)}` : ''}</p>`}${origLine(e)}<div class="acts">${so ? extLink(so.url, '공식 출처 ↗', 'lnk') : ''}${o.coLink ? `<a class="lnk" href="#${e.vendor}">${esc(D.vendors[e.vendor].short)} 페이지 →</a>` : ''}</div></div></details>`;
   const km = keyMetric(e);
   const rows = [['가격', e.price], ['컨텍스트', e.context], ['제공', e.availability]].filter(r => r[1]);
   return `<details class="it ${VC[e.vendor]}${o.icon ? ' has-ic' : ''}" data-id="${esc(e.id)}"><summary>${o.icon ? `<span class="ic${e.type === 'retire' ? ' gone' : ''}">${emblem(e.model, e.vendor, '', e.summary)}</span>` : ''}<span class="tx">
-    <span class="meta">${o.noVendor ? '' : `<span class="vt">${esc(D.vendors[e.vendor].short)}</span>`}${o.noDate ? '' : `<span class="num">${esc(md(e.date))}</span>`}<span class="tg t-${esc(e.type)}">${esc(typeLabel(e))}</span></span>
+    <span class="meta">${o.noVendor ? '' : vtag(e.vendor)}${o.noDate ? '' : `<span class="num">${esc(md(e.date))}</span>`}<span class="tg t-${esc(e.type)}">${esc(typeLabel(e))}</span></span>
     <b class="t">${esc(e.title)}<span class="chev" aria-hidden="true">›</span></b><p class="s">${esc(e.summary)}</p>${km ? `<span class="km">${esc(km.label)} <b class="num">${esc(km.value)}</b></span>` : ''}</span>
     <span class="side2">${badge(e)}<button type="button" class="star" data-star="${esc(e.id)}" aria-pressed="${on}" aria-label="${on ? '북마크 해제' : '북마크'}">${STAR}</button></span></summary>
     <div class="ex">${e.plain ? `<p class="plain">${esc(e.plain)}${e.plainAuto && !e.orig ? ' <span class="tg auto" title="공식 문서의 내용으로 자동 작성">자동 작성</span>' : ''}</p>` : ''}${origLine(e)}<div>${stTag(e)} <span class="num" style="color:var(--mute);font-size:13px">${esc(e.date)} · ${esc(ago(e.date))}</span>${km && km.note ? ` <span class="note" style="display:inline">${esc(km.label)}: ${esc(km.note)}</span>` : ''}</div>

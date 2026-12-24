@@ -120,7 +120,8 @@ main{min-width:0}
 .fc .hl b{color:var(--v)}
 .fc .go{margin-top:auto;font-size:14px;font-weight:700;color:var(--v)}
 .vt{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--v);white-space:nowrap}
-.vt::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--v)}
+.vt .mk{flex:none}
+.vt:not(:has(.mk))::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--v)}
 .bd{display:inline-flex;align-items:center;justify-content:center;min-width:3.8em;padding:5px 12px;border-radius:99px;font-size:13px;font-weight:700;white-space:nowrap;background:var(--line2);color:var(--mute);transition:background .4s,color .4s}
 .bd.new{background:var(--okbg);color:var(--ok)}
 .bd.bad{background:var(--badbg);color:var(--bad)}

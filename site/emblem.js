@@ -671,12 +671,13 @@ function emblem(model, vendor, cls = '', text = '') {
 // the company's own logo, for places that stand for the company rather than one model
 function logoOf(vendor, label) { return `<fmr-emblem class="emb" role="img" aria-label="${escx(label)} 로고" data-m="${LOGO}" data-v="${escx(vendor)}" data-t=""></fmr-emblem>`; }
 // the bare mark as a small inline icon, in the company's text colour (the Gemini star in its rainbow)
-function markOf(vendor) {
-  const L = LOGOS[vendor]; if (!L) return '';
-  if (L.d) return `<svg class="mk" width="18" height="18" viewBox="0 0 24 24" fill="var(--v)" aria-hidden="true"><path d="${L.d}"/></svg>`;
-  const d = 'M' + starLine().filter((_, i) => i % 6 === 0).map(q => `${(12 + q[0] * 12.2).toFixed(2)} ${(12 + q[1] * 12.2).toFixed(2)}`).join('L') + 'Z';
+let markN = 0, starD = '';
+function markOf(vendor, px = 18) {
+  const L = LOGOS[vendor], id = 'mk' + markN++; if (!L) return ''; // ids are per icon: a gradient inside a hidden icon would not paint
+  if (L.d) return `<svg class="mk" width="${px}" height="${px}" viewBox="0 0 24 24" fill="var(--v)" aria-hidden="true"><path d="${L.d}"/></svg>`;
+  const d = starD ||= 'M' + starLine().filter((_, i) => i % 12 === 0).map(q => `${(12 + q[0] * 12.2).toFixed(2)} ${(12 + q[1] * 12.2).toFixed(2)}`).join('L') + 'Z';
   const pools = [['r', 12, 1.5, '#f2453a'], ['y', 1.5, 12, '#f9b916'], ['g', 12, 22.5, '#1fa855']];
-  return `<svg class="mk" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><defs>${pools.map(([k, x, y, c]) => `<radialGradient id="mk-${k}" gradientUnits="userSpaceOnUse" cx="${x}" cy="${y}" r="10.5"><stop offset=".35" stop-color="${c}"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`).join('')}</defs><path d="${d}" fill="var(--v)"/>${pools.map(([k]) => `<path d="${d}" fill="url(#mk-${k})"/>`).join('')}</svg>`;
+  return `<svg class="mk" width="${px}" height="${px}" viewBox="0 0 24 24" aria-hidden="true"><defs>${pools.map(([k, x, y, c]) => `<radialGradient id="${id}${k}" gradientUnits="userSpaceOnUse" cx="${x}" cy="${y}" r="10.5"><stop offset=".35" stop-color="${c}"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`).join('')}</defs><path d="${d}" fill="var(--v)"/>${pools.map(([k]) => `<path d="${d}" fill="url(#${id}${k})"/>`).join('')}</svg>`;
 }
 // what the codename means, for the chip under the spotlight emblem
 function codeOf(model) {
