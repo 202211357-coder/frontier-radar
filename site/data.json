@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24",
+ "updated": "2026-12-25",
  "schedule": "3시간마다 자동 점검",
  "vendors": {
   "google": {
@@ -548,18 +548,6 @@
    "price": "$2 / $10 (11-30까지) → $4 / $20",
    "status": "verified",
    "src": "gemCL"
-  },
-  {
-   "id": "o-health",
-   "date": "2026-11-24",
-   "vendor": "openai",
-   "type": "feature",
-   "model": "Healthcare configs",
-   "title": "API 헬스케어 모델 구성",
-   "summary": "Astra·Sol을 의료 용도로 맞춘 구성, Responses API 제공.",
-   "status": "verified",
-   "src": "oaiRN",
-   "change": "add"
   },
   {
    "id": "o-62",
@@ -4088,7 +4076,7 @@
    7.5
   ]
  ],
- "checked": "2026-12-24 21:07 KST",
+ "checked": "2026-12-25 00:07 KST",
  "errors": [],
  "watch": [
   {
