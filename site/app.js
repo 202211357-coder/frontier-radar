@@ -66,6 +66,7 @@ function keyMetric(e) { // the one number that best sums up a release, from the 
 
 /* ---------- emblems (emblem.js): drawn from each company's naming motif, generated for new models too ---------- */
 const emblem = (model, vendor, cls = '', text = '') => window.FMR_EMBLEM ? window.FMR_EMBLEM.emblem(model, vendor, cls, text) : '';
+const logoOf = v => window.FMR_EMBLEM ? window.FMR_EMBLEM.logoOf(v, D.vendors[v].name) : '';
 const codeOf = m => window.FMR_EMBLEM ? window.FMR_EMBLEM.codeOf(m) : '';
 
 /* ---------- preferences ---------- */
@@ -217,7 +218,7 @@ function renderWatch() {
     const nx = D.upcoming.filter(u => u.vendor === v && diff(u.date) >= 0).sort((a, b) => a.date < b.date ? -1 : 1)[0];
     const n30 = evs.filter(e => e.type === 'launch' && diff(e.date) >= -SHOW_DAYS).length;
     const dex = dexOf(v);
-    return `<a class="tile glass press ${VC[v]}" href="#${v}">${fl ? `<span class="tile-art">${emblem(fl.model, v)}</span>` : ''}<h3>${esc(D.vendors[v].name)}</h3><p>${esc(D.vendors[v].intro || '')}</p>
+    return `<a class="tile glass press ${VC[v]}" href="#${v}"><span class="tile-art">${logoOf(v)}</span><h3>${esc(D.vendors[v].name)}</h3><p>${esc(D.vendors[v].intro || '')}</p>
       <dl><dt>최신 플래그십</dt><dd>${esc(fl ? short(fl.model) : '—')}<small>${fl ? `<span class="nw">${esc(md(fl.date))} 출시</span> · <span class="nw">${esc(ago(fl.date))}</span>` : ''}</small></dd>
       <dt>최근 2주</dt><dd>출시 ${n30}건</dd>
       <dt>모델 도감</dt><dd>현재 라인업 ${dex.length}종<small>${esc(dex.map(x => x.name.replace(/^(Gemini|Claude) (\d[\d.]* )?/, '').replace(/^GPT-[\d.]+ /, '')).join(' · '))}${dex.some(x => x.state !== 'live') ? ` · 퇴역 예정 ${dex.filter(x => x.state !== 'live').length}` : ''}</small></dd>
@@ -366,7 +367,7 @@ function renderCo(v) {
   const evs = D.events.filter(e => e.vendor === v), fl = evs.filter(e => e.flagship).sort(byDate)[0];
   const ups = D.upcoming.filter(u => u.vendor === v && diff(u.date) >= 0).sort((a, b) => a.date < b.date ? -1 : 1);
   $('#v-co').className = 'view ' + VC[v];
-  $('#ch').innerHTML = `<div class="ch-t">${fl ? `<span class="ch-art float">${emblem(fl.model, v)}</span>` : ''}<div><h1>${esc(D.vendors[v].name)}</h1><p>${esc(D.vendors[v].intro || '')}. 최신 플래그십은 <b>${esc(fl ? short(fl.model) : '—')}</b>${fl ? ` (${esc(md(fl.date))}, ${esc(ago(fl.date))})` : ''}입니다.</p></div></div>
+  $('#ch').innerHTML = `<div class="ch-t"><span class="ch-art float">${logoOf(v)}</span><div><h1>${esc(D.vendors[v].name)}</h1><p>${esc(D.vendors[v].intro || '')}. 최신 플래그십은 <b>${esc(fl ? short(fl.model) : '—')}</b>${fl ? ` (${esc(md(fl.date))}, ${esc(ago(fl.date))})` : ''}입니다.</p></div></div>
     <div class="mini"><div class="glass">2주 출시<b class="num">${evs.filter(e => e.type === 'launch' && diff(e.date) >= -SHOW_DAYS).length}건</b></div><div class="glass">2주 기능·변경<b class="num">${evs.filter(e => e.type !== 'launch' && diff(e.date) >= -SHOW_DAYS).length}건</b></div><div class="glass">다음 예정 변경<b class="num">${ups[0] ? dday(ups[0].date) : '—'}</b></div></div>`;
   if (coFx) coFx.set($('#ch .ch-art fmr-emblem'));
   tAll = false; renderTimeline();

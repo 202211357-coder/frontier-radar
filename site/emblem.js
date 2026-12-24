@@ -16,6 +16,8 @@
    - Claude (literary forms): Haiku seventeen beads in 5-7-5 read by a passing light; Sonnet fourteen lines, eight and
      six, rhyming lines sharing a colour; Opus one unbroken line, a (2,5) torus knot; Fable an open book with a plume
      rising from the spine; Mythos constellations on a celestial sphere. Anything else is the Claude burst.
+   The company tiles and headers show the company's own logo instead: the Gemini sparkle in its rainbow, the OpenAI
+   blossom and the Claude burst, each in the company's colour.
    Large emblems animate while on screen and assemble from scattered particles when they appear; tiles and cards
    animate under the pointer; list icons are still. Reduced motion and the calm setting keep every emblem still. */
 (() => {
@@ -436,8 +438,67 @@ function anthropicOf(name, N, rnd) {
   const l = litOf(name);
   return ({haiku, sonnet, opus, fable, mythos}[l && l.kind] || burst)(N, rnd);
 }
+
+// Company logos ------------------------------------------------------------------------------------------
+// the mark itself is drawn crisp (24-unit paths from Simple Icons; Gemini keeps this site's own sparkle, in its rainbow),
+// with light running along its outline and a little dust round it
+const LOGO = '@logo';
+const LOGOS = {
+  google: {pal: ['#5aa2ff', '#ff6b62', '#ffd24a', '#4fdc8c', '#ffffff'], bg: ['#132a5e', '#040817']},
+  openai: {pal: ['#2fd6a0', '#e9fff6', '#0f9d74'], bg: ['#07402f', '#02100c'], k: 6.1,
+    d: 'M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z'},
+  anthropic: {pal: ['#ff8a5e', '#ffe6d8', '#e0663f'], bg: ['#4a1d0d', '#150703'], k: 6.1,
+    d: 'm4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z'}};
+const starLine = () => sparklePath(720, .92, .98, 3.1);
+function logo(vendor, N, rnd) {
+  const L = LOGOS[vendor] || LOGOS.anthropic, M = 1440, C = new Uint8Array(N), U = new Float32Array(N), O = new Float32Array(N * 3), K = new Uint8Array(N);
+  if (!L.line) {
+    if (!L.d) L.line = starLine();
+    else {
+      const e = document.createElementNS('http://www.w3.org/2000/svg', 'path'); e.setAttribute('d', L.d);
+      const T = e.getTotalLength(); L.line = Array.from({length: M}, (_, i) => { const q = e.getPointAtLength(T * i / M); return [(q.x - 12) * L.k / RAD, (q.y - 12) * L.k / RAD]; });
+    }
+  }
+  const P = L.line, n = P.length;
+  for (let i = 0; i < N; i++) {
+    const j = i * 3; U[i] = rnd(); K[i] = rnd() < .8 ? 0 : 1;
+    if (K[i]) { const a = rnd() * TAU, r = 1.02 + rnd() * .34; O[j] = Math.cos(a) * r; O[j + 1] = Math.sin(a) * r; O[j + 2] = rnd() * TAU; }
+    else { O[j] = gauss(rnd) * .005; O[j + 1] = gauss(rnd) * .005; }
+    const q = K[i] ? [O[j], O[j + 1]] : P[(U[i] * n) | 0];
+    C[i] = vendor === 'google' ? (rnd() < .12 ? 4 : hueAt(q[0], q[1])) : rnd() < .25 ? 1 : 0;
+  }
+  const f = make(N, L.pal, L.bg, {spin: 0, sway: 0}, C, (t, X, Y, Z, A) => {
+    for (let i = 0; i < N; i++) {
+      const j = i * 3; Z[i] = 0;
+      if (K[i]) { const w = O[j + 2]; X[i] = O[j] + .03 * Math.sin(t * .5 + w); Y[i] = O[j + 1] + .03 * Math.cos(t * .4 + w); A[i] = .22 + .2 * Math.sin(t * 1.1 + w); continue; }
+      const p = P[(U[i] * n) | 0], e = frac(U[i] - t * .12), m = Math.min(e, 1 - e);
+      X[i] = p[0] + O[j]; Y[i] = p[1] + O[j + 1]; A[i] = .07 + .95 * Math.exp(-m * m * 420);
+    }
+  });
+  f.mark = vendor; return f;
+}
+// where each of the Gemini star's colours sits: red on top, yellow left, green below, blue right and in the middle
+const hueAt = (x, y) => Math.abs(y) > Math.abs(x) ? (y < 0 ? 1 : 3) : x < 0 ? 2 : 0;
+function drawMark(ctx, vendor) {
+  const L = LOGOS[vendor] || LOGOS.anthropic, p = new Path2D();
+  ctx.save(); ctx.translate(CX, CY);
+  if (L.d) {
+    p.addPath(new Path2D(L.d), new DOMMatrix([L.k, 0, 0, L.k, -12 * L.k, -12 * L.k]));
+    const g = ctx.createLinearGradient(-50, -70, 50, 70); g.addColorStop(0, '#fff'); g.addColorStop(.28, L.pal[0]); g.addColorStop(1, L.pal[2]); ctx.fillStyle = g;
+  } else {
+    starLine().forEach((q, i) => i ? p.lineTo(q[0] * RAD, q[1] * RAD) : p.moveTo(q[0] * RAD, q[1] * RAD)); p.closePath();
+    ctx.fillStyle = L.pal[0];
+  }
+  ctx.shadowColor = L.pal[0]; ctx.shadowBlur = 14; ctx.fill(p); ctx.shadowColor = 'transparent';
+  if (!L.d) { // the rainbow, one soft pool of colour per point of the star
+    ctx.clip(p);
+    for (const [x, y, c] of [[0, -58, 1], [-54, 0, 2], [0, 58, 3]]) { const [r, g, b] = rgb(L.pal[c]), q = ctx.createRadialGradient(x, y, 2, x, y, 58); q.addColorStop(0, `rgba(${r},${g},${b},1)`); q.addColorStop(.45, `rgba(${r},${g},${b},.9)`); q.addColorStop(1, `rgba(${r},${g},${b},0)`); ctx.fillStyle = q; ctx.fillRect(-70, -70, 140, 140); }
+  }
+  ctx.restore();
+}
 function formationOf(name, vendor, N) {
   const rnd = rngOf(seedOf(vendor + '|' + name));
+  if (name === LOGO) return logo(vendor, N, rnd);
   return vendor === 'google' ? geminiOf(name, N, rnd) : vendor === 'openai' ? openaiOf(name, N, rnd) : anthropicOf(name, N, rnd);
 }
 
@@ -522,7 +583,7 @@ function layers(name, vendor, spec, size) { // glass body and glass front, kept 
   if (layersCache.has(key)) return layersCache.get(key);
   const [px, N] = SIZE[size], f = formationOf(name, vendor, N), mk = () => { const c = document.createElement('canvas'); c.width = c.height = px; const x = c.getContext('2d'); x.scale(px / 216, px / 216); return [c, x]; };
   const [bc, bx] = mk(), [fc, fx] = mk();
-  back(bx, f); front(fx, f);
+  back(bx, f); if (f.mark) drawMark(bx, f.mark); front(fx, f);
   if (size !== 'icon') { chip(fx, versionOf(name)); if (spec) badge(fx, spec, HUE[vendor] ?? HUE.anthropic); }
   const L = {f, back: bc, front: fc, px}; layersCache.set(key, L); return L;
 }
@@ -607,6 +668,8 @@ function emblem(model, vendor, cls = '', text = '') {
   const name = short(model), spec = specOf(name, text);
   return `<fmr-emblem class="emb ${escx(cls)}" role="img" aria-label="${escx(name)} 상징" data-m="${escx(name)}" data-v="${escx(vendor)}" data-t="${spec}"></fmr-emblem>`;
 }
+// the company's own logo, for places that stand for the company rather than one model
+function logoOf(vendor, label) { return `<fmr-emblem class="emb" role="img" aria-label="${escx(label)} 로고" data-m="${LOGO}" data-v="${escx(vendor)}" data-t=""></fmr-emblem>`; }
 // what the codename means, for the chip under the spotlight emblem
 function codeOf(model) {
   const name = short(model), el = elementOf(name); if (el) return `${el.z} ${el.sym} · ${el.ko}`;
@@ -618,5 +681,5 @@ function codeOf(model) {
 // a model's colours, for effects around its emblem
 const palCache = new Map();
 function paletteOf(model, vendor) { const n = short(model), k = vendor + '|' + n; if (!palCache.has(k)) palCache.set(k, formationOf(n, vendor, 8).pal); return palCache.get(k); }
-window.FMR_EMBLEM = {emblem, codeOf, elementOf, placeOf, specOf, familyOf, versionOf, paletteOf, SPEC_KO};
+window.FMR_EMBLEM = {emblem, logoOf, codeOf, elementOf, placeOf, specOf, familyOf, versionOf, paletteOf, SPEC_KO};
 })();
