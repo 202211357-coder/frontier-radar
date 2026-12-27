@@ -1,0 +1,76 @@
+name: Prism browser checks
+
+on:
+  workflow_run:
+    workflows: [track-frontier-models]
+    branches: [main]
+    types: [completed]
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/prism-checks.yml
+      - tests/**
+
+permissions: {}
+
+jobs:
+  deployment:
+    # The tracker also supports notification-only runs where deploy is skipped.
+    if: >-
+      github.event_name == 'workflow_run' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    permissions:
+      actions: read
+    outputs:
+      deployed: ${{ steps.check.outputs.deployed }}
+    steps:
+      - id: check
+        name: Confirm that Pages was deployed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          result=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/jobs" \
+            --jq '.jobs[] | select(.name == "deploy") | .conclusion')
+          case "$result" in
+            success) echo "deployed=true" >> "$GITHUB_OUTPUT" ;;
+            skipped) echo "deployed=false" >> "$GITHUB_OUTPUT" ;;
+            *) echo "::error::Cannot confirm the Pages deployment"; exit 1 ;;
+          esac
+
+  chrome:
+    needs: deployment
+    if: >-
+      always() && !cancelled() && github.ref == 'refs/heads/main' &&
+      (github.event_name != 'workflow_run' || needs.deployment.outputs.deployed == 'true')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: tests
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /site/prism/
+            /tests/
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Install pinned browser test dependencies
+        run: |
+          google-chrome --version
+          npm ci --ignore-scripts --no-audit --no-fund
+      - name: Run UI and security regression tests
+        run: npm test
+      - name: Verify the public Pages site
+        run: npm run test:pages

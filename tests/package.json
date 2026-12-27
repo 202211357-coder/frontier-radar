@@ -1,0 +1,11 @@
+{
+  "name": "prism-browser-checks",
+  "private": true,
+  "scripts": {
+    "test": "node check-prism.cjs",
+    "test:pages": "node --test prism-pages.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}

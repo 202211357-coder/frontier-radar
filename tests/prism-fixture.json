@@ -1,0 +1,368 @@
+{
+  "checked": "2026-12-04 12:07 KST",
+  "watch": [
+    {
+      "id": "gem-changelog",
+      "ok": true
+    },
+    {
+      "id": "claude-rn",
+      "ok": true
+    },
+    {
+      "id": "openai-rn",
+      "ok": true
+    },
+    {
+      "id": "openai-news",
+      "ok": true
+    },
+    {
+      "id": "google-ai",
+      "ok": true
+    },
+    {
+      "id": "deepmind",
+      "ok": true
+    },
+    {
+      "id": "anthropic-news",
+      "ok": true
+    }
+  ],
+  "events": [
+    {
+      "id": "g-genie4",
+      "vendor": "google",
+      "type": "feature",
+      "model": "Genie 4",
+      "title": "Genie 4 월드 모델 API 공개",
+      "plain": "글이나 이미지로 시작해 직접 돌아다니며 조작할 수 있는 가상 세계 영상을 실시간으로 만들어 주는 월드 모델이에요.",
+      "summary": "Interactions API GA. 720p/24fps 인터랙티브 월드 생성.",
+      "date": "2026-11-19",
+      "change": "add",
+      "src": "gemCL"
+    },
+    {
+      "id": "g-neon",
+      "vendor": "google",
+      "type": "launch",
+      "model": "Gemini 4 Neon",
+      "title": "Gemini 4 Neon 출시",
+      "plain": "Gemini 4 Carbon에 가까운 추론 능력을 작업당 약 32% 낮은 비용으로 쓰는 모델이에요. 100만 토큰 문맥으로 긴 코드와 문서를 한 번에 다루고, Gemini 앱에서는 3.1 Pro를 대신해요.",
+      "summary": "Carbon 급 추론을 더 낮은 작업당 비용으로. AA Intelligence Index 61(xhigh, 3위). Gemini 앱에서 3.1 Pro를 대체.",
+      "date": "2026-11-18",
+      "src": "neon"
+    },
+    {
+      "id": "g-hydrogen",
+      "vendor": "google",
+      "type": "launch",
+      "model": "Gemini 4 Hydrogen",
+      "title": "Gemini 4 Hydrogen GA",
+      "plain": "Gemini 4 가운데 빠르고 저렴한 일상용 모델이에요. Antigravity 에이전트의 기본 모델로 쓰여요.",
+      "summary": "빠른 일상용 모델. xhigh thinking 추가, Antigravity 기본 모델.",
+      "date": "2026-11-12",
+      "src": "gemCL"
+    },
+    {
+      "id": "g-decision1",
+      "vendor": "google",
+      "type": "feature",
+      "model": "Gemini Decision 1",
+      "title": "Gemini Decision 1 + Decisions API",
+      "plain": "의사결정 지원에 특화된 Gemini 모델과, 이를 쓰는 전용 Decisions API가 공개됐어요.",
+      "summary": "의사결정 특화 모델과 전용 API 공개.",
+      "date": "2026-11-11",
+      "change": "add",
+      "src": "gemCL"
+    },
+    {
+      "id": "g-carbon",
+      "vendor": "google",
+      "type": "launch",
+      "model": "Gemini 4 Carbon",
+      "title": "Gemini 4 Carbon GA",
+      "plain": "Gemini 4에서 가장 깊게 생각하는 모델이에요. 여러 파일에 걸친 코딩 작업과 문서 근거 확인에 강하고, 11월 30일까지는 할인가로 쓸 수 있어요.",
+      "summary": "심층 추론 모델. 저장소 단위 빌드·검증 루프, 문서 근거 정확도 강화.",
+      "date": "2026-11-10",
+      "src": "carbon"
+    },
+    {
+      "id": "g-omni12",
+      "vendor": "google",
+      "type": "feature",
+      "model": "Gemini Omni 1.2 Flash",
+      "title": "Gemini Omni 1.2 Flash GA",
+      "plain": "영상을 만들어 내는 Gemini Omni의 새 버전이에요. 이전 1.1 Flash는 12월 3일부터 자동으로 1.2로 넘어가요.",
+      "summary": "비디오 출력 $12/1M. omni-1.1-flash는 12-03부터 1.2로 라우팅.",
+      "date": "2026-11-05",
+      "change": "add",
+      "src": "gemCL"
+    },
+    {
+      "id": "g-argon",
+      "vendor": "google",
+      "type": "launch",
+      "model": "Gemini 4 Argon",
+      "title": "Gemini 4 Argon GA",
+      "summary": "Carbon보다 턴당 사고 토큰이 적고 빠른 모델. Neon이 후속.",
+      "date": "2026-10-13",
+      "src": "gemCL"
+    },
+    {
+      "id": "o-health",
+      "vendor": "openai",
+      "type": "feature",
+      "model": "Healthcare configs",
+      "title": "API 헬스케어 모델 구성",
+      "summary": "Astra·Sol을 의료 용도로 맞춘 구성, Responses API 제공.",
+      "date": "2026-11-24",
+      "change": "add",
+      "src": "oaiRN"
+    },
+    {
+      "id": "o-62chat",
+      "vendor": "openai",
+      "type": "feature",
+      "model": "GPT-6.2 (Chat)",
+      "title": "ChatGPT Chat 탭에 GPT-6.2",
+      "plain": "ChatGPT 채팅 화면의 기본 모델이 GPT-6.2(Sol 기반)로 바뀌었어요. Plus, Pro, Business, Enterprise 사용자 대상이에요.",
+      "summary": "GPT-6.2 Sol 기반. Plus/Pro/Business/Enterprise.",
+      "date": "2026-11-23",
+      "change": "add",
+      "src": null
+    },
+    {
+      "id": "o-live11",
+      "vendor": "openai",
+      "type": "feature",
+      "model": "GPT-Live-1.1",
+      "title": "GPT-Live-1.1 풀듀플렉스 음성",
+      "plain": "말하는 도중에도 끊김 없이 듣고 대답하는 실시간 음성 대화 모델이에요.",
+      "summary": "활성 $0.05/분 · 대기 $0.02/분.",
+      "date": "2026-11-21",
+      "change": "add",
+      "src": null
+    },
+    {
+      "id": "o-62",
+      "vendor": "openai",
+      "type": "launch",
+      "model": "GPT-6.2 Astra / Sol",
+      "title": "GPT-6.2 Astra·Sol 출시",
+      "plain": "Astra는 어려운 전문 작업용 최상위 모델, Sol은 일상 업무용 실속 모델이에요. OpenAI는 둘 다 이전 세대보다 적은 출력 토큰으로 더 나은 결과를 낸다고 발표했어요.",
+      "summary": "Astra는 복잡한 전문 작업용, Sol은 일상용. 둘 다 더 적은 출력 토큰으로 더 나은 결과를 낸다고 발표.",
+      "date": "2026-11-17",
+      "src": "gpt62"
+    },
+    {
+      "id": "o-cyber",
+      "vendor": "openai",
+      "type": "feature",
+      "model": "GPT-6 Cyber",
+      "title": "GPT-6 Cyber",
+      "summary": "보안 특화 모델. gpt-5.5-cyber-preview는 2027-02-01 종료 공지.",
+      "date": "2026-11-05",
+      "change": "add",
+      "src": null
+    },
+    {
+      "id": "o-img26",
+      "vendor": "openai",
+      "type": "feature",
+      "model": "GPT Image 2.6",
+      "title": "GPT Image 2.6",
+      "summary": "이미지 생성 모델 업데이트.",
+      "date": "2026-11-04",
+      "change": "add",
+      "src": null
+    },
+    {
+      "id": "o-rosalind",
+      "vendor": "openai",
+      "type": "feature",
+      "model": "GPT-6 Rosalind Research",
+      "title": "GPT-6 Rosalind Research (제한 공개)",
+      "plain": "생명과학 연구를 돕는 연구용 GPT-6 모델이에요. 승인된 연구 기관만 쓸 수 있어요.",
+      "summary": "승인된 연구 고객 한정, Work·Codex·API(gpt-6-rosalind). Chat 탭 미제공.",
+      "date": "2026-10-30",
+      "change": "add",
+      "src": "oaiRN"
+    },
+    {
+      "id": "o-terra61",
+      "vendor": "openai",
+      "type": "launch",
+      "model": "GPT-6.1 Terra",
+      "title": "GPT-6.1 Terra",
+      "plain": "GPT-6.1 세대의 저가형 모델이에요. 이미지 이해, 컴퓨터 조작, 글쓰기를 $1/$5의 낮은 가격으로 처리해요.",
+      "summary": "시각 추론·컴퓨터 사용·글쓰기. API와 ChatGPT Work·Codex.",
+      "date": "2026-10-26",
+      "src": "oaiRN"
+    },
+    {
+      "id": "o-6sol",
+      "vendor": "openai",
+      "type": "launch",
+      "model": "GPT-6 Sol / Luna",
+      "title": "GPT-6 Sol·Luna",
+      "summary": "GPT-6 경량 라인업.",
+      "date": "2026-09-22",
+      "src": null
+    },
+    {
+      "id": "a-fable52",
+      "vendor": "anthropic",
+      "type": "launch",
+      "model": "Claude Fable 5.2 / Mythos 5.2",
+      "title": "Claude Fable 5.2·Mythos 5.2 출시",
+      "plain": "Anthropic이 일반에 공개한 가장 강력한 모델이에요. 코딩, 과학 연구, 컴퓨터 조작 점수가 5.1보다 크게 올랐고 출력은 최대 30% 빨라졌어요. 보안 연구용 Mythos 5.2는 인증된 조직만 써요.",
+      "summary": "코딩·추론·비전 강화, 출력 최대 30% 빠름, 안전장치 오탐 약 55% 감소. Mythos는 인증 조직 한정.",
+      "date": "2026-11-09",
+      "src": "fable52"
+    },
+    {
+      "id": "a-haiku55",
+      "vendor": "anthropic",
+      "type": "launch",
+      "model": "Claude Haiku 5.5",
+      "title": "Claude Haiku 5.5",
+      "summary": "5.5 세대 경량 모델.",
+      "date": "2026-10-07",
+      "src": null
+    },
+    {
+      "id": "a-sonnet55",
+      "vendor": "anthropic",
+      "type": "launch",
+      "model": "Claude Sonnet 5.5",
+      "title": "Claude Sonnet 5.5",
+      "summary": "5.5 세대 중형 모델.",
+      "date": "2026-09-28",
+      "src": null
+    },
+    {
+      "id": "a-opus55",
+      "vendor": "anthropic",
+      "type": "launch",
+      "model": "Claude Opus 5.5",
+      "title": "Claude Opus 5.5 출시",
+      "plain": "Opus 5보다 크게 좋아졌는데 가격은 $5/$25에서 $4/$20으로 내렸어요. 기본 설정에서 비용이 40% 줄고 출력은 30% 넘게 빨라졌다고 발표했어요.",
+      "summary": "Opus 5 대비 큰 폭 향상, 기본 설정에서 비용 40% 절감·출력 30% 이상 빠름. thinking 끄기 불가.",
+      "date": "2026-09-22",
+      "src": "opus55"
+    },
+    {
+      "id": "g-gemini-4-carbon-1201",
+      "vendor": "google",
+      "type": "update",
+      "model": "Gemini 4 Carbon / Argon",
+      "title": "Gemini 4 Carbon·Argon 가격 변경",
+      "summary": "Gemini 4 Carbon과 Argon의 도입 할인 기간이 끝나 정가로 바뀌었어요. 100만 토큰당 입력 $4, 출력 $20이에요.",
+      "date": "2026-12-01",
+      "src": "g-gemini-4-carbon-1201"
+    },
+    {
+      "id": "o-chatgpt-dots-1202",
+      "vendor": "openai",
+      "type": "feature",
+      "model": "ChatGPT dots",
+      "title": "ChatGPT dots 기능 추가",
+      "summary": "OpenAI가 ChatGPT dots 기능을 더 많은 사용자에게 열었어요. 대상 요금제는 Plus예요.",
+      "date": "2026-12-02",
+      "change": "add",
+      "src": "o-chatgpt-dots-1202"
+    },
+    {
+      "id": "g-gemini-4-live-gemini-4-live-translate-1119",
+      "vendor": "google",
+      "type": "feature",
+      "model": "Gemini 4 Live & Gemini 4 Live Translate",
+      "title": "Gemini 4 Live & Gemini 4 Live Translate 기능 추가",
+      "summary": "구글이 Gemini 4 Live & Gemini 4 Live Translate 기능을 추가했어요.",
+      "date": "2026-11-19",
+      "change": "add",
+      "src": "g-gemini-4-live-gemini-4-live-translate-1119"
+    },
+    {
+      "id": "g-gemini-4-live-1202",
+      "vendor": "google",
+      "type": "feature",
+      "model": "gemini-4-live",
+      "title": "gemini-4-live 기능 추가",
+      "summary": "구글이 gemini-4-live 기능을 추가했어요.",
+      "date": "2026-12-02",
+      "change": "add",
+      "src": "g-gemini-4-live-1202"
+    },
+    {
+      "id": "g-gemini-4-argon-1201",
+      "vendor": "google",
+      "type": "retire",
+      "model": "Gemini 4 Argon",
+      "title": "Gemini 4 Argon 자동 전환 공지",
+      "summary": "구글이 Gemini 4 Argon 자동 전환(라우팅) 일정을 알렸어요. 적용일은 2026년 12월 15일이에요. 쓰고 있다면 gemini-4-carbon으로 옮기라고 안내해요.",
+      "date": "2026-12-01",
+      "src": "g-gemini-4-argon-1201"
+    },
+    {
+      "id": "g-gemini-mid-1204",
+      "vendor": "google",
+      "type": "feature",
+      "model": "Gemini mid",
+      "title": "Gemini mid 기능 추가",
+      "summary": "구글이 Gemini mid 기능을 추가했어요.",
+      "date": "2026-12-04",
+      "change": "add",
+      "src": "g-gemini-mid-1204"
+    }
+  ],
+  "sources": {
+    "fable52": {
+      "url": "https://www.anthropic.com/news/claude-fable-and-mythos-5-2"
+    },
+    "opus55": {
+      "url": "https://www.anthropic.com/news/claude-opus-5-5"
+    },
+    "claudeRN": {
+      "url": "https://platform.claude.com/docs/en/release-notes/overview"
+    },
+    "gpt62": {
+      "url": "https://openai.com/index/introducing-gpt-6-2-astra-sol"
+    },
+    "oaiRN": {
+      "url": "https://help.openai.com/en/articles/9624314-model-release-notes"
+    },
+    "neon": {
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/"
+    },
+    "neonDC": {
+      "url": "https://www.datacamp.com/ko/blog/gemini-4-neon"
+    },
+    "gemCL": {
+      "url": "https://aistudio.google.com/docs/changelog"
+    },
+    "carbon": {
+      "url": "https://aistudio.google.com/docs/models/gemini-4-carbon"
+    },
+    "g-gemini-4-carbon-1201": {
+      "url": "https://aistudio.google.com/docs/changelog"
+    },
+    "o-chatgpt-dots-1202": {
+      "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt"
+    },
+    "g-gemini-4-live-gemini-4-live-translate-1119": {
+      "url": "https://deepmind.google/blog/introducing-gemini-4-live-and-gemini-4-live-translate/"
+    },
+    "g-gemini-4-live-1202": {
+      "url": "https://aistudio.google.com/docs/changelog"
+    },
+    "g-gemini-4-argon-1201": {
+      "url": "https://aistudio.google.com/docs/changelog"
+    },
+    "g-gemini-mid-1204": {
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-api-mid-conversation-updates/"
+    }
+  }
+}
