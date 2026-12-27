@@ -2352,19 +2352,19 @@
 "told": false
 },
 "openai-yt": {
-"bad": 1,
+"bad": 2,
 "told": false
 },
 "anthropic-yt": {
-"bad": 1,
+"bad": 2,
 "told": false
 },
 "deepmind-yt": {
-"bad": 1,
+"bad": 2,
 "told": false
 },
 "openai-api": {
-"bad": 56,
+"bad": 57,
 "told": true
 },
 "openai-life": {

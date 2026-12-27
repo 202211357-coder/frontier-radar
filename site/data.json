@@ -4076,7 +4076,7 @@
    7.5
   ]
  ],
- "checked": "2026-12-27 15:08 KST",
+ "checked": "2026-12-27 15:31 KST",
  "errors": [
   "openai-yt: 503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCXZCJLdBC09xxGZ6gcdrc6A",
   "anthropic-yt: 503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCrDwWp7EBBv4NwvScIpBDOA",
