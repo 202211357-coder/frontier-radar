@@ -2353,19 +2353,19 @@
 "told": false
 },
 "openai-yt": {
-"bad": 1,
+"bad": 2,
 "told": false
 },
 "anthropic-yt": {
-"bad": 1,
-"told": false
-},
-"deepmind-yt": {
 "bad": 0,
 "told": false
 },
+"deepmind-yt": {
+"bad": 1,
+"told": false
+},
 "openai-api": {
-"bad": 66,
+"bad": 67,
 "told": true
 },
 "openai-life": {
