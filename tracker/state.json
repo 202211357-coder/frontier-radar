@@ -2355,7 +2355,7 @@
 "told": false
 },
 "openai-yt": {
-"bad": 0,
+"bad": 1,
 "told": false
 },
 "anthropic-yt": {
@@ -2367,7 +2367,7 @@
 "told": false
 },
 "openai-api": {
-"bad": 76,
+"bad": 77,
 "told": true
 },
 "openai-life": {
