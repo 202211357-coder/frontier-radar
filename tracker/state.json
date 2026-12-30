@@ -2357,19 +2357,19 @@
 "told": false
 },
 "openai-yt": {
-"bad": 1,
+"bad": 2,
 "told": false
 },
 "anthropic-yt": {
-"bad": 1,
+"bad": 2,
 "told": false
 },
 "deepmind-yt": {
-"bad": 0,
+"bad": 1,
 "told": false
 },
 "openai-api": {
-"bad": 86,
+"bad": 87,
 "told": true
 },
 "openai-life": {

@@ -4076,10 +4076,11 @@
    7.5
   ]
  ],
- "checked": "2026-12-30 15:07 KST",
+ "checked": "2026-12-30 16:14 KST",
  "errors": [
   "openai-yt: 503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCXZCJLdBC09xxGZ6gcdrc6A",
-  "anthropic-yt: 503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCrDwWp7EBBv4NwvScIpBDOA"
+  "anthropic-yt: 503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCrDwWp7EBBv4NwvScIpBDOA",
+  "deepmind-yt: 503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCP7jMXSY2xbc3KCAE0MHQ-A"
  ],
  "watch": [
   {
@@ -4180,8 +4181,9 @@
    "name": "Google DeepMind YouTube",
    "kind": "atom",
    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCP7jMXSY2xbc3KCAE0MHQ-A",
-   "ok": true,
-   "items": 15
+   "ok": false,
+   "items": 0,
+   "error": "503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCP7jMXSY2xbc3KCAE0MHQ-A"
   },
   {
    "id": "openai-api",
