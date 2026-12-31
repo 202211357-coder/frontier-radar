@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31",
+ "updated": "2027-01-01",
  "schedule": "3시간마다 자동 점검",
  "vendors": {
   "google": {
@@ -55,20 +55,12 @@
    "title": "Gemini 4 Carbon model page",
    "url": "https://aistudio.google.com/docs/models/gemini-4-carbon"
   },
-  "g-gemini-4-carbon-1201": {
-   "title": "Gemini 4 Carbon and Gemini 4 Argon standard pricing:",
-   "url": "https://aistudio.google.com/docs/changelog"
-  },
   "o-chatgpt-dots-1202": {
    "title": "Bringing dots to more people in ChatGPT",
    "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt"
   },
   "g-gemini-4-live-1202": {
    "title": "Gemini 4 Live (gemini-4-live):",
-   "url": "https://aistudio.google.com/docs/changelog"
-  },
-  "g-gemini-4-argon-1201": {
-   "title": "Gemini 4 Argon deprecation:",
    "url": "https://aistudio.google.com/docs/changelog"
   },
   "g-gemini-mid-1204": {
@@ -547,7 +539,10 @@
    "summary": "Carbon보다 턴당 사고 토큰이 적고 빠른 모델. Neon이 후속.",
    "price": "$2 / $10 (11-30까지) → $4 / $20",
    "status": "verified",
-   "src": "gemCL"
+   "src": "gemCL",
+   "retiredModels": [
+    "Gemini 4 Argon"
+   ]
   },
   {
    "id": "o-62",
@@ -617,25 +612,6 @@
    "src": null
   },
   {
-   "id": "g-gemini-4-carbon-1201",
-   "date": "2026-12-01",
-   "vendor": "google",
-   "type": "update",
-   "model": "Gemini 4 Carbon / Argon",
-   "title": "Gemini 4 Carbon·Argon 가격 변경",
-   "summary": "Gemini 4 Carbon과 Argon의 도입 할인 기간이 끝나 정가로 바뀌었어요. 100만 토큰당 입력 $4, 출력 $20이에요.",
-   "status": "auto",
-   "src": "g-gemini-4-carbon-1201",
-   "plainAuto": true,
-   "orig": {
-    "title": "Gemini 4 Carbon and Gemini 4 Argon standard pricing",
-    "summary": "The introductory pricing period for Gemini 4 Carbon (gemini-4-carbon) and Gemini 4 Argon (gemini-4-argon) ended on November 30."
-   },
-   "ko": {
-    "body": "Gemini 4 Carbon(gemini-4-carbon) 및 Gemini 4 Argon(gemini-4-argon)의 출시 가격 기간은 11월 30일에 종료되었습니다."
-   }
-  },
-  {
    "id": "o-chatgpt-dots-1202",
    "date": "2026-12-02",
    "vendor": "openai",
@@ -673,25 +649,6 @@
    "plainAuto": true,
    "ko": {
     "body": "Gemini Live API에서 Gemini 4 Live(gemini-4-live)를 출시했습니다. 하나의 엔드포인트에서 빠른 기본 대화와 심층적인 배경 추론을 통합합니다. Gemini 3.8 Live보다 3배 이상 빠른 Time to First Audio를 위해 thinking_level을 생략하거나 MINIMAL을 설정하세요. 다단계 추론 및 비동기 도구 사용을 위해서는 thinking_level을 LOW, MEDIUM 또는 HIGH로 설정하십시오. 새로운 기능에는 확장된 음성이 포함됩니다."
-   }
-  },
-  {
-   "id": "g-gemini-4-argon-1201",
-   "date": "2026-12-01",
-   "vendor": "google",
-   "type": "retire",
-   "model": "Gemini 4 Argon",
-   "title": "Gemini 4 Argon 자동 전환 공지",
-   "summary": "Google이 Gemini 4 Argon 자동 전환(라우팅) 일정을 알렸어요. 적용일은 2026년 12월 15일이에요. 쓰고 있다면 gemini-4-carbon으로 옮기라고 안내해요.",
-   "status": "auto",
-   "src": "g-gemini-4-argon-1201",
-   "orig": {
-    "title": "Gemini 4 Argon deprecation",
-    "summary": "Gemini 4 Argon deprecation: gemini-4-argon is deprecated. Effective December 15, 2026, Gemini 4 Argon will no longer be available to select in Google AI Studio. All API requests to gemini-4-argon will automatically route to gemini-4-carbon at Gemini 4 Carbon rates. Both models share the same API schema and rate limits, so existing integrations keep working. Standard, Batch, Flex, and Priority rates also match ($4.00…"
-   },
-   "plainAuto": true,
-   "ko": {
-    "body": "gemini-4-argon은 더 이상 사용되지 않습니다. 2026년 12월 15일부터 Gemini 4 Argon은 더 이상 Google AI Studio에서 선택할 수 없습니다. gemini-4-argon에 대한 모든 API 요청은 자동으로 Gemini 4 Carbon 속도로 gemini-4-carbon으로 라우팅됩니다. 두 모델 모두 동일한 API 스키마와 속도 제한을 공유하므로 기존 통합이 계속 작동합니다. 표준, 배치, 가변 및 우선 순위 요금도 일치합니다($4.00…"
    }
   },
   {
@@ -4076,7 +4033,7 @@
    7.5
   ]
  ],
- "checked": "2026-12-31 21:07 KST",
+ "checked": "2027-01-01 00:07 KST",
  "errors": [],
  "watch": [
   {
