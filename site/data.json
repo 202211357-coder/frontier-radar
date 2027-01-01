@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01",
+ "updated": "2027-01-02",
  "schedule": "3시간마다 자동 점검",
  "vendors": {
   "google": {
@@ -54,14 +54,6 @@
   "carbon": {
    "title": "Gemini 4 Carbon model page",
    "url": "https://aistudio.google.com/docs/models/gemini-4-carbon"
-  },
-  "o-chatgpt-dots-1202": {
-   "title": "Bringing dots to more people in ChatGPT",
-   "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt"
-  },
-  "g-gemini-4-live-1202": {
-   "title": "Gemini 4 Live (gemini-4-live):",
-   "url": "https://aistudio.google.com/docs/changelog"
   },
   "g-gemini-mid-1204": {
    "title": "Introducing mid-conversation instructions in the Gemini API",
@@ -610,46 +602,6 @@
    "summary": "5.5 세대 경량 모델.",
    "status": "record",
    "src": null
-  },
-  {
-   "id": "o-chatgpt-dots-1202",
-   "date": "2026-12-02",
-   "vendor": "openai",
-   "type": "feature",
-   "change": "add",
-   "model": "ChatGPT dots",
-   "title": "ChatGPT dots 기능 추가",
-   "summary": "OpenAI가 ChatGPT dots 기능을 더 많은 사용자에게 열었어요. 대상 요금제는 Plus예요.",
-   "status": "auto",
-   "src": "o-chatgpt-dots-1202",
-   "orig": {
-    "title": "Bringing dots to more people in ChatGPT",
-    "summary": "Bringing dots to more people in ChatGPT. Dots are now available with ChatGPT Plus worldwide. Get a proactive assistant that handles everyday tasks, works across your apps, and helps at home and at work."
-   },
-   "plainAuto": true,
-   "ko": {
-    "body": "이제 Dots를 ChatGPT Plus와 함께 전 세계적으로 사용할 수 있습니다. 일상적인 작업을 처리하고, 여러 앱에서 작동하며, 집과 직장에서 도움을 주는 능동적인 도우미를 만나보세요."
-   }
-  },
-  {
-   "id": "g-gemini-4-live-1202",
-   "date": "2026-12-02",
-   "vendor": "google",
-   "type": "feature",
-   "change": "add",
-   "model": "gemini-4-live",
-   "title": "Gemini 4 Live 기능 추가",
-   "summary": "Google이 Gemini 4 Live 기능을 추가했어요.",
-   "status": "auto",
-   "src": "g-gemini-4-live-1202",
-   "orig": {
-    "title": "Gemini 4 Live (gemini-4-live)",
-    "summary": "Gemini 4 Live (gemini-4-live): Released Gemini 4 Live (gemini-4-live) on the Gemini Live API. It unifies fast default dialogue and deeper background reasoning on one endpoint. Omit thinking_level (or set MINIMAL) for over 3x faster Time to First Audio than Gemini 3.8 Live. Set thinking_level to LOW, MEDIUM, or HIGH for multi-step reasoning and asynchronous tool use. New capabilities include the extended voice…"
-   },
-   "plainAuto": true,
-   "ko": {
-    "body": "Gemini Live API에서 Gemini 4 Live(gemini-4-live)를 출시했습니다. 하나의 엔드포인트에서 빠른 기본 대화와 심층적인 배경 추론을 통합합니다. Gemini 3.8 Live보다 3배 이상 빠른 Time to First Audio를 위해 thinking_level을 생략하거나 MINIMAL을 설정하세요. 다단계 추론 및 비동기 도구 사용을 위해서는 thinking_level을 LOW, MEDIUM 또는 HIGH로 설정하십시오. 새로운 기능에는 확장된 음성이 포함됩니다."
-   }
   },
   {
    "id": "g-gemini-mid-1204",
@@ -4033,7 +3985,7 @@
    7.5
   ]
  ],
- "checked": "2027-01-01 21:07 KST",
+ "checked": "2027-01-02 00:07 KST",
  "errors": [],
  "watch": [
   {
