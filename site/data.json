@@ -3985,7 +3985,7 @@
    7.5
   ]
  ],
- "checked": "2027-01-02 21:07 KST",
+ "checked": "2027-01-02 23:10 KST",
  "errors": [],
  "watch": [
   {
@@ -4094,7 +4094,7 @@
    "kind": "md",
    "url": "https://developers.openai.com/api/docs/changelog.md",
    "ok": true,
-   "items": 0
+   "items": 80
   },
   {
    "id": "openai-life",
