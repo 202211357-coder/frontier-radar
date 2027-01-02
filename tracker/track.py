@@ -97,7 +97,9 @@ NAME_RE = re.compile(
     r"|gpt-[\w.\-]+|\bo\d(?:-[\w]+)?\b"
     rf"|Gemini(?: \d[\d.]*)?(?: (?:Pro|Flash|Flash-Lite|Ultra|{ELEMENTS}|Omni|Decision|Robotics|Nano)\b)+(?: [\d.]+)?(?: Flash)?"
     r"|gemini-[\w.\-]+|Gemma \d[\w.]*|Genie \d|Veo \d[\w.]*|Imagen \d[\w.]*|GPT Image [\d.]+"
-    rf"|Claude (?:{LIT}) \d[\d.]*|claude-(?:{LIT.lower()})-\d[\d\-]*|Claude \d[\d.]*(?: (?:{LIT})\b)?)", re.I)
+    rf"|Claude (?:{LIT}) \d[\d.]*|claude-(?:{LIT.lower()})-\d[\d\-]*|Claude \d[\d.]*(?: (?:{LIT})\b)?"
+    # not "Claude 3D Builds" (a product), nor "Claude 4 and later models" (every model since then)
+    r"(?![\d.]*\w)(?! (?:and|or) (?:later|newer|above|up)\b))", re.I)
 LAUNCH_WORDS = (r"\bintroduc(?:e|es|ed|ing)\b|launch|releas|now available|generally available|\bGA\b|preview|experimental|rolling out|new model"
                 r"|available (?:in|on|to)|\bmeet\b|announc|unveil|say hello|\b(?:is|are) here\b|\bdebut|available today|now live")
 ACTION_RE = re.compile(LAUNCH_WORDS + r"|introduc"
@@ -511,6 +513,24 @@ STORY_RE = re.compile(r"^how\b|\b(uses?|using|builds?|built|powers?|helps?|scale
 FEED_IDS = ("openai-news", "google-ai", "deepmind", "anthropic-news", "openai-yt", "anthropic-yt", "deepmind-yt")
 
 
+# A video is often titled by what you do in it ("Preview iOS apps in Codex Cloud"); its description says whether that is
+# new ("You can now ..."). Tutorials, interviews and customer stories stay out.
+VIDEO_PRODUCT_RE = re.compile(PRODUCT_RE.pattern + r"|\b(Skydive|Nano Banana|Lyria|Veo|Genie|Duet)\b")
+VIDEO_NEWS_RE = re.compile(r"\byou can now\b|\b(?:is|are) (?:now )?here\b|\b(?:is|are) (?:now |also )?rolling out\b|\b(?:is|are) now (?:available|live|in beta)\b"
+                           r"|\bnow available\b|\bstarting today\b", re.I)
+VIDEO_SKIP_RE = re.compile(r"^how\b|\bhow to\b|^why\b|\?|behind the scenes|get the most|\bpodcast\b|\bepisode\b|\bep\. ?\d|\btips\b|\buses?\b|\bcustomers?\b"
+                           r"|^(?:the )?making\b|\bfor developers\b|look back|holiday", re.I)
+
+
+def video_product(c) -> str:
+    """The product an official video shows something new in; '' for any other video."""
+    t = c["title"]
+    m = VIDEO_PRODUCT_RE.search(t)
+    if not c["source"].endswith("-yt") or not m or VIDEO_SKIP_RE.search(t) or _model_in(t):
+        return ""
+    return m.group(0) if VIDEO_NEWS_RE.search(c["text"][:500]) else ""
+
+
 def product_news(c) -> bool:
     """A product feature announced in the companies' own news or videos: the title announces it ("Introducing ...",
     "Meet ...", "... is now available") and names one of their products, or opens with Introducing/Meet/Announcing."""
@@ -528,7 +548,7 @@ def relevant(c) -> bool:
         # news feeds carry customer stories that mention models: the title itself must announce something
         title = c["title"]
         price_note = PRICE_RE.search(title) and not STORY_RE.search(title)
-        return bool(_model_in(title) and (ACTION_RE.search(title) or price_note)) or product_news(c)
+        return bool(_model_in(title) and (ACTION_RE.search(title) or price_note)) or product_news(c) or bool(video_product(c))
     head = c["title"] + " " + c["text"][:400]
     return bool(_model_in(head) and (ACTION_RE.search(head) or PRICE_RE.search(c["title"])))
 
@@ -555,6 +575,8 @@ def feature_name(title: str) -> str:
 
 
 def to_event(c):
+    if not c.get("app") and not product_news(c) and video_product(c):  # told like a headline of that product's own notes
+        c = {**c, "app": video_product(c)}
     if c.get("app") and not _model_in(c["title"]):  # a headline in an app's release notes: a feature of that app
         c = {**c, "title": unmark(c["title"]).strip(" :"), "text": unmark(c["text"])}
         head = c["title"]
@@ -647,17 +669,22 @@ def _parts(n: str) -> frozenset:  # name parts, with API ids read as names: clau
     return frozenset(re.findall(r"[a-z]+|\d+(?:\.\d+)?", n))
 
 
+def _tier(n: str):
+    """A model's name without its version, and the version: 'GPT-6.3 Astra' -> ({gpt, astra}, (6, 3))."""
+    p = _parts(n)
+    nums = [tuple(int(y) for y in x.split(".")) for x in p if re.fullmatch(r"\d+(?:\.\d+)?", x)]
+    return frozenset(x for x in p if not re.fullmatch(r"[\d.]+", x)), (max(nums) if nums else None)
+
+
 def superseded(data, ev, *, ignore_same_day=False) -> bool:
     """A 'launch' of a version older than one already on the site (Opus 4.8 while Opus 5.5 is here) is old news."""
-    def split(n):
-        p = _parts(n)
-        nums = [tuple(int(y) for y in x.split(".")) for x in p if re.fullmatch(r"\d+(?:\.\d+)?", x)]
-        return frozenset(x for x in p if not re.fullmatch(r"[\d.]+", x)), (max(nums) if nums else None)
+    split = _tier
     have = [split(n) for e in data["events"] if e["vendor"] == ev["vendor"] and e["type"] == "launch"
             and not (ignore_same_day and e["date"] == ev["date"]) for n in expand(e["model"])]
     for n in expand(ev["model"]):
         words, v = split(n)
-        if v is None or len(words) < 1 or not any(w == words and hv is not None and hv > v for w, hv in have):
+        bare = words <= {"gpt", "gemini"}  # "Claude 4", "GPT-5": a whole generation, old once any newer model is here
+        if v is None or not any((bare or w == words) and hv is not None and hv > v for w, hv in have):
             return False
     return True
 
@@ -713,6 +740,70 @@ NEWS_IDS = FEED_IDS
 ARTICLE_RE = re.compile(r"^https://(?:openai\.com/(?:index|research)/|www\.anthropic\.com/(?:news|research)/|(?:deepmind\.google|blog\.google)/)")
 
 
+def announcement_url(vendor: str, name: str) -> str:
+    s = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+    return {"anthropic": f"https://www.anthropic.com/news/{s}", "openai": f"https://openai.com/index/introducing-{s}"}.get(vendor, "")
+
+
+# a launch text calling the model its maker's flagship: "our new flagship model"
+FLAGSHIP_RE = re.compile(r"\b(?:our|a|the)\s+(?:(?:new|newest|latest|next)\s+)?flagship\b", re.I)
+
+
+def crown(data) -> list[str]:
+    """Keep the flagship cards current. A newer version in a card's own line (GPT-6.3 Astra after GPT-6.2 Astra) takes the
+    card over; a new line gets one when the official text calls it the flagship. Cards made here are refreshed on every
+    run, since prices and tables can arrive later. Returns the models that became a flagship."""
+    cards, new = data.setdefault("flagships", []), []
+    launches = [(e, n) for e in sorted(data["events"], key=lambda x: x["date"]) if e["type"] == "launch" for n in expand(e["model"])]
+    for ev, name in launches:
+        if any(f["vendor"] == ev["vendor"] and _parts(f["model"]) == _parts(name) for f in cards):
+            continue
+        words, v = _tier(name)
+        line = [f for f in cards if f["vendor"] == ev["vendor"] and _tier(f["model"])[0] == words]
+        older = next((f for f in line if v and _tier(f["model"])[1] and _tier(f["model"])[1] < v), None)
+        if older:
+            top = any(e.get("flagship") and _parts(expand(e["model"])[0]) == _parts(older["model"]) for e, _ in launches)
+            prev = older["model"]
+        elif not line and ev.get("status") == "auto" and FLAGSHIP_RE.search(" ".join((ev.get("orig") or {}).values())):
+            top = True
+            prev = next((f["model"] for f in sorted(cards, key=lambda f: f["date"], reverse=True) if f["vendor"] == ev["vendor"]), "")
+        else:
+            continue
+        card = {"vendor": ev["vendor"], "model": name, "date": ev["date"], "prev": re.sub(r"^Claude ", "", prev), "auto": True, "notes": []}
+        if older:
+            cards[cards.index(older)] = card
+        else:
+            cards.append(card)
+        if top:
+            ev["flagship"] = True
+        new.append(name)
+    for f in cards:
+        ev = next((e for e, n in launches if f.get("auto") and e["vendor"] == f["vendor"] and _parts(n) == _parts(f["model"])), None)
+        if not ev:
+            continue
+        x = ev.get("facts") or {}
+        f.update({"in": x.get("in"), "out": x.get("out"), "ctx": x.get("ctx") or "미기재", "src": f"{ev['id']}-tables" if f"{ev['id']}-tables" in data["sources"] else ev.get("src")})
+        pairs = {}
+        for t in data["benchTables"]:
+            names = [_parts(m[0]) for m in t["models"]]
+            want = _parts(f["prev"])
+            if _parts(f["model"]) in names and want in names:
+                a, b = names.index(want), names.index(_parts(f["model"]))
+                for label, unit, vals in t["rows"]:
+                    if unit == "%" and vals[a] is not None and vals[b] is not None:
+                        pairs.setdefault(label, [label, "", vals[a], vals[b]])
+        if pairs:
+            f["pairs"] = list(pairs.values())
+        rows = data.get("prices", [])
+        if f["in"] is not None and f["out"] is not None and not any(_parts(r[0]) == _parts(f["model"]) for r in rows):
+            at = next((i for i, r in enumerate(rows) if r[1] == f["vendor"] and _parts(r[0]) == _parts(f["prev"])), len(rows))
+            rows.insert(at, [f["model"], f["vendor"], f["in"], f["out"]])
+    # the price of an older version goes once its launch record has gone
+    data["prices"] = [r for r in data.get("prices", []) if any(e["vendor"] == r[1] and _parts(n) == _parts(r[0]) for e, n in launches)
+                      or not any(f["vendor"] == r[1] and _tier(f["model"])[0] == _tier(r[0])[0] and _tier(f["model"])[1] != _tier(r[0])[1] for f in cards)]
+    return new
+
+
 def announcement_tables(data, cands, today: str) -> list[str]:
     """For a model launched in the last two weeks with no benchmark table here, find its announcement page (the launch's
     own link, or a post in the companies' news feeds naming it) and read the benchmark tables printed there. Each page
@@ -727,22 +818,35 @@ def announcement_tables(data, cands, today: str) -> list[str]:
             continue
         own = (data["sources"].get(ev.get("src") or "") or {}).get("url") or ""
         urls = [own] if ARTICLE_RE.match(own) else []
-        key = name.lower().replace("‑", "-")
+        key = re.sub(r"^claude ", "", name.lower().replace("‑", "-"))  # "Introducing Opus 5.6 and Sonnet 5.6"
         urls += [c["url"] for c in cands if c["source"] in NEWS_IDS and c.get("url") and c["vendor"] == ev["vendor"]
                  and key in c["title"].lower().replace("‑", "-") and abs((dt.date.fromisoformat(c["date"]) - dt.date.fromisoformat(ev["date"])).days) <= 7]
         urls = [u for u in dict.fromkeys(urls) if safe_url(u)]
-        if not urls:
+        try:
+            if not urls:  # not in the feeds: the address the companies give such a page, when there is one
+                guess = announcement_url(ev["vendor"], name)
+                if not guess or key not in (page := get(guess).text).lower().replace("‑", "-"):
+                    continue
+                urls = [guess]
+        except Exception:  # noqa: BLE001  (no such page yet: looked for again on the next run)
             continue
         url = urls[0]
         ev["benchFrom"] = url
         try:
-            found = tables.parse(get(url).text, name)
+            page = get(url).text
+            for k, v in facts(re.sub(r"\s+", " ", html_text(page))).items():
+                if k != "bench":
+                    ev.setdefault("facts", {}).setdefault(k, v)
+            found = tables.parse(page, name)
+            # a page can launch several models: their tables come along, each once
+            launched = [n for e in data["events"] if e["type"] == "launch" and e["vendor"] == ev["vendor"] and e["date"] == ev["date"] for n in expand(e["model"])]
+            for other in launched:
+                found += [t for t in tables.parse(page, other) if t not in found]
         except Exception as e:  # noqa: BLE001
             print(f"[warn] tables {url}: {e}", file=sys.stderr)
             continue
         if not found:  # no table on the page: the scores its text states, as the launch's own facts
-            text = re.sub(r"\s+", " ", html_text(get(url).text))
-            b = bench(text)
+            b = bench(re.sub(r"\s+", " ", html_text(page)))
             if b:
                 ev.setdefault("facts", {}).setdefault("bench", {}).update(b)
                 added.append(f"{name} (본문 점수 {len(b)}개)")
@@ -750,7 +854,10 @@ def announcement_tables(data, cands, today: str) -> list[str]:
         sk = f"{ev['id']}-tables"
         data["sources"][sk] = {"title": f"{name} 발표", "url": url}
         for i, t in enumerate(found):
-            label = f"{VENDOR_NAME.get(ev['vendor'], ev['vendor'])} 발표 · {re.sub(r'^(Claude|Gemini) (?=\D)', '', name)}" + (f" ({i + 1})" if i else "")
+            own = [n for n in launched if any(m[0].lower() == n.lower() for m in t["models"])] or [name]
+            label = f"{VENDOR_NAME.get(ev['vendor'], ev['vendor'])} 발표 · {'·'.join(re.sub(r'^(Claude|Gemini) (?=\D)', '', n) for n in own)}"
+            if any(x["label"] == label for x in data["benchTables"]):
+                label += f" ({i + 1})"
             data["benchTables"].append({"label": label, "vendor": ev["vendor"], "src": sk, "auto": True, **t,
                                         "note": "발표 페이지의 표를 추적기가 자동으로 옮겼어요. effort 같은 측정 조건은 원문을 확인하세요."})
             added.append(label)
@@ -904,7 +1011,7 @@ def translate_new(data, limit: int = 40) -> int:
             keep += tuple(re.findall(r"[A-Za-z][\w.+-]*(?: (?:and |for |in |on |of )?[A-Z][\w.+-]*)*", e["title"].split(" · ", 1)[-1]))
         text = o.get("summary") or o.get("title") or ""
         head = (o.get("title") or "").rstrip(".")
-        if head and text.startswith(head) and len(text) > len(head) + 20:  # the body repeats the headline first: skip it
+        if head and len(o["title"]) < 115 and text.startswith(head) and len(text) > len(head) + 20:  # the body repeats the headline first: skip it
             text = text[len(head):].lstrip(" .:—-")
         text = re.sub(r"(?<=[.…!?])\s[^.…!?]*\+\d+ Products?\b.*$", "", text)  # a changelog tag line
         body = translate.ko(text, keep)
@@ -1097,6 +1204,8 @@ def main():
     if not bootstrap:
         for label in announcement_tables(data, cands, dt.datetime.now(KST).date().isoformat()):
             print(f"  + benchmark table: {label}")
+        for name in crown(data):
+            print(f"  * new flagship: {name}")
 
     today = dt.datetime.now(KST).date().isoformat()
     gone = prune(data, today)

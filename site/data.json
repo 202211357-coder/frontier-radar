@@ -71,10 +71,6 @@
    "title": "Gemini Transcribe Live 1 (gemini-transcribe-live-1):",
    "url": "https://aistudio.google.com/docs/changelog"
   },
-  "o-gpt-6-3-astra-1211": {
-   "title": "We’re introducing GPT-6.3 Astra in the OpenAI API for demanding work such as coding, analysis, and research.",
-   "url": "https://help.openai.com/en/articles/9624314-model-release-notes"
-  },
   "g-gemini-decision-2-1215": {
    "title": "Gemini Decision 2 (gemini-decision-2):",
    "url": "https://aistudio.google.com/docs/changelog"
@@ -435,17 +431,9 @@
    "title": "Code written for Claude Sonnet 5.5 can break on Claude Sonnet 5.6, for example, if it turns thinking off or edits a conv",
    "url": "https://platform.claude.com/docs/en/release-notes/overview"
   },
-  "a-claude-4-1221": {
-   "title": "We’ve launched thinking titles in beta on Claude 4 and later models.",
-   "url": "https://platform.claude.com/docs/en/release-notes/overview"
-  },
   "o-gpt-6-2-cyber-1221": {
    "title": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
    "url": "https://openai.com/index/introducing-gpt-6-2-cyber"
-  },
-  "a-claude-3-1221": {
-   "title": "Introducing Claude 3D Builds, now in beta",
-   "url": "https://claude.com/changelog"
   },
   "a-you-can-now-choose-a-model-and-effort-le-1221": {
    "title": "You can now choose a model and effort level in Claude Duet",
@@ -474,6 +462,14 @@
   "o-add-sound-to-your-projects-in-chatgpt-an-1223": {
    "title": "Add sound to your projects in ChatGPT and Codex",
    "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+  },
+  "a-introducing-claude-3d-builds-now-in-beta-1221": {
+   "title": "Introducing Claude 3D Builds, now in beta",
+   "url": "https://claude.com/changelog"
+  },
+  "a-claude-opus-5-6-1221-tables": {
+   "title": "Claude Opus 5.6 발표",
+   "url": "https://www.anthropic.com/news/claude-opus-5-6"
   }
  },
  "events": [
@@ -692,7 +688,7 @@
    "title": "GPT-6.3 Astra 출시",
    "summary": "OpenAI가 새로 낸 최상위 모델이에요. API에서 쓸 수 있어요.",
    "status": "auto",
-   "src": "o-gpt-6-3-astra-1211",
+   "src": "astra63",
    "orig": {
     "title": "We’re introducing GPT-6.3 Astra in the OpenAI API for demanding work such as coding, analysis, and research.",
     "summary": "We’re introducing GPT-6.3 Astra in the OpenAI API for demanding work such as coding, analysis, and research."
@@ -700,7 +696,13 @@
    "plainAuto": true,
    "ko": {
     "body": "코딩, 분석, 연구 등 까다로운 작업을 위해 OpenAI API에 GPT-6.3 Astra를 도입합니다."
-   }
+   },
+   "facts": {
+    "in": 8.0,
+    "out": 40.0,
+    "ctx": "1.05M"
+   },
+   "flagship": true
   },
   {
    "id": "g-gemini-decision-2-1215",
@@ -2459,7 +2461,13 @@
    "plainAuto": true,
    "ko": {
     "body": "입력 MTok당 $4 USD, 출력 MTok당 $20 USD의 비용이 듭니다. 이 모델은 Claude API, Amazon Bedrock(bedrock-runtime), AWS의 Claude Platform, Google Cloud의 Claude Models(Anthropic 관리), Google Cloud의 Claude Models(Google 관리) 및 Microsoft Foundry의 Claude에서 사용할 수 있습니다. 에게…"
-   }
+   },
+   "facts": {
+    "ctx": "1M",
+    "in": 4.0,
+    "out": 20.0
+   },
+   "benchFrom": "https://www.anthropic.com/news/claude-opus-5-6"
   },
   {
    "id": "a-claude-opus-5-5-1221",
@@ -2477,7 +2485,7 @@
    },
    "plainAuto": true,
    "ko": {
-    "body": "도구 또는 이전 메시지. 새 모델에서는 추론이 끝난 후에 사고 요약이 도착하므로 이를 실시간으로 표시하는 경우 다른 진행률 표시기를 추가하세요. 전환하기 전에 Claude Opus 5.6 마이그레이션 체크리스트를 살펴보세요."
+    "body": "예를 들어 대화의 시스템 프롬프트, 도구 또는 이전 메시지를 편집하는 경우 Claude Opus 5.5용으로 작성된 코드가 Claude Opus 5.6에서 중단될 수 있습니다. 새 모델에서는 추론이 끝난 후에 사고 요약이 도착하므로 이를 실시간으로 표시하는 경우 다른 진행률 표시기를 추가하세요. 전환하기 전에 Claude Opus 5.6 마이그레이션 체크리스트를 살펴보세요."
    }
   },
   {
@@ -2497,6 +2505,9 @@
    "plainAuto": true,
    "ko": {
     "body": "입력 MTok당 $2 USD, 출력 MTok당 $10 USD의 비용이 듭니다. 이 모델은 Claude API, Amazon Bedrock(bedrock-runtime), AWS의 Claude Platform, Google Cloud의 Claude Models(Anthropic 관리), Google Cloud의 Claude Models(Google 관리) 및 Microsoft의 Claude에서 사용할 수 있습니다."
+   },
+   "facts": {
+    "ctx": "1M"
    }
   },
   {
@@ -2515,26 +2526,7 @@
    },
    "plainAuto": true,
    "ko": {
-    "body": "ersation의 시스템 프롬프트, 도구 또는 이전 메시지. 새 모델에서는 추론이 끝난 후에 사고 요약이 도착하므로 이를 실시간으로 표시하는 경우 다른 진행률 표시기를 추가하세요. 전환하기 전에 Claude Sonnet 5.6 마이그레이션 체크리스트를 살펴보세요."
-   }
-  },
-  {
-   "id": "a-claude-4-1221",
-   "date": "2026-12-21",
-   "vendor": "anthropic",
-   "type": "launch",
-   "model": "Claude 4",
-   "title": "Claude 4 미리보기 공개",
-   "summary": "Anthropic이 새로 낸 모델이에요. 아직 미리보기 단계예요.",
-   "status": "auto",
-   "src": "a-claude-4-1221",
-   "orig": {
-    "title": "We’ve launched thinking titles in beta on Claude 4 and later models.",
-    "summary": "We’ve launched thinking titles in beta on Claude 4 and later models. These short status lines show your users what Claude is working on while it thinks. To get them in place of the thinking summary, set thinking.display to \"titles\" on a streaming request with the thinking-display-titles-2026-12-01 beta header."
-   },
-   "plainAuto": true,
-   "ko": {
-    "body": "이 짧은 상태 표시줄은 사용자에게 Claude가 생각하는 동안 작업 중인 작업을 보여줍니다. 사고 요약 대신 이를 가져오려면 thinking-display-titles-2026-12-01 베타 헤더가 있는 스트리밍 요청에서 Thinking.display를 \"제목\"으로 설정하세요."
+    "body": "예를 들어 Claude Sonnet 5.5용으로 작성된 코드는 생각을 끄거나 대화의 시스템 프롬프트, 도구 또는 이전 메시지를 편집하는 경우 Claude Sonnet 5.6에서 중단될 수 있습니다. 새 모델에서는 추론이 끝난 후에 사고 요약이 도착하므로 이를 실시간으로 표시하는 경우 다른 진행률 표시기를 추가하세요. 전환하기 전에 Claude Sonnet 5.6 마이그레이션 체크리스트를 살펴보세요."
    }
   },
   {
@@ -2555,25 +2547,6 @@
    "plainAuto": true,
    "ko": {
     "body": "취약성 연구 및 바이너리 리버스 엔지니어링을 위한 OpenAI의 최신 사이버 보안 모델인 GPT-6.2 Cyber를 Daybreak Red를 통해 미리 체험해 보세요."
-   }
-  },
-  {
-   "id": "a-claude-3-1221",
-   "date": "2026-12-21",
-   "vendor": "anthropic",
-   "type": "launch",
-   "model": "Claude 3",
-   "title": "Claude 3 미리보기 공개",
-   "summary": "Anthropic이 새로 낸 모델이에요. 아직 미리보기 단계예요.",
-   "status": "auto",
-   "src": "a-claude-3-1221",
-   "orig": {
-    "title": "Introducing Claude 3D Builds, now in beta",
-    "summary": "Introducing Claude 3D Builds, now in beta. Describe an object you want to make, and Claude designs a 3D model you can refine, test, and build."
-   },
-   "plainAuto": true,
-   "ko": {
-    "body": "만들고 싶은 물체를 설명하면 Claude가 다듬고, 테스트하고, 만들 수 있는 3D 모델을 디자인합니다."
    }
   },
   {
@@ -2713,7 +2686,7 @@
    "change": "add",
    "app": "ChatGPT",
    "model": "Add sound to your projects in ChatGPT and Codex",
-   "title": "ChatGPT 업데이트 · ChatGPT and Codex에 Add sound to your projects 추가",
+   "title": "ChatGPT 업데이트 · ChatGPT 및 Codex의 프로젝트에 사운드 추가",
    "summary": "OpenAI가 ChatGPT 변경 기록에 올린 소식이에요.",
    "status": "auto",
    "src": "o-add-sound-to-your-projects-in-chatgpt-an-1223",
@@ -2723,7 +2696,73 @@
    },
    "plainAuto": true,
    "ko": {
-    "body": "이제 텍스트 프롬프트 to를 사용하여 Codex에서 사실적인 sound 효과, 분위기, 악기 음악 및 음성을 생성하고 ChatGPT에서 작업할 수 있습니다. 기존 프로젝트에 sound to를 추가하거나 새로운 프로젝트를 생성하세요. \"장면 전체에 조용한 비를 추가하고 문이 열릴 때 삐걱거리는 소리를 추가하세요.\"라고 물어보세요. Sound 세대는 to의 모든 유료 ChatGPT 요금제를 전 세계적으로 웹과…"
+    "body": "이제 텍스트 프롬프트를 사용하여 Codex 및 Work in ChatGPT에서 사실적인 음향 효과, 분위기, 악기 음악 및 음성을 생성하고 계층화할 수 있습니다. 기존 프로젝트에 사운드를 추가하거나 새로운 것을 만들어 보세요. \"장면 전체에 조용한 비를 추가하고 문이 열릴 때 삐걱거리는 소리를 추가하세요.\"라고 물어보세요. 사운드 생성은 웹상의 모든 유료 ChatGPT 계획에 전 세계적으로 출시되고 있습니다.",
+    "title": "ChatGPT 및 Codex의 프로젝트에 사운드 추가"
+   }
+  },
+  {
+   "id": "a-introducing-claude-3d-builds-now-in-beta-1221",
+   "date": "2026-12-21",
+   "vendor": "anthropic",
+   "type": "feature",
+   "change": "add",
+   "app": "Claude",
+   "model": "Introducing Claude 3D Builds, now in beta",
+   "title": "Claude 업데이트 · Claude 3D Builds 베타 공개",
+   "summary": "Anthropic이 Claude 변경 기록에 올린 소식이에요. 아직 베타예요.",
+   "status": "auto",
+   "src": "a-introducing-claude-3d-builds-now-in-beta-1221",
+   "orig": {
+    "title": "Introducing Claude 3D Builds, now in beta",
+    "summary": "Introducing Claude 3D Builds, now in beta. Describe an object you want to make, and Claude designs a 3D model you can refine, test, and build."
+   },
+   "plainAuto": true,
+   "ko": {
+    "body": "만들고 싶은 물체를 설명하면 Claude가 다듬고, 테스트하고, 만들 수 있는 3D 모델을 디자인합니다."
+   }
+  },
+  {
+   "id": "o-what-s-new-in-chatgpt-for-financial-serv-1222",
+   "date": "2026-12-22",
+   "vendor": "openai",
+   "type": "feature",
+   "change": "add",
+   "app": "ChatGPT",
+   "model": "What's new in ChatGPT for Financial Services",
+   "title": "ChatGPT 업데이트 · 금융 서비스를 위한 ChatGPT의 새로운 기능",
+   "summary": "OpenAI가 ChatGPT에 새 기능을 내놨어요: “금융 서비스를 위한 ChatGPT의 새로운 기능”.",
+   "status": "auto",
+   "src": null,
+   "orig": {
+    "title": "What's new in ChatGPT for Financial Services",
+    "summary": "What's new in ChatGPT for Financial Services. The next generation of ChatGPT for Financial Services is here, powered by GPT-6.3 Astra.  With stronger financial reasoning, more precise search, and expanded financial data, investment teams can discover opportunities, understand what’s driving performance, and bring their analysis into Excel and PowerPoint.  Learn more at…"
+   },
+   "plainAuto": true,
+   "ko": {
+    "body": "GPT-6.3 Astra를 기반으로 하는 금융 서비스용 차세대 ChatGPT가 출시되었습니다. 더 강력한 재무 추론, 더 정확한 검색 및 확장된 재무 데이터를 통해 투자 팀은 기회를 발견하고 성과를 주도하는 요소를 이해하며 분석 결과를 Excel 및 PowerPoint로 가져올 수 있습니다. 자세한 내용은…",
+    "title": "금융 서비스를 위한 ChatGPT의 새로운 기능"
+   }
+  },
+  {
+   "id": "o-preview-ios-apps-in-codex-cloud-1230",
+   "date": "2026-12-30",
+   "vendor": "openai",
+   "type": "feature",
+   "change": "add",
+   "app": "Codex",
+   "model": "Preview iOS apps in Codex Cloud",
+   "title": "Codex 업데이트 · Codex Cloud에서 iOS 앱 미리보기",
+   "summary": "OpenAI가 Codex에 새 기능을 내놨어요: “Codex Cloud에서 iOS 앱 미리보기”. 대상 요금제는 Plus, Pro, Business예요.",
+   "status": "auto",
+   "src": null,
+   "orig": {
+    "title": "Preview iOS apps in Codex Cloud",
+    "summary": "Preview iOS apps in Codex Cloud. You can now prototype and preview iPhone apps from your iPhone.   On desktop or mobile, describe your iOS app idea in Codex Cloud, interact with a live preview right alongside your chat, and iterate as you go. No Xcode setup required.  Previews support iPhone and iPad app development. On ChatGPT Plus, Pro, or Business plans, select a cloud environment in Codex and start building."
+   },
+   "plainAuto": true,
+   "ko": {
+    "body": "이제 iPhone에서 iPhone 앱의 프로토타입을 만들고 미리 볼 수 있습니다. 데스크톱이나 모바일에서 Codex Cloud에 iOS 앱 아이디어를 설명하고, 채팅과 동시에 실시간 미리보기로 상호작용하고, 진행하면서 반복하세요. Xcode 설정이 필요하지 않습니다. 미리보기는 iPhone 및 iPad 앱 개발을 지원합니다. ChatGPT Plus, Pro, Business 요금제에서는 Codex에서 클라우드 환경을 선택하고 구축을 시작합니다.",
+    "title": "Codex Cloud에서 iOS 앱 미리보기"
    }
   }
  ],
@@ -2796,93 +2835,77 @@
   },
   {
    "vendor": "anthropic",
-   "model": "Claude Opus 5.5",
-   "date": "2026-09-22",
-   "prev": "Opus 5",
-   "in": 4,
-   "out": 20,
+   "model": "Claude Opus 5.6",
+   "date": "2026-12-21",
+   "prev": "Opus 5.5",
+   "auto": true,
+   "notes": [],
+   "in": 4.0,
+   "out": 20.0,
    "ctx": "1M",
-   "src": "opus55",
+   "src": "a-claude-opus-5-6-1221-tables",
    "pairs": [
     [
-     "Terminal-Bench 4.0",
-     "xhigh",
-     52.3,
-     66.4
+     "FrontierCode 2.0 Main",
+     "",
+     47.3,
+     57.6
     ],
     [
-     "FrontierCode v1.1",
-     "max",
-     48.0,
-     54.4
-    ],
-    [
-     "CursorBench 4.0",
-     "max",
-     46.6,
-     57.8
-    ],
-    [
-     "AutomationBench",
-     "max",
-     26.9,
-     40.0
+     "Terminal-Bench 4.1",
+     "",
+     69.2,
+     73.0
     ],
     [
      "Terminal-Bench-Science 0.1",
-     "max",
-     29.0,
-     58.7
+     "",
+     58.7,
+     79.3
     ],
     [
-     "OSWorld 2.1 (partial)",
-     "max",
-     74.0,
-     81.8
+     "AutomationBench 1.5",
+     "",
+     27.0,
+     63.0
+    ],
+    [
+     "HealthBench Professional (AA, raw)",
+     "",
+     71.4,
+     76.7
+    ],
+    [
+     "BenchCAD 2.1 (도구)",
+     "",
+     65.3,
+     91.4
+    ],
+    [
+     "RoboDojo Sim",
+     "",
+     39.4,
+     82.2
+    ],
+    [
+     "CVE Rediscovery",
+     "",
+     81.2,
+     91.2
     ]
-   ],
-   "notes": [
-    "가격 $5/$25 → $4/$20",
-    "기본 설정 기준 비용 40% 절감",
-    "출력 30% 이상 빠름"
    ]
   },
   {
    "vendor": "openai",
-   "model": "GPT-6.2 Astra",
-   "date": "2026-11-17",
-   "prev": "GPT-6 Astra",
-   "in": 8,
-   "out": 40,
-   "ctx": "미기재",
-   "src": "gpt62",
-   "deltas": [
-    [
-     "Agents' Last Exam",
-     "+5.2pt",
-     "비용 1/3 미만"
-    ],
-    [
-     "Terminal-Bench-Science 0.1",
-     "+9pt",
-     "비용 1/3 미만"
-    ],
-    [
-     "GDPval v2",
-     "+6.2pt",
-     "출력 토큰 22% 감소"
-    ],
-    [
-     "API 가격",
-     "−20%",
-     "캐시 입력 −60%"
-    ]
-   ],
-   "notes": [
-    "AA-3D Elo 1,318 (1위, Artificial Analysis)",
-    "ARC-AGI-3 100% 첫 달성(보도)",
-    "사이버보안 Critical 등급, 안전장치 강화"
-   ]
+   "model": "GPT-6.3 Astra",
+   "date": "2026-12-11",
+   "prev": "GPT-6.2 Astra",
+   "auto": true,
+   "notes": [],
+   "in": 8.0,
+   "out": 40.0,
+   "ctx": "1.05M",
+   "src": "astra63"
   },
   {
    "vendor": "openai",
@@ -3927,6 +3950,492 @@
     ]
    ],
    "note": "Google 원본 표는 이미지라, 발표 본문에 적힌 점수만 옮겼어요. AA-Briefcase의 Hydrogen 값은 본문의 '+190'으로 계산했어요."
+  },
+  {
+   "label": "Anthropic 발표 · Opus 5.6·Sonnet 5.6",
+   "vendor": "anthropic",
+   "src": "a-claude-opus-5-6-1221-tables",
+   "auto": true,
+   "models": [
+    [
+     "Claude Opus 5.6",
+     "anthropic"
+    ],
+    [
+     "Claude Sonnet 5.6",
+     "anthropic"
+    ],
+    [
+     "GPT-6.3 Astra",
+     "openai"
+    ],
+    [
+     "Gemini 4 Neon",
+     "google"
+    ],
+    [
+     "Gemini Helium",
+     "google"
+    ]
+   ],
+   "rows": [
+    [
+     "FrontierCode 2.0 Main",
+     "%",
+     [
+      57.6,
+      52.1,
+      44.1,
+      46.2,
+      37.0
+     ]
+    ],
+    [
+     "Terminal-Bench 4.1",
+     "%",
+     [
+      73.0,
+      67.9,
+      67.3,
+      65.2,
+      60.0
+     ]
+    ],
+    [
+     "Terminal-Bench-Science 0.1",
+     "%",
+     [
+      79.3,
+      74.9,
+      78.9,
+      70.5,
+      61.0
+     ]
+    ],
+    [
+     "Harvey LAB 2.0 (Elo)",
+     "Elo",
+     [
+      2219.0,
+      2109.0,
+      1996.0,
+      1719.0,
+      null
+     ]
+    ],
+    [
+     "AA Intelligence Index v5.1",
+     "점",
+     [
+      65.0,
+      59.0,
+      61.0,
+      59.0,
+      55.0
+     ]
+    ],
+    [
+     "AutomationBench 1.5",
+     "%",
+     [
+      63.0,
+      50.0,
+      45.0,
+      71.0,
+      52.0
+     ]
+    ],
+    [
+     "HealthBench Professional (AA, raw)",
+     "%",
+     [
+      76.7,
+      76.1,
+      72.0,
+      75.1,
+      null
+     ]
+    ],
+    [
+     "BenchCAD 2.1 (도구)",
+     "%",
+     [
+      91.4,
+      82.0,
+      null,
+      null,
+      null
+     ]
+    ],
+    [
+     "RoboDojo Sim",
+     "%",
+     [
+      82.2,
+      59.6,
+      75.5,
+      44.2,
+      null
+     ]
+    ],
+    [
+     "CVE Rediscovery",
+     "%",
+     [
+      91.2,
+      85.6,
+      null,
+      null,
+      null
+     ]
+    ],
+    [
+     "Computational materials science (내부 평가)",
+     "점",
+     [
+      56.6,
+      45.5,
+      null,
+      null,
+      null
+     ]
+    ]
+   ],
+   "note": "발표 페이지의 표를 추적기가 자동으로 옮겼어요. effort 같은 측정 조건은 원문을 확인하세요."
+  },
+  {
+   "label": "Anthropic 발표 · Opus 5.6",
+   "vendor": "anthropic",
+   "src": "a-claude-opus-5-6-1221-tables",
+   "auto": true,
+   "models": [
+    [
+     "Claude Opus 5.6",
+     "anthropic"
+    ],
+    [
+     "Claude Opus 5.5",
+     "anthropic"
+    ],
+    [
+     "Claude Fable 5.2",
+     "anthropic"
+    ],
+    [
+     "GPT-6.3 Astra",
+     "openai"
+    ],
+    [
+     "Gemini 4 Neon",
+     "google"
+    ],
+    [
+     "Claude Mythos 5.2",
+     "anthropic"
+    ]
+   ],
+   "rows": [
+    [
+     "FrontierCode 2.0 Main",
+     "%",
+     [
+      57.6,
+      47.3,
+      50.2,
+      44.1,
+      46.2,
+      null
+     ]
+    ],
+    [
+     "Terminal-Bench 4.1",
+     "%",
+     [
+      73.0,
+      69.2,
+      68.0,
+      67.3,
+      65.2,
+      null
+     ]
+    ],
+    [
+     "Terminal-Bench-Science 0.1",
+     "%",
+     [
+      79.3,
+      58.7,
+      74.6,
+      78.9,
+      70.5,
+      null
+     ]
+    ],
+    [
+     "Harvey LAB 2.0 (Elo)",
+     "Elo",
+     [
+      2219.0,
+      2031.0,
+      2132.0,
+      1996.0,
+      1719.0,
+      null
+     ]
+    ],
+    [
+     "AA Intelligence Index v5.1",
+     "점",
+     [
+      65.0,
+      55.0,
+      62.0,
+      61.0,
+      59.0,
+      null
+     ]
+    ],
+    [
+     "AutomationBench 1.5",
+     "%",
+     [
+      63.0,
+      27.0,
+      45.0,
+      45.0,
+      71.0,
+      null
+     ]
+    ],
+    [
+     "HealthBench Professional (AA, raw)",
+     "%",
+     [
+      76.7,
+      71.4,
+      71.1,
+      72.0,
+      75.1,
+      null
+     ]
+    ],
+    [
+     "BenchCAD 2.1 (도구)",
+     "%",
+     [
+      91.4,
+      65.3,
+      83.5,
+      null,
+      null,
+      null
+     ]
+    ],
+    [
+     "RoboDojo Sim",
+     "%",
+     [
+      82.2,
+      39.4,
+      64.9,
+      75.5,
+      44.2,
+      null
+     ]
+    ],
+    [
+     "CVE Rediscovery",
+     "%",
+     [
+      91.2,
+      81.2,
+      null,
+      null,
+      null,
+      91.0
+     ]
+    ],
+    [
+     "Computational materials science (내부 평가)",
+     "점",
+     [
+      56.6,
+      46.3,
+      54.1,
+      null,
+      null,
+      null
+     ]
+    ]
+   ],
+   "note": "발표 페이지의 표를 추적기가 자동으로 옮겼어요. effort 같은 측정 조건은 원문을 확인하세요."
+  },
+  {
+   "label": "Anthropic 발표 · Sonnet 5.6",
+   "vendor": "anthropic",
+   "src": "a-claude-opus-5-6-1221-tables",
+   "auto": true,
+   "models": [
+    [
+     "Claude Sonnet 5.6",
+     "anthropic"
+    ],
+    [
+     "Claude Sonnet 5.5",
+     "anthropic"
+    ],
+    [
+     "GPT-6.3 Astra",
+     "openai"
+    ],
+    [
+     "GPT-6.2 Sol",
+     "openai"
+    ],
+    [
+     "Gemini 4 Neon",
+     "google"
+    ],
+    [
+     "Gemini Helium",
+     "google"
+    ]
+   ],
+   "rows": [
+    [
+     "FrontierCode 2.0 Main",
+     "%",
+     [
+      52.1,
+      42.2,
+      44.1,
+      43.8,
+      46.2,
+      37.0
+     ]
+    ],
+    [
+     "Terminal-Bench 4.1",
+     "%",
+     [
+      67.9,
+      68.8,
+      67.3,
+      61.5,
+      65.2,
+      60.0
+     ]
+    ],
+    [
+     "Terminal-Bench-Science 0.1",
+     "%",
+     [
+      74.9,
+      59.9,
+      78.9,
+      68.0,
+      70.5,
+      61.0
+     ]
+    ],
+    [
+     "Harvey LAB 2.0 (Elo)",
+     "Elo",
+     [
+      2109.0,
+      2029.0,
+      1996.0,
+      null,
+      1719.0,
+      null
+     ]
+    ],
+    [
+     "AA Intelligence Index v5.1",
+     "점",
+     [
+      59.0,
+      52.0,
+      61.0,
+      54.0,
+      59.0,
+      55.0
+     ]
+    ],
+    [
+     "AutomationBench 1.5",
+     "%",
+     [
+      50.0,
+      35.0,
+      45.0,
+      null,
+      71.0,
+      52.0
+     ]
+    ],
+    [
+     "HealthBench Professional (AA, raw)",
+     "%",
+     [
+      76.1,
+      70.8,
+      72.0,
+      65.3,
+      75.1,
+      null
+     ]
+    ],
+    [
+     "BenchCAD 2.1 (도구)",
+     "%",
+     [
+      82.0,
+      60.9,
+      null,
+      73.1,
+      null,
+      null
+     ]
+    ],
+    [
+     "RoboDojo Sim",
+     "%",
+     [
+      59.6,
+      37.6,
+      75.5,
+      53.2,
+      44.2,
+      null
+     ]
+    ],
+    [
+     "CVE Rediscovery",
+     "%",
+     [
+      85.6,
+      82.5,
+      null,
+      null,
+      null,
+      null
+     ]
+    ],
+    [
+     "Computational materials science (내부 평가)",
+     "점",
+     [
+      45.5,
+      41.2,
+      null,
+      null,
+      null,
+      null
+     ]
+    ]
+   ],
+   "note": "발표 페이지의 표를 추적기가 자동으로 옮겼어요. effort 같은 측정 조건은 원문을 확인하세요."
   }
  ],
  "prices": [
@@ -3937,10 +4446,16 @@
    40
   ],
   [
-   "Claude Opus 5.5",
+   "Claude Opus 5.6",
    "anthropic",
-   4,
-   20
+   4.0,
+   20.0
+  ],
+  [
+   "GPT-6.3 Astra",
+   "openai",
+   8.0,
+   40.0
   ],
   [
    "GPT-6.2 Astra",

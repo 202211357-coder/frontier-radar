@@ -269,6 +269,84 @@ class ReviewFixes(unittest.TestCase):  # each case failed before its fix
             self.assertEqual(track.scrub("POST https://ntfy.sh/fmr-secret-topic failed"), "POST https://ntfy.sh/*** failed")
 
 
+class Flagships(unittest.TestCase):
+    def site(self):
+        d = data({"id": "o-62", "date": "2026-11-17", "vendor": "openai", "type": "launch", "flagship": True, "model": "GPT-6.2 Astra / Sol"},
+                 {"id": "a-f", "date": "2026-11-09", "vendor": "anthropic", "type": "launch", "flagship": True, "model": "Claude Fable 5.2"})
+        d["flagships"] = [{"vendor": "openai", "model": "GPT-6.2 Astra", "date": "2026-11-17", "prev": "GPT-6 Astra", "in": 8, "out": 40},
+                          {"vendor": "anthropic", "model": "Claude Opus 5.5", "date": "2026-09-22", "prev": "Opus 5", "in": 4, "out": 20}]
+        d["prices"] = [["GPT-6.2 Astra", "openai", 8, 40], ["Claude Opus 5.5", "anthropic", 4, 20]]
+        d["benchTables"] = [{"label": "t", "models": [["Claude Opus 5.6", "anthropic"], ["Claude Opus 5.5", "anthropic"]],
+                             "rows": [["Terminal-Bench 4.1", "%", [73.0, 69.2]], ["Harvey LAB", "Elo", [2219, 2031]]]}]
+        return d
+
+    def launch(self, d, model, **kw):
+        d["events"].append({"id": "n", "date": "2026-12-11", "vendor": "openai", "type": "launch", "status": "auto", "model": model, "src": "n", **kw})
+
+    def test_newer_version_takes_over(self):
+        d = self.site()
+        self.launch(d, "GPT-6.3 Astra", facts={"in": 8.0, "out": 40.0})
+        self.assertEqual(track.crown(d), ["GPT-6.3 Astra"])
+        self.assertTrue(d["events"][-1]["flagship"])
+        self.assertEqual([(f["model"], f["prev"]) for f in d["flagships"]][0], ("GPT-6.3 Astra", "GPT-6.2 Astra"))
+        self.assertEqual([r[0] for r in d["prices"]][:2], ["GPT-6.3 Astra", "GPT-6.2 Astra"])  # 6.2 is still offered
+        self.assertEqual(track.crown(d), [])
+
+    def test_second_line_keeps_the_top_model(self):  # Opus 5.6 renews the Opus card; Fable stays Anthropic's flagship
+        d = self.site()
+        self.launch(d, "Claude Opus 5.6", vendor="anthropic", facts={"in": 4.0, "out": 20.0})
+        track.crown(d)
+        self.assertNotIn("flagship", d["events"][-1])
+        card = d["flagships"][1]
+        self.assertEqual((card["model"], card["prev"], card["pairs"]), ("Claude Opus 5.6", "Opus 5.5", [["Terminal-Bench 4.1", "", 69.2, 73.0]]))
+        self.assertNotIn("Claude Opus 5.5", [r[0] for r in d["prices"]])  # no launch record any more
+
+    def test_new_line_needs_the_official_word(self):
+        d = self.site()
+        self.launch(d, "GPT-7 Nova", orig={"title": "GPT-7 Nova", "summary": "GPT-7 Nova is our new flagship model."})
+        self.launch(d, "GPT-7 Luna", id="m", orig={"title": "GPT-7 Luna", "summary": "GPT-7 Luna is a small, fast model."})
+        self.assertEqual(track.crown(d), ["GPT-7 Nova"])
+
+
+class NotAModel(unittest.TestCase):
+    def test_generation_and_product_names(self):
+        for t in ("Introducing Claude 3D Builds, now in beta", "We’ve launched thinking titles in beta on Claude 4 and later models."):
+            self.assertFalse(track._model_in(t), t)
+        self.assertTrue(track._model_in("Introducing Claude 6 Opus"))
+        d = data({"id": "x", "date": "2026-12-21", "vendor": "anthropic", "type": "launch", "model": "Claude Opus 5.6"})
+        self.assertTrue(track.superseded(d, {"id": "y", "date": "2026-12-22", "vendor": "anthropic", "type": "launch", "model": "Claude 4"}))
+        self.assertFalse(track.superseded(d, {"id": "y", "date": "2026-12-22", "vendor": "anthropic", "type": "launch", "model": "Claude 6"}))
+
+
+class Videos(unittest.TestCase):
+    def video(self, title, text):
+        return {"source": "openai-yt", "vendor": "openai", "date": "2026-12-30", "title": title, "text": f"{title}. {text}", "url": "https://www.youtube.com/watch?v=x"}
+
+    def test_feature_demo_is_news(self):
+        c = self.video("Preview iOS apps in Codex Cloud", "You can now prototype and preview iPhone apps from your iPhone.")
+        self.assertTrue(track.relevant(c))
+        ev = track.to_event(c)
+        self.assertEqual((ev["type"], ev["app"]), ("feature", "Codex"))
+        self.assertNotIn("Preview iOS apps 추가", ev["title"])
+
+    def test_other_videos_are_not(self):
+        for t, x in (("Get the most out of GPT-6.3 Astra", "It’s available in ChatGPT, Codex, and the API."),
+                     ("Create live music videos with Skydive", "A live visualizer, with Skydive in ChatGPT"),
+                     ("How Qodo uses Codex", "You can now read the full story."),
+                     ("What happens when writing code gets easy?", "Before ChatGPT launched, the founders were asking.")):
+            self.assertFalse(track.relevant(self.video(t, x)), t)
+
+
+class TableLabels(unittest.TestCase):
+    def test_benchmark_under_its_category(self):
+        row = lambda a, b, x, y: f"<tr><th><span>{a}</span><span>{b}</span></th><td>{x}</td><td>{y}</td></tr>"
+        html = ("<table><tr><td></td><th>Opus 5.6</th><th>Opus 5.5</th></tr>" + row("Agentic coding", "FrontierCode 2.0", "57.6%", "47.3%")
+                + row("Agentic coding", "Terminal-Bench 4.1", "73.0%", "69.2%") + row("Robotics", "RoboDojo Sim", "82.2%", "39.4%")
+                + row("Materials science", "Internal benchmark", "56.6", "46.3") + "</table>")
+        got = track.tables.parse(html, "Claude Opus 5.6")
+        self.assertEqual([r[0] for r in got[0]["rows"]], ["FrontierCode 2.0", "Terminal-Bench 4.1", "RoboDojo Sim", "Materials science (내부 평가)"])
+
+
 class Alerts(unittest.TestCase):
     def test_late_feature_news_is_not_alerted(self):  # a changelog entry dated 10 days back, first seen today
         today = dt.date(2026, 12, 19)

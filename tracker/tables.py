@@ -16,6 +16,7 @@ SCORE_RE = re.compile(r"^\s*(\d{1,4}(?:\.\d+)?)\s*(%?)\s*(.*)$")
 MODEL_RE = re.compile(r"^\(?\s*((?:Claude )?(?:Haiku|Sonnet|Opus|Fable|Mythos) \d[\d.]*|GPT-?[\d.]+(?: \w+)?|Gemini \d[\d.]*(?: \w+)?)\s*\)?$", re.I)
 ROW_NOTES = {"no tools": "도구 없음", "with tools": "도구", "offline subset": "offline subset", "offline set": "offline set", "partial": "partial"}
 FOOT_RE = re.compile(r"[¹²³⁴⁵⁶⁷⁸⁹⁰†‡*]+")
+BENCHY_RE = re.compile(r"\d|bench|arena|\bexam\b|\bindex\b", re.I)  # the wording of a benchmark's name, not of a category
 CLAUDE = re.compile(r"^(Haiku|Sonnet|Opus|Fable|Mythos)\b")
 
 
@@ -88,10 +89,19 @@ def _vendor(name: str) -> str:
     return "openai" if n.startswith("gpt") else "google" if n.startswith(("gemini", "gemma")) else "anthropic"
 
 
-def _label(cell) -> str:
+def _by_category(rows) -> bool:
+    """Whether the rows are titled by a category over the benchmark ("Agentic coding" / "FrontierCode 2.0 Main")."""
+    two = [r[0]["parts"] for r in rows if len(r[0]["parts"]) > 1 and not SCORE_RE.match(r[0]["parts"][0][1])]
+    return 2 * sum(not BENCHY_RE.search(p[0][1]) and bool(BENCHY_RE.search(p[1][1])) for p in two) > len(two)
+
+
+def _label(cell, by_category=False) -> str:
     parts = cell["parts"]
     named = [t for k, t in parts if "benchmark" in k.lower()]
-    t = FOOT_RE.sub("", (named or [parts[0][1] if parts else ""])[0]).strip().replace("’", "'")
+    first = parts[0][1] if parts else ""
+    if by_category and len(parts) > 1 and not BENCHY_RE.search(first) and parts[1][1].strip(" ()").lower() not in ROW_NOTES:
+        first = f"{first} (내부 평가)" if parts[1][1].lower().startswith("internal") else parts[1][1]
+    t = FOOT_RE.sub("", (named or [first])[0]).strip().replace("’", "'")
     # the same wording the site's other tables use, so that equal measurements meet
     return re.sub(r"\s*\(with tools\)", " (도구)", re.sub(r"\s*\(no tools\)", " (도구 없음)", t, flags=re.I), flags=re.I)
 
@@ -129,11 +139,11 @@ def parse(html: str, model: str) -> list[dict]:
         names = [n for n in names if n]
         if not names or not any(model.lower() == n.lower() or model.lower().endswith(n.lower()) for n in names):
             continue
-        cols, rows, label = list(names), [], ""
+        cols, rows, label, by_category = list(names), [], "", _by_category(t[1:])
         for r in t[1:]:
             has_label = r[0]["tag"] == "th" and not SCORE_RE.match(" ".join(x for _, x in r[0]["parts"]))
             if has_label:
-                label, cells = _label(r[0]), r[1:]
+                label, cells = _label(r[0], by_category), r[1:]
             else:
                 cells = r  # the second line of a label that spans two rows
             if not label or len(cells) < len(names):

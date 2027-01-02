@@ -35,6 +35,8 @@ PLACES = [
 ]
 PRICE_RES = [
     re.compile(r"\$(\d+(?:\.\d+)?)\s*(?:per|/)\s*(?:1M|million|MTok|M)\b[^$]{0,60}?input[^$]{0,80}?\$(\d+(?:\.\d+)?)\s*(?:per|/)?[^$.]{0,40}?output", re.I),
+    re.compile(r"\$(\d+(?:\.\d+)?)\s*(?:USD )?per (?:1M|million|MTok)\s*(?:of )?input[^$]{0,30}\$(\d+(?:\.\d+)?)\s*(?:USD )?per (?:1M|million|MTok)\s*(?:of )?output", re.I),
+    re.compile(r"\$(\d+(?:\.\d+)?) for input,(?: \$[\d.]+ for cached input,)? and \$(\d+(?:\.\d+)?) for output", re.I),
     re.compile(r"\$(\d+(?:\.\d+)?)\s*input[^$]{0,30}\$(\d+(?:\.\d+)?)\s*output", re.I),
     re.compile(r"\$(\d+(?:\.\d+)?)\s*/\s*\$(\d+(?:\.\d+)?)\s*(?:per|/)\s*(?:1M|million|MTok)", re.I),
 ]
@@ -241,6 +243,7 @@ HEAD_RULES = [
     (rf"^(?:Retiring|Sunsetting) {_X}$", "{x} 종료"),
     # only a name: "Meet Skydive", not "Meet the new Gemini agent: personal, proactive, ..." (a sentence the rules can't say)
     (r"^(?:Introducing|Meet|Announcing) (?P<x>(?!the\b|a\b|an\b|our\b)(?-i:[A-Z0-9])[^:,;]{0,50})$", "{x} 공개"),
+    (r"^(?:Introducing|Meet|Announcing) (?P<x>(?!the\b|a\b|an\b|our\b)(?-i:[A-Z0-9])[^:,;]{0,50}), now in (?:public |research )?(?:beta|preview)$", "{x} 베타 공개"),
     (rf"^{_X} now supports (?P<y>.+)$", "{x}, {y} 지원"),
     (r"^(?:Updated|Improved) (?P<x>.+?) in (?P<y>.+)$", "{y}의 {x} 개선"),
     (rf"^(?:Updated|Improved) {_X}$", "{x} 개선"),
@@ -256,7 +259,7 @@ HEAD_RULES = [
     (r"^Your (?P<x>.+?) on (?P<y>.+)$", "{y}에서 {x} 사용"),
     (rf"^{_X} in (?P<y>.+?) for (?P<z>Mac|Windows|iOS|Android|Linux)$", "{z}용 {y}에 {x} 추가"),
     # "Real Estate Agent in ChatGPT", not "Connect your lab results ... in ChatGPT" (a headline that opens with a verb)
-    (r"^(?!(?:Connect|Use|Ask|Move|Find|Email|Shop|Accept|Sign|Dictate|Send|Get|Try|Turn|Set|Share|Create|Make|Build|Plan|Book|Learn)\b)(?P<x>.+?) in (?P<y>(?:ChatGPT|Claude|Codex|Gemini)[\w ]*)$", "{y}에 {x} 추가"),
+    (r"^(?!(?:What['’]s|How|Add|Preview|Edit|Run|See|Watch|Explore|Talk|Start|Keep|Save|Open|Bring|Work|Write|Search|Generate|Import|Export|Choose|Manage|Control|Customi[sz]e|Connect|Use|Ask|Move|Find|Email|Shop|Accept|Sign|Dictate|Send|Get|Try|Turn|Set|Share|Create|Make|Build|Plan|Book|Learn)\b)(?P<x>.+?) in (?P<y>(?:ChatGPT|Claude|Codex|Gemini)[\w ]*)$", "{y}에 {x} 추가"),
 ]
 
 
