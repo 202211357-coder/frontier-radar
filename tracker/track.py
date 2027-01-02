@@ -271,7 +271,8 @@ def collect_notes(src):
 
 
 def collect_md(src):
-    """A changelog served as Markdown: "## December, 2026", then one "### Dec 18" section per entry, whose first line
+    """A changelog served as Markdown: "## December, 2026", then one "### Dec 18" section per entry (or both one level
+    deeper, as OpenAI moved them in December 2026), whose first line
     is its tags ("Feature · Model: gpt-live-1.2 · API: ...") and the rest its text."""
     out, year, date, buf = [], None, None, []
 
@@ -285,11 +286,11 @@ def collect_md(src):
                             "date": date, "title": title, "text": f"{title} {body[len(title):]} {tags}".strip()[:1500], "url": src["url"][:-3]})
     for raw in get(src["url"]).text.splitlines():
         line = raw.strip()
-        y = re.match(rf"^##\s+(?:{MONTHS}),?\s+(20\d\d)\s*$", line)
+        y = re.match(rf"^#{{2,3}}\s+(?:{MONTHS}),?\s+(20\d\d)\s*$", line)
         if y:
             flush(); buf = []; date = None; year = y.group(1)
             continue
-        h = re.match(rf"^###\s+({SHORT}|{MONTHS})\.?\s+(\d{{1,2}})\s*$", line)
+        h = re.match(rf"^#{{3,4}}\s+({SHORT}|{MONTHS})\.?\s+(\d{{1,2}})\s*$", line)
         if h and year:
             flush(); buf = []
             date = any_iso(re.match(r"(\w+) (\d+) (\d+)", f"{h.group(1)} {h.group(2)} {year}"))

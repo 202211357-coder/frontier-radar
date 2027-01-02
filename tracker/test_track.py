@@ -293,6 +293,13 @@ class Collectors(unittest.TestCase):
         self.assertEqual(ev(got[0])["type"], "launch")
         self.assertFalse(track.relevant(got[1]))
 
+    def test_markdown_changelog_one_level_deeper(self):  # OpenAI's page since December 2026: tips first, then the dated log
+        self.fake("# Updates\n\n## What's new\n\n### GPT-6.3 Astra\n\nSend a recording to the Responses API and ask about it.\n\n"
+                  "## Changelog\n\n### December, 2026\n\n#### Dec 18\n\nFeature · Model: gpt-6.4-nova\n\n"
+                  "GPT-6.4 Nova is available in the Responses API.\n\n### November, 2026\n\n#### Nov 24\n\nFix\n\nFixed a bug in streaming responses.\n")
+        got = track.collect_md({"id": "openai-api", "vendor": "openai", "url": "https://developers.openai.com/api/docs/changelog.md"})
+        self.assertEqual([c["date"] for c in got], ["2026-12-18", "2026-11-24"])
+
     def test_lifecycle_tables(self):
         self.fake("| API model name | Current state | Deprecated | Tentative retirement date |\n| :-- | :-- | :-- | :-- |\n"
                   "| claude-opus-6 | Active | N/A | Not sooner than December 1, 2027 |\n"
