@@ -2362,15 +2362,15 @@
 "told": false
 },
 "anthropic-yt": {
-"bad": 1,
+"bad": 0,
 "told": false
 },
 "deepmind-yt": {
-"bad": 1,
+"bad": 0,
 "told": false
 },
 "openai-api": {
-"bad": 117,
+"bad": 118,
 "told": true
 },
 "openai-life": {
